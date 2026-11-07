@@ -1,7 +1,7 @@
 const abandoned_camp_exploration = [
     {
         groupName: "exploration",
-        groupWeight: 50,
+        groupWeight: 100,
         min: 2, max: 4,
         items: common_exploration_tools
     },
@@ -10,7 +10,7 @@ const abandoned_camp_exploration = [
 const abandoned_camp_food = [
     {
         groupName: "food",
-        groupWeight: 50,
+        groupWeight: 100,
         min: 2, max: 4,
         items: common_survival_supplies
     },
@@ -19,7 +19,7 @@ const abandoned_camp_food = [
 const abandoned_camp_potion = [
     {
         groupName: "potion",
-        groupWeight: 50,
+        groupWeight: 100,
         min: 1, max: 2,
         items: all_positive_potion_item
     },

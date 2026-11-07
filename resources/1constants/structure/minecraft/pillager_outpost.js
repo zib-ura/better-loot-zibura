@@ -101,7 +101,7 @@ const pillager_outpost_Supplies = [
     {
         groupName: "cooked_meat",
         groupWeight: 60,
-        min: 2, max: 3,
+        min: 1, max: 2,
         items: [
             { id: "minecraft:cooked_beef", ratio: 10 },
             { id: "minecraft:cooked_chicken", ratio: 10 },
@@ -250,7 +250,7 @@ const pillager_outpost_exploration = [
 const pillager_outpost_content = [
     [pillager_outpost_Treasure, 0, 1],
     [pillager_outpost_Special, 2, 3],
-    [pillager_outpost_Supplies, 2, 3],
+    [pillager_outpost_Supplies, 1, 2],
     [pillager_outpost_crate_of_hardtack, 1, 1],
     [pillager_outpost_enchanted_book, 1, 1],
     [pillager_outpost_camera, 1, 1],

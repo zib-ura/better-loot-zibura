@@ -520,6 +520,88 @@ def convert_to_version_format(data, version: str):
     return data
 
 
+def _adapt_filtered_functions(data, version: str):
+    """全局兼容 jsonFunction 中的 filtered，不依赖文件名或物品 ID。"""
+    parsed = get_version_profile(version).parsed
+    supported = parsed.at_least("1.21.11")
+    modern = parsed.at_least("26.3")
+
+    def function_id(node):
+        if isinstance(node, dict):
+            return node.get("type", node.get("function"))
+        return None
+
+    def normalize_nested_function(node):
+        """统一 filtered 内嵌 on_pass/on_fail 函数的判别字段。"""
+        if isinstance(node, list):
+            return [normalize_nested_function(child) for child in node]
+        if not isinstance(node, dict):
+            return node
+        result = {}
+        for key, value in node.items():
+            if key in ("function", "type") and isinstance(value, str) and value.startswith("minecraft:"):
+                key = "type" if modern else "function"
+            result[key] = normalize_nested_function(value)
+        return result
+
+    def visit(node):
+        if isinstance(node, list):
+            return [visit(child) for child in node]
+        if not isinstance(node, dict):
+            return node
+        result = {key: visit(value) for key, value in node.items()}
+        functions = result.get("jsonFunction")
+        if isinstance(functions, list):
+            adapted = []
+            for func in functions:
+                if function_id(func) == "minecraft:filtered":
+                    if not supported:
+                        continue
+                    func = normalize_nested_function(func)
+                adapted.append(func)
+            result["jsonFunction"] = adapted
+        elif function_id(functions) == "minecraft:filtered":
+            result["jsonFunction"] = normalize_nested_function(functions) if supported else None
+        return result
+
+    return visit(data)
+
+
+def _adapt_treasure_map_item(data, version: str):
+    """仅对 treasure_map_item.js 适配藏宝图 ID、名称和 destination。"""
+    modern = get_version_profile(version).parsed.at_least("26.3")
+
+    def function_id(node):
+        if isinstance(node, dict):
+            return node.get("type", node.get("function"))
+        return None
+
+    def visit(node):
+        if isinstance(node, list):
+            return [visit(child) for child in node]
+        if not isinstance(node, dict):
+            return node
+        result = {key: visit(value) for key, value in node.items()}
+        functions = result.get("jsonFunction")
+        if (result.get("id") in ("minecraft:map", "minecraft:buried_treasure_map")
+                and isinstance(functions, list)
+                and any(function_id(f) == "minecraft:exploration_map" for f in functions)):
+            for func in functions:
+                if function_id(func) == "minecraft:exploration_map":
+                    func["destination"] = ("#minecraft:on_treasure_maps" if modern
+                                           else "minecraft:on_treasure_maps")
+            if modern:
+                result["id"] = "minecraft:buried_treasure_map"
+                result["jsonFunction"] = [
+                    f for f in functions
+                    if not (function_id(f) == "minecraft:set_name"
+                            and f.get("name") == {"translate": "filled_map.buried_treasure"})
+                ]
+        return result
+
+    return visit(data)
+
+
 # ----------------- 矩阵友好的 JSON 格式化 -----------------
 def dump_readable_json(value, file, indent=2):
     """保持普通 JSON 缩进；矩阵 weights/rolls 每行紧凑显示。"""
@@ -631,6 +713,10 @@ def process_folder(
                     content,
                     source_name=str(rel_path)
                 )
+
+                result_dict = _adapt_filtered_functions(result_dict, version)
+                if src_path.name == "treasure_map_item.js":
+                    result_dict = _adapt_treasure_map_item(result_dict, version)
 
                 result_dict = convert_to_version_format(
                     result_dict,

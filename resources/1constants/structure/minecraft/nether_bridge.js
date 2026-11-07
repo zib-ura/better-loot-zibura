@@ -297,12 +297,27 @@ const nether_bridge_smithing_templates_common = [
     },
 ];
 
-
+const nether_bridge_exploration = [
+    {
+        groupName: "exploration",
+        groupWeight: 50,
+        min: 1, max: 2,
+        items: common_exploration_tools
+    },
+    {
+        groupName: "empty",
+        groupWeight: 50,
+        items: [
+            { id: "empty" },
+        ]
+    },
+]
 // =================================================================
 // 事件注册区域
 // =================================================================
 const nether_bridge_content = [
     [nether_fortress_material, 2, 3],
+    [nether_bridge_exploration, 1, 1],
     // [overworld_stone_material, 2, 3],
     [iron_equipment_material, 2, 3],
     [nether_bridge_smithing_templates_common, 1, 1],

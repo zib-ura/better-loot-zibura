@@ -10,14 +10,14 @@ const underwater_ruin_base_sceces = [
     {
         groupName: "seabed",
         groupWeight: 50,
-        min: 1, max: 2, damage: [0.2, 0.6],
+        min: 2, max: 3, damage: [0.2, 0.6],
         items: environment_debris_ocean
     },
 
     {
         groupName: "lost_everyday_objects",
         groupWeight: 50,
-        min: 1, max: 2, damage: [0.2, 0.6],
+        min: 2, max: 3, damage: [0.2, 0.6],
         items: household_debris_remnants
     },
 ]
@@ -180,16 +180,16 @@ const underwater_ruin_treasure_map = [
 const underwater_ruin_small_content = [
     [underwater_ruin_warm_structure, 1, 1, { matchBiome: "#minecraft:has_structure/ocean_ruin_warm" }],
     [underwater_ruin_cold_structure, 1, 1, { matchBiome: "#minecraft:has_structure/ocean_ruin_cold" }],
-    [underwater_ruin_base_sceces, 1, 1],
-    [underwater_ruin_optional_scenes, 1, 1],
+    [underwater_ruin_base_sceces, 1, 3],
+    [underwater_ruin_optional_scenes, 2, 3],
     [underwater_ruin_treasure_map, 1, 1],
 ];
 
 const underwater_ruin_big_content = [
     [underwater_ruin_warm_structure, 1, 1, { matchBiome: "#minecraft:has_structure/ocean_ruin_warm" }],
     [underwater_ruin_cold_structure, 1, 1, { matchBiome: "#minecraft:has_structure/ocean_ruin_cold" }],
-    [underwater_ruin_optional_scenes, 1, 2],
-    [underwater_ruin_base_sceces, 1, 1],
+    [underwater_ruin_base_sceces, 1, 3],
+    [underwater_ruin_optional_scenes, 2, 4],
     [underwater_ruin_big_special, 1, 1],
     [underwater_ruin_treasure_map, 1, 1],
 ];
