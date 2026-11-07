@@ -232,8 +232,11 @@ public final class InjectFinalPools {
                 applyItemConditions(entryBuilder, item, group);
 
                 int maxCount = item.max != null ? item.max : (group.max != null ? group.max : 1);
-                int minCount = (item.max != null && group.min != null && item.max < group.min)
-                        ? 0 : (item.min != null ? item.min : (group.min != null ? group.min : 1));
+                int minCount = (item.min != null && item.max != null)
+        ? item.min
+        : ((item.max != null && group.min != null && item.max < group.min)
+            ? 0
+            : (group.min != null ? group.min : 1));
 
                 entryBuilder.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(minCount, maxCount)));
 
