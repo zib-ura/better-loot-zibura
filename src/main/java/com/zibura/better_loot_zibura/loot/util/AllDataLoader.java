@@ -42,9 +42,16 @@ public final class AllDataLoader {
 
             LOGGER.info("[BetterLoot] Loaded {} raw loot pool keys from {} files", registry.size(),
                     poolSources.values().stream().distinct().count());
-            JsonObject expandedMatrices = LootMatrixExpander.expand(registry);
+            // Expand explicit recursive output templates before matrix compilation.
+            JsonObject expandedTemplates = LootRecursiveTemplateExpander.expand(registry);
+            JsonObject expandedMatrices = LootMatrixExpander.expand(expandedTemplates);
 //            LOGGER.info("[BetterLoot] Expanded matrix DSL: {} -> {} registry keys", registry.size(), expandedMatrices.size());
-            JsonObject merged = LootReferenceResolver.withGeneratedTemplates(expandedMatrices);
+            // Keep the 1.21.1 generated-template stage without modifying the copied resolver.
+            JsonObject merged = expandedMatrices.deepCopy();
+//            JsonObject generated = LootTemplateGenerator.generateAll(merged);
+//            for (Map.Entry<String, JsonElement> entry : generated.entrySet()) {
+//                merged.add(entry.getKey(), entry.getValue());
+//            }
             LootReferenceResolver resolver = new LootReferenceResolver(merged);
             Map<String, JsonObject> compiled = new LinkedHashMap<>();
             scanJsonFiles(manager, "better_loot_zibura/loot_bindings", (id, element) -> {
