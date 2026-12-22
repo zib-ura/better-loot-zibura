@@ -53,13 +53,14 @@ public final class LootBindingLoader {
         if (binding == null) return;
 
         try {
-            processTableWeight(tableBuilder, registries, binding);
+            processTableWeight(tableId.toString(), tableBuilder, registries, binding);
         } catch (Exception ex) {
             LOGGER.error("Error processing loot binding for target {}: {}", tableId, binding, ex);
         }
     }
 
     private static void processTableWeight(
+            String target,
             LootTable.Builder tableBuilder,
             HolderLookup.Provider registries,
             JsonObject binding
@@ -118,6 +119,7 @@ public final class LootBindingLoader {
             currentOffset += weight;
 
             finalProcessLootContent(
+                    target,
                     tableBuilder,
                     registries,
                     array.get(0),
@@ -129,6 +131,7 @@ public final class LootBindingLoader {
     }
 
     private static void finalProcessLootContent(
+            String target,
             LootTable.Builder tableBuilder,
             HolderLookup.Provider registries,
             JsonElement contentElement,
@@ -172,7 +175,7 @@ public final class LootBindingLoader {
             List<GroupDTO> resolvedGroups = parseGroups(groupElement);
 
             LootPool pool = InjectFinalPools.buildLootPool(
-                    resolvedGroups,
+                    target, resolvedGroups,
                     minRolls,
                     maxRolls,
                     mergedConditions,
