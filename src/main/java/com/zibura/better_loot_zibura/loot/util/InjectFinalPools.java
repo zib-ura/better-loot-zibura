@@ -227,11 +227,7 @@ public final class InjectFinalPools {
                     }
                     entryBuilder = LootTableReference.lootTableReference(tableId);
                 } else {
-                    ResourceLocation itemLoc = ResourceLocation.tryParse(item.id);
-                    if (itemLoc == null || !ForgeRegistries.ITEMS.containsKey(itemLoc)) {
-                        continue;
-                    }
-                    Item itemObj = ForgeRegistries.ITEMS.getValue(itemLoc);
+                    Item itemObj = ItemLookup.findValidItem(item.id);
                     if (itemObj == null) {
                         continue;
                     }
@@ -446,8 +442,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        ResourceLocation rl = ResourceLocation.tryParse(item.id);
-        return rl != null && ForgeRegistries.ITEMS.containsKey(rl);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {

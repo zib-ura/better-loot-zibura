@@ -2,6 +2,7 @@ package com.zibura.better_loot_zibura.loot.unification;
 
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -39,13 +40,9 @@ public final class ConvertibleRecipeHandler {
 
             List<Item> validItems = new ArrayList<>();
             for (String id : itemList) {
-                ResourceLocation rl = ResourceLocation.tryParse(id);
-                // 使用 ForgeRegistries.ITEMS
-                if (rl != null && ForgeRegistries.ITEMS.containsKey(rl)) {
-                    Item item = ForgeRegistries.ITEMS.getValue(rl);
-                    if (item != null && item != Items.AIR && !validItems.contains(item)) {
-                        validItems.add(item);
-                    }
+                Item item = ItemLookup.findValidItem(id);
+                if (item != null && !validItems.contains(item)) {
+                    validItems.add(item);
                 }
             }
 
@@ -70,11 +67,15 @@ public final class ConvertibleRecipeHandler {
                     }
 
                     NonNullList<Ingredient> ingredients = NonNullList.create();
-                    ingredients.add(Ingredient.of(sourceItem));
+                    ItemStack source = new ItemStack(sourceItem);
+                    if (!ItemLookup.matchesOriginal(source, sourceItem)) continue;
+                    ingredients.add(Ingredient.of(source));
 
                     // 无瓶 -> 有瓶：额外消耗一个玻璃瓶防刷
                     if (!sourceHasBottle && targetHasBottle) {
-                        ingredients.add(Ingredient.of(Items.GLASS_BOTTLE));
+                        ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+                        if (!ItemLookup.matchesOriginal(bottle, Items.GLASS_BOTTLE)) continue;
+                        ingredients.add(Ingredient.of(bottle));
                     }
 
                     // 1.20.1 中 ResourceLocation 构造函数为 new ResourceLocation(namespace, path)
@@ -86,6 +87,7 @@ public final class ConvertibleRecipeHandler {
                                     targetId.getNamespace(), targetId.getPath())
                     );
                     ItemStack result = new ItemStack(targetItem, 1);
+                    if (!ItemLookup.matchesOriginal(result, targetItem)) continue;
 
                     // 1.20.1 ShapelessRecipe
                     ShapelessRecipe recipe = new ShapelessRecipe(
@@ -115,15 +117,13 @@ public final class ConvertibleRecipeHandler {
             }
 
             recipeManager.replaceRecipes(combinedRecipes.values());
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            com.mojang.logging.LogUtils.getLogger().error("[BetterLoot] Failed to register convertible recipes", e);
+        }
     }
 
     private static boolean hasBottleContainer(Item item) {
         ItemStack remaining = item.getCraftingRemainingItem(new ItemStack(item));
-        if (!remaining.isEmpty() && remaining.is(Items.GLASS_BOTTLE)) {
-            return true;
-        }
-
-        return false;
+        return ItemLookup.matchesOriginal(remaining, Items.GLASS_BOTTLE);
     }
 }
