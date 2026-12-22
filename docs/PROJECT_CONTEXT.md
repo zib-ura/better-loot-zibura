@@ -1,5 +1,7 @@
 # Better Loot Zibura 开发上下文
 
+修改同类物品互转时，先看 [转换配方指南](CRAFTING_GUIDE.md)，其中列出了容器消耗、返还和双向测试方法。
+
 跨版本迁移物品检测、转换配方和战利品时，先看 [OEI 兼容与回归检查](OEI_MIGRATION.md)。基准为 1.20.1 Forge 的本地源码，注意带上新增的 ItemLookup.java。
 
 当前 Git 结构见 [开发与 Git 工作流](../Better-Loot-Zibura-Git-Workflow.md)。根目录跟踪 BLZ 的 workspace 分支，管理共享资源，projects 下 12 个版本各自独立克隆同一 BLZ 仓库中的同名版本分支。开发前分别检查目标仓库的 HEAD、暂存区及未提交内容。下方接管记录中的工作树、提交和文件状态仅代表当时情况。
