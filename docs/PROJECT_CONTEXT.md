@@ -1,5 +1,7 @@
 # Better Loot Zibura 开发上下文
 
+当前 Git 结构见 [开发与 Git 工作流](../Better-Loot-Zibura-Git-Workflow.md)。根目录跟踪 BLZ 的 workspace 分支，管理共享资源，projects 下 12 个版本各自独立克隆同一 BLZ 仓库中的同名版本分支。开发前分别检查目标仓库的 HEAD、暂存区及未提交内容。下方接管记录中的工作树、提交和文件状态仅代表当时情况。
+
 2026-12-15 接管记录。当前重点为 resources 下的 JS。根仓库 HEAD 为 13bf5cd，projects 是独立 Git 工作树，实际基准包含本地未提交内容。每次开发前复查相关工作树，后续以用户确认的最新代码为准。
 
 ## 从玩法定位到文件

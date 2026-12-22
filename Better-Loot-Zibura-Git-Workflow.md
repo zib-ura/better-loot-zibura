@@ -1,95 +1,35 @@
 # Better Loot Zibura 开发与 Git 工作流
 
-> 项目根目录：`D:\模组开发\better loot zibura`
+## 1. 仓库结构
 
-## 1. 架构
+项目统一使用 [Better Loot Zibura](https://github.com/zib-ura/better-loot-zibura)。根目录和 12 个 Java 版本各有独立的 .git 目录，均连接同一个 GitHub 仓库。
 
-项目使用两个独立 Git 仓库：
+- 根目录跟踪默认分支 `workspace`，管理 resources、tools 和文档。旧资源仓库保留作历史备份。
+- 每个 Java 版本目录只跟踪同名版本分支，独立提交与推送。
+- 根仓库忽略 `projects/` 和 `workspace/`。本地 `workspace/` 用于草稿和备份，即使在同名分支上也不会自动提交。
 
-``` text
-better loot zibura/
-├─ .git/                       # Workspace repo
-├─ resources/                  # 共享源数据
-├─ tools/                      # 共享生成器
-├─ generated/                  # ignored
-├─ datapacks/                  # ignored
-├─ Better Loot Builds/         # ignored
-└─ projects/                   # Workspace 整体 ignored
-   ├─ .git-store/              # Mod repo 的共享 bare repository
-   ├─ 1.20.1-fabric/           # worktree
-   ├─ 1.20.1-forge/
-   ├─ 1.21.1-fabric/
-   ├─ 1.21.1-neoforge/
-   ├─ 1.21.11-neoforge/
-   ├─ 26.1.2-neoforge/
-   ├─ 26.2-fabric/
-   ├─ 26.2-neoforge/
-   └─ 26.3-neoforge/
-```
+## 2. 版本目录与分支
 
-Workspace
-远程：`https://github.com/zib-ura/better-loot-zibura-workspace.git`
+目录 projects/<游戏版本>-<加载器> 的目录名、本地分支名和 origin 上的分支名一致。
 
-Mod 远程：`https://github.com/zib-ura/better-loot-zibura`
+| 游戏版本 | Forge | NeoForge | Fabric |
+|---|---|---|---|
+| 1.20.1 | 1.20.1-forge | — | 1.20.1-fabric |
+| 1.21.1 | — | 1.21.1-neoforge | 1.21.1-fabric |
+| 1.21.11 | — | 1.21.11-neoforge | 1.21.11-fabric |
+| 26.1.2 | — | 26.1.2-neoforge | 26.1.2-fabric |
+| 26.2 | — | 26.2-neoforge | 26.2-fabric |
+| 26.3 | — | 26.3-neoforge | 26.3-fabric |
 
-## 2. Worktree / Branch 映射
+## 3. 提交边界
 
-  目录                 Branch
-  -------------------- --------------------
-  `1.20.1-fabric`      `1.20.1-fabric`
-  `1.20.1-forge`       `1.20.1`
-  `1.21.1-fabric`      `1.21.1-fabric`
-  `1.21.1-neoforge`    `1.21.1`
-  `1.21.11-neoforge`   `1.21.11-neoforge`
-  `26.1.2-neoforge`    `26.1.2-neoforge`
-  `26.2-fabric`        `26.2-fabric`
-  `26.2-neoforge`      `26.2-neoforge`
-  `26.3-neoforge`      `26.3_neoforge`
+在根目录提交共享资源、生成器和文档。在对应版本目录提交 Java、Gradle 和版本专用资源。跨版本修改分别检查并提交。每个本地仓库只获取对应版本，其他版本的提交需要单独获取才能移植。
 
-`26.3-neoforge` 的目录名与历史 branch 名写法不同，这是正常的。
+## 4. IntelliJ IDEA
 
-## 3. 最重要的提交边界
+打开项目根目录。在版本控制的目录映射中保留根目录和 12 个版本目录，共 13 个 Git 根。不要将 projects 父目录、实验副本或备份目录添加为 Git 根。
 
-修改 `resources/`、`tools/`：提交到根目录 Workspace repo。
-
-``` powershell
-git status
-git add .
-git commit -m "..."
-git push
-```
-
-修改 `projects/<版本>/`：提交到对应 Mod worktree。例如：
-
-``` powershell
-git -C ".\projects\26.2-neoforge" status
-git -C ".\projects\26.2-neoforge" add .
-git -C ".\projects\26.2-neoforge" commit -m "..."
-git -C ".\projects\26.2-neoforge" push
-```
-
-核心规则：
-
-**共享资源/生成器 → Workspace `main`。**
-
-**Mod Java/Gradle/版本项目 → 对应 worktree branch。**
-
-## 4. IntelliJ IDEA 工作流
-
-每个版本直接打开自己的目录，例如 `projects/1.21.1-neoforge`。
-
-这个目录固定对应 branch `1.21.1`。修改代码后，可以直接使用 IDEA
-的"提交"或"提交并推送"。
-
-"提交并推送"会把当前 worktree 中选中的改动 commit 到当前 branch，然后
-push 到它的 upstream；不会提交到 Workspace `main`，也不会把其他 worktree
-一起提交。
-
-IDEA Git Log 能看到其他版本的 branch/commit 是正常的，因为这些 worktree
-共用同一个 Mod repository。
-
-不要在一个 worktree 中随意 Checkout 到另一个已被其他 worktree使用的
-branch。想开发哪个版本，就打开哪个 worktree。
+提交前按仓库检查已暂存文件，尤其注意同一个文件可能还有未暂存修改。推送前核对目标仓库、分支和待推送提交。查看单个版本的历史时，在日志的路径筛选器中只选对应目录。
 
 ## 5. 共享资源生成
 
@@ -144,7 +84,7 @@ git commit -m "..."
 git push
 ```
 
-4.  按需要构建相关 Mod worktree。
+4.  按需要构建相关 版本项目。
 
 共享资源变化本身不要求在每个 Mod branch 制造额外 commit。
 
@@ -168,134 +108,40 @@ git -C ".\projects\26.2-fabric" push
 
 ## 8. 新增版本
 
-不要重新 clone 整个 Mod repository。通过 `projects/.git-store` 创建
-worktree。
+已有远程分支时，在根目录执行下面的 PowerShell 命令。将示例版本名替换为新增分支，目标目录应当尚不存在。
 
-如果新版本没有合理的历史继承关系，可建立 orphan branch：
-
-``` powershell
-git -C ".\projects\.git-store" worktree add `
-    --detach `
-    "$PWD\projects\<新版本目录>" `
-    main
-
-git -C ".\projects\<新版本目录>" switch --orphan <新branch>
+```powershell
+$name = '1.21.1-neoforge'
+git clone --single-branch --branch $name https://github.com/zib-ura/better-loot-zibura "projects/$name"
 ```
 
-导入源码时排除缓存和构建目录：
-
-``` powershell
-robocopy `
-    "<源项目>" `
-    ".\projects\<新版本目录>" `
-    /E `
-    /XD ".gradle" ".idea" "build" "run"
-```
-
-然后：
-
-``` powershell
-git -C ".\projects\<新版本目录>" status --short
-git -C ".\projects\<新版本目录>" add .
-git -C ".\projects\<新版本目录>" commit -m "chore: import <版本> project"
-git -C ".\projects\<新版本目录>" push -u origin <新branch>
-```
-
-如果保留了 `.backup`，等 commit、push、状态检查以及必要的 build
-验证全部成功后再删除。
+全新版本需要先确定继承哪个版本的历史，或从独立初始提交开始。远程分支建立后再按上面的方法配置本地副本。将新目录加入 IDEA 的 Git 映射，检查构建目标及共享资源路径。
 
 ## 9. 健康检查
 
-Workspace：
-
-``` powershell
-git status
-git branch -vv
-```
-
-全部 Mod worktree：
-
-``` powershell
-$versions = @(
-    "1.20.1-fabric",
-    "1.20.1-forge",
-    "1.21.1-fabric",
-    "1.21.1-neoforge",
-    "1.21.11-neoforge",
-    "26.1.2-neoforge",
-    "26.2-fabric",
-    "26.2-neoforge",
-    "26.3-neoforge"
-)
-
-foreach ($v in $versions) {
-    Write-Host "`n========== $v ==========" -ForegroundColor Cyan
-    git -C ".\projects\$v" status --short --branch
+```powershell
+git status -sb
+Get-ChildItem projects -Directory | Where-Object { Test-Path "$_/.git" -PathType Container } | ForEach-Object {
+    git -C $_.FullName status -sb
+    git -C $_.FullName config --get remote.origin.fetch
 }
 ```
 
-查看 worktree：
+领先或落后数量依据本地远程跟踪记录。需要最新数据时在相应仓库执行 git fetch origin。
 
-``` powershell
-git -C ".\projects\.git-store" worktree list
-```
+## 10. 忽略范围与历史备份
 
-清理失效 metadata：
+不要强制将 projects/、workspace/、generated/、datapacks/、Better Loot Builds/ 或 resources/structure/ 纳入根仓库。resources/1constants/structure/ 是正式源码。
 
-``` powershell
-git -C ".\projects\.git-store" worktree prune
-```
+原共享仓库已归档。旧版工作树恢复脚本会恢复迁移时的本地分支和索引，无法撤销 GitHub 改名。回退前另存后续改动，回退后按下表重新关联上游。
 
-中文路径显示为转义字节时：
+| 迁移前名称 | 当前远程分支 |
+|---|---|
+| 1.20.1 | origin/1.20.1-forge |
+| 1.21.1 | origin/1.21.1-neoforge |
+| 26.3_neoforge | origin/26.3-neoforge |
 
-``` powershell
-git config --global core.quotepath false
-```
-
-## 10. 禁止/避免
-
-不要强制把 `projects/` 加入 Workspace：
-
-``` powershell
-git add -f projects
-```
-
-通常不要提交：
-
-``` text
-generated/
-datapacks/
-Better Loot Builds/
-resources/structure/
-```
-
-注意：`resources/1constants/structure/` 与 `resources/structure/`
-不同，前者是源数据，应正常跟踪。
-
-不要删除 worktree 中的 `.git` 文件。worktree 的 `.git` 通常是指向共享
-Git 数据库的文件，这是正常结构。
-
-不要通过在同一 worktree 中频繁切换版本 branch 来开发；直接打开目标
-worktree。
-
-## 11. 快速判断提交位置
-
-``` text
-resources/... ─┐
-tools/...     ─┴→ Workspace repo → main
-
-projects/1.21.1-neoforge/... → Mod repo → 1.21.1
-projects/26.2-fabric/...     → Mod repo → 26.2-fabric
-projects/26.3-neoforge/...   → Mod repo → 26.3_neoforge
-```
-
-日常记忆：
-
-**Mod 代码：打开对应 worktree → 开发 → 构建/测试 → IDEA"提交并推送"。**
-
-**共享资源/生成器：根 Workspace 修改 → 验证 → 提交并推送 `main`。**
-
-## 12. 迁移完成时的基线
+## 11. 早期共享工作树迁移基线（历史记录）
 
 ``` text
 1.20.1-fabric       0d5dd3d
