@@ -7,7 +7,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -56,29 +55,22 @@ public final class ConvertibleRecipeHandler {
                     ResourceLocation targetId = ForgeRegistries.ITEMS.getKey(targetItem);
                     if (sourceId == null || targetId == null) continue;
 
-                    boolean sourceHasBottle = hasBottleContainer(sourceItem);
-                    boolean targetHasBottle = hasBottleContainer(targetItem);
-
-                    // 瓶装 -> 瓶装不能使用普通 ShapelessRecipe。
-                    // source 会返还一个空瓶，而 target 本身已经包含瓶子，
-                    // 否则会导致玻璃瓶复制。
-                    if (sourceHasBottle && targetHasBottle) {
-                        continue;
-                    }
+                    ItemStack result = new ItemStack(targetItem, 1);
+                    if (!ItemLookup.matchesOriginal(result, targetItem)) continue;
 
                     NonNullList<Ingredient> ingredients = NonNullList.create();
                     ItemStack source = new ItemStack(sourceItem);
                     if (!ItemLookup.matchesOriginal(source, sourceItem)) continue;
                     ingredients.add(Ingredient.of(source));
 
-                    // 无瓶 -> 有瓶：额外消耗一个玻璃瓶防刷
-                    if (!sourceHasBottle && targetHasBottle) {
-                        ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
-                        if (!ItemLookup.matchesOriginal(bottle, Items.GLASS_BOTTLE)) continue;
-                        ingredients.add(Ingredient.of(bottle));
+                    // 只补产物需要的容器。原料的容器由 Forge 合成流程自动返还。
+                    if (result.hasCraftingRemainingItem()) {
+                        ItemStack container = result.copy().getCraftingRemainingItem();
+                        // 已声明容器却拿到空堆时跳过整条配方，避免产生空原料。
+                        if (container.isEmpty()) continue;
+                        ingredients.add(Ingredient.of(container));
                     }
 
-                    // 1.20.1 中 ResourceLocation 构造函数为 new ResourceLocation(namespace, path)
                     ResourceLocation recipeId = fromNamespaceAndPath(
                             better_loot_zibura.MOD_ID,
                             String.format("convertible/%s_from_%s_%s_to_%s_%s",
@@ -86,9 +78,6 @@ public final class ConvertibleRecipeHandler {
                                     sourceId.getNamespace(), sourceId.getPath(),
                                     targetId.getNamespace(), targetId.getPath())
                     );
-                    ItemStack result = new ItemStack(targetItem, 1);
-                    if (!ItemLookup.matchesOriginal(result, targetItem)) continue;
-
                     // 1.20.1 ShapelessRecipe
                     ShapelessRecipe recipe = new ShapelessRecipe(
                             recipeId,
@@ -120,10 +109,5 @@ public final class ConvertibleRecipeHandler {
         } catch (Exception e) {
             com.mojang.logging.LogUtils.getLogger().error("[BetterLoot] Failed to register convertible recipes", e);
         }
-    }
-
-    private static boolean hasBottleContainer(Item item) {
-        ItemStack remaining = item.getCraftingRemainingItem(new ItemStack(item));
-        return ItemLookup.matchesOriginal(remaining, Items.GLASS_BOTTLE);
     }
 }
