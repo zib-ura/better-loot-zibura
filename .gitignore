@@ -21,3 +21,5 @@ __pycache__/
 
 # Structure source/cache - do not version
 /resources/structure/
+# Local development workspace
+/workspace/
