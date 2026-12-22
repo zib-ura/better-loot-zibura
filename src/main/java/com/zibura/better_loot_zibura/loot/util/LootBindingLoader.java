@@ -182,7 +182,7 @@ public class LootBindingLoader {
                 continue;
             }
             LootPool pool = InjectFinalPools.buildLootPool(
-                    resolvedGroups,
+                    name.toString(), resolvedGroups,
                     minRolls,
                     maxRolls,
                     mergedConditions,

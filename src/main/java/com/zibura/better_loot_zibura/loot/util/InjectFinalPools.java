@@ -43,7 +43,38 @@ public final class InjectFinalPools {
     private InjectFinalPools() {}
 
 
+    private record CountRange(int min, int max) {
+        static final CountRange DEFAULT = new CountRange(1, 1);
+
+        // Only explicit bounds can invalidate a declaration. Inherited bounds yield.
+        CountRange resolve(Integer lower, Integer upper) {
+            if ((lower != null && lower < 0) || (upper != null && upper < 0)
+                    || (lower != null && upper != null && lower > upper)) {
+                return null;
+            }
+            if (lower == null && upper == null) return this;
+            int resolvedMin = lower != null ? lower : min;
+            int resolvedMax = upper != null ? upper : max;
+            if (resolvedMin > resolvedMax) {
+                if (upper == null) resolvedMax = resolvedMin;
+                else resolvedMin = Math.min(1, resolvedMax);
+            }
+            return new CountRange(resolvedMin, resolvedMax);
+        }
+    }
+
     public static LootPool buildLootPool(
+            List<GroupDTO> configList,
+            int minRolls,
+            int maxRolls,
+            JsonObject conditionJson,
+            HolderLookup.Provider registries
+    ) {
+        return buildLootPool("<unknown>", configList, minRolls, maxRolls, conditionJson, registries);
+    }
+
+    static LootPool buildLootPool(
+            String tableId,
             List<GroupDTO> configList,
             int minRolls,
             int maxRolls,
@@ -62,6 +93,12 @@ public final class InjectFinalPools {
                 continue;
             }
 
+            CountRange groupCount = CountRange.DEFAULT.resolve(group.min, group.max);
+            if (groupCount == null) {
+                LOGGER.error("Skipping invalid group: table={}, group={}, min={}, max={} (expected 0 <= min <= max)",
+                        tableId, group.groupName, group.min, group.max);
+                continue;
+            }
             GroupDTO cleanGroup = new GroupDTO();
             cleanGroup.items = new ArrayList<>();
 
@@ -83,7 +120,16 @@ public final class InjectFinalPools {
             for (ItemDTO rawItem : group.items) {
                 // Explicit zero/negative ratio disables the item.
                 if (rawItem.ratio <= 0.0) continue;
+                CountRange count = groupCount.resolve(rawItem.min, rawItem.max);
+                if (count == null) {
+                    LOGGER.error("Skipping invalid item: table={}, group={}, item={}, min={}, max={} (expected 0 <= min <= max)",
+                            tableId, cleanGroup.groupName, rawItem.id != null ? rawItem.id : rawItem.reference,
+                            rawItem.min, rawItem.max);
+                    continue;
+                }
                 ItemDTO item = copyItemConfig(rawItem);
+                item.min = count.min();
+                item.max = count.max();
 
                 if (item.reference != null) {
                     String resolvedId = ItemUnificationSolver.resolveReference(item.reference);
@@ -196,12 +242,8 @@ public final class InjectFinalPools {
                 entryBuilder.setWeight(weight);
                 applyItemConditions(entryBuilder, item, group);
 
-                int maxCount = item.max != null ? item.max : (group.max != null ? group.max : 1);
-                int minCount = (item.min != null && item.max != null)
-        ? item.min
-        : ((item.max != null && group.min != null && item.max < group.min)
-            ? 0
-            : (group.min != null ? group.min : 1));
+                int maxCount = item.max;
+                int minCount = item.min;
 
                 entryBuilder.apply(SetItemCountFunction.setCount(UniformGenerator.between(minCount, maxCount)));
 
