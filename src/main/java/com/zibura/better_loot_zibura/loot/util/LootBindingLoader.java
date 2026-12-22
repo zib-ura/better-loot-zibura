@@ -126,7 +126,7 @@ public class LootBindingLoader {
             List<GroupDTO> resolvedGroups = LootEvaluationContext.resolveGroupList(groupElem);
 
             var pool = InjectFinalPools.buildLootPool(
-                    resolvedGroups, minRolls, maxRolls, mergedConditions, registries);
+                    target, resolvedGroups, minRolls, maxRolls, mergedConditions, registries);
             if (pool != null) {
                 tableBuilder.pool(pool);
                 injectedPools++;
