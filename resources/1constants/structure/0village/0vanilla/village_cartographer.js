@@ -50,7 +50,7 @@ const village_cartographer_marking_materials = [
             { id: "minecraft:white_banner", ratio: 10 },
             { id: "minecraft:blue_banner", ratio: 5 },
             { id: "minecraft:red_banner", ratio: 5 },
-            { id: "minecraft:frame", ratio: 12 }, 
+            { id: "minecraft:item_frame", ratio: 12 },
             { id: "minecraft:glow_item_frame", ratio: 4 }, 
         ]
     }

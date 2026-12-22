@@ -74,7 +74,7 @@ const village_ocean_wealth_equipment = [
             { id: "minecraft:charcoal", ratio: 10 },
             { id: "minecraft:glass_bottle", ratio: 10 },
             { id: "minecraft:bowl", ratio: 10 },
-            { id: "minecraft:oat_boat", ratio: 10 },
+            { id: "minecraft:oak_boat", ratio: 10 },
             { id: "supplementaries:sack", ratio: 10 },       
             { id: "farmersdelight:wooden_basket", ratio: 10 },       
             { id: "kaleidoscope_cookery:fruit_basket", ratio: 10 },   
