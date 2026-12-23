@@ -225,7 +225,7 @@ public final class InjectFinalPools {
                     entryBuilder = LootTableEntry.builder(lootTableKey);
                 } else {
                     Item itemObj = Registries.ITEM.get(Identifier.of(item.id));
-                    if (itemObj == null) continue;
+                    if (!ItemLookup.isValid(itemObj)) continue;
                     entryBuilder = ItemEntry.builder(itemObj);
                     isNormalItem = true;
                 }
@@ -505,8 +505,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        Identifier id = Identifier.tryParse(item.id);
-        return id != null && Registries.ITEM.containsId(id);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {

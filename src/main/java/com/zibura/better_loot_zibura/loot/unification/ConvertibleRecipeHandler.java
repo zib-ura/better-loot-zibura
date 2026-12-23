@@ -1,11 +1,11 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import net.minecraft.item.Item;
-import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 
@@ -47,26 +47,15 @@ public final class ConvertibleRecipeHandler {
             }
 
             for (Item source : validItems) {
-                boolean sourceHasBottle = isBottledItem(source);
-
                 for (Item target : validItems) {
                     if (source == target) {
                         continue;
                     }
 
-                    boolean targetHasBottle = isBottledItem(target);
-
-                    /*
-                     * 瓶装 -> 瓶装：
-                     *
-                     * 普通 shapeless recipe 会让 source 自动返还空瓶，
-                     * target 本身又已经是瓶装物，因此会复制瓶子。
-                     *
-                     * 直接跳过。
-                     */
-                    if (sourceHasBottle && targetHasBottle) {
-                        continue;
-                    }
+                    Item container = target.getRecipeRemainder();
+                    if (container != null && !ItemLookup.isValid(container)) continue;
+                    Identifier containerId = container == null ? null : Registries.ITEM.getId(container);
+                    if (container != null && containerId == null) continue;
 
                     Identifier sourceId = Registries.ITEM.getId(source);
                     Identifier targetId = Registries.ITEM.getId(target);
@@ -85,20 +74,13 @@ public final class ConvertibleRecipeHandler {
                         continue;
                     }
 
-                    /*
-                     * 普通 -> 瓶装：
-                     * 需要额外消耗一个 glass bottle。
-                     */
-                    boolean needsBottle =
-                            !sourceHasBottle && targetHasBottle;
-
                     recipes.put(
                             recipeId,
                             createRecipeJson(
                                     groupKey,
                                     sourceId,
                                     targetId,
-                                    needsBottle
+                                    containerId
                             )
                     );
 
@@ -149,7 +131,7 @@ public final class ConvertibleRecipeHandler {
 
             Item item = Registries.ITEM.get(id);
 
-            if (item == Items.AIR) {
+            if (!ItemLookup.isValid(item)) {
                 continue;
             }
 
@@ -161,15 +143,11 @@ public final class ConvertibleRecipeHandler {
         return result;
     }
 
-    private static boolean isBottledItem(Item item) {
-        return item.getRecipeRemainder() == Items.GLASS_BOTTLE;
-    }
-
     private static JsonObject createRecipeJson(
             String groupKey,
             Identifier source,
             Identifier target,
-            boolean needsBottle
+            Identifier containerId
     ) {
         JsonObject recipe = new JsonObject();
 
@@ -190,13 +168,13 @@ public final class ConvertibleRecipeHandler {
         );
         ingredients.add(sourceIngredient);
 
-        if (needsBottle) {
-            JsonObject bottleIngredient = new JsonObject();
-            bottleIngredient.addProperty(
+        if (containerId != null) {
+            JsonObject containerIngredient = new JsonObject();
+            containerIngredient.addProperty(
                     "item",
-                    "minecraft:glass_bottle"
+                    containerId.toString()
             );
-            ingredients.add(bottleIngredient);
+            ingredients.add(containerIngredient);
         }
 
         recipe.add(

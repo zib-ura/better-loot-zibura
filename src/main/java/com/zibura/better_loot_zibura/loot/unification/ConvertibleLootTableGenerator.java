@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -47,7 +48,7 @@ public final class ConvertibleLootTableGenerator {
                 Identifier itemIdentifier = Identifier.tryParse(itemId);
                 if (itemIdentifier != null && Registries.ITEM.containsId(itemIdentifier)) {
                     Item item = Registries.ITEM.get(itemIdentifier);
-                    if (item != null) {
+                    if (ItemLookup.isValid(item)) {
                         poolBuilder.with(ItemEntry.builder(item).weight(1));
                         validItemCount++;
                     }
