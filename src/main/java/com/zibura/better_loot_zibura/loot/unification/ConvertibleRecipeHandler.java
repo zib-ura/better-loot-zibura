@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.zibura.better_loot_zibura.better_loot_zibura;
@@ -7,7 +8,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.resources.Resource;
@@ -67,25 +67,16 @@ public final class ConvertibleRecipeHandler {
             }
 
             for (Item source : validItems) {
-                boolean sourceHasBottle =
-                        isBottledItem(source);
-
                 for (Item target : validItems) {
                     if (source == target) {
                         continue;
                     }
 
-                    boolean targetHasBottle =
-                            isBottledItem(target);
-
-                    /*
-                     * If both items already have glass-bottle crafting
-                     * remainder semantics, a normal shapeless conversion
-                     * would create an unwanted extra bottle.
-                     */
-                    if (sourceHasBottle && targetHasBottle) {
-                        continue;
-                    }
+                    ItemStackTemplate remainder = target.getCraftingRemainder();
+                    Item container = remainder == null ? null : remainder.item().value();
+                    if (container != null && !ItemLookup.isValid(container)) continue;
+                    Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
+                    if (container != null && containerId == null) continue;
 
                     Identifier sourceId =
                             BuiltInRegistries.ITEM.getKey(source);
@@ -102,8 +93,7 @@ public final class ConvertibleRecipeHandler {
 
                     if (result.containsKey(recipeId)) continue;
 
-                    boolean needsBottle = !sourceHasBottle && targetHasBottle;
-                    result.put(recipeId, createRecipeJson(sourceId, targetId, needsBottle));
+                    result.put(recipeId, createRecipeJson(sourceId, targetId, containerId));
                     generated++;
                 }
             }
@@ -151,7 +141,7 @@ public final class ConvertibleRecipeHandler {
             Item item =
                     BuiltInRegistries.ITEM.getValue(id);
 
-            if (item == null || item == Items.AIR) {
+            if (!ItemLookup.isValid(item)) {
                 continue;
             }
 
@@ -163,18 +153,10 @@ public final class ConvertibleRecipeHandler {
         return result;
     }
 
-    private static boolean isBottledItem(Item item) {
-        ItemStackTemplate remainder =
-                item.getCraftingRemainder();
-
-        return remainder != null
-                && remainder.item().value() == Items.GLASS_BOTTLE;
-    }
-
     private static JsonObject createRecipeJson(
             Identifier source,
             Identifier target,
-            boolean needsBottle
+            Identifier containerId
     ) {
         JsonObject recipe = new JsonObject();
 
@@ -188,8 +170,8 @@ public final class ConvertibleRecipeHandler {
         // Minecraft 26.3 ingredients use item ID strings, not {"item": "..."} objects.
         ingredients.add(source.toString());
 
-        if (needsBottle) {
-            ingredients.add("minecraft:glass_bottle");
+        if (containerId != null) {
+            ingredients.add(containerId.toString());
         }
 
         recipe.add(
