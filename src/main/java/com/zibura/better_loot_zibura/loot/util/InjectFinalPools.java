@@ -217,7 +217,7 @@ public final class InjectFinalPools {
                 } else {
                     ResourceLocation itemLoc = ResourceLocation.parse(item.id);
                     Item itemObj = BuiltInRegistries.ITEM.get(itemLoc);
-                    if (itemObj == null || itemObj == BuiltInRegistries.ITEM.get(BuiltInRegistries.ITEM.getDefaultKey())) {
+                    if (!ItemLookup.isValid(itemObj)) {
                         continue;
                     }
                     entryBuilder = LootItem.lootTableItem(itemObj);
@@ -492,8 +492,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        ResourceLocation rl = ResourceLocation.tryParse(item.id);
-        return rl != null && BuiltInRegistries.ITEM.containsKey(rl);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {
