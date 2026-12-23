@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.mojang.logging.LogUtils;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
@@ -59,8 +60,8 @@ public final class ConvertibleLootTableGenerator {
                 Identifier itemRl = Identifier.tryParse(itemId);
                 if (itemRl != null) {
                     // 1.21.1 推荐从 BuiltInRegistries.ITEM 查找
-                    Optional<Holder.Reference<Item>> itemHolder = BuiltInRegistries.ITEM.getHolder(itemRl);
-                    if (itemHolder.isPresent()) {
+                    Optional<Holder.Reference<Item>> itemHolder = BuiltInRegistries.ITEM.get(itemRl);
+                    if (itemHolder.isPresent() && ItemLookup.isValid(itemHolder.get().value())) {
                         poolBuilder.add(LootItem.lootTableItem(itemHolder.get().value()).setWeight(1));
                         validItemCount++;
                     }
@@ -94,7 +95,7 @@ public final class ConvertibleLootTableGenerator {
 
         try {
             // 1.21.1: LootTable 统一位于 server.reloadableRegistries() 容器中
-            var registryLookup = server.reloadableRegistries().get();
+            var registryLookup = server.reloadableRegistries().lookup();
             var lootRegistry = registryLookup.lookupOrThrow(Registries.LOOT_TABLE);
 
             if (lootRegistry instanceof MappedRegistry<?> mappedRegistry) {
@@ -109,12 +110,12 @@ public final class ConvertibleLootTableGenerator {
                 GENERATED_TABLES.forEach((id, table) -> {
                     ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, id);
                     ProblemReporter.Collector collector = new ProblemReporter.Collector();
-                    var registryAccess = server.reloadableRegistries().get();
+                    var registryAccess = server.reloadableRegistries().lookup();
 
                     ValidationContext validationContext = new ValidationContext(
                             collector,
                             LootContextParamSets.ALL_PARAMS,
-                            registryAccess.asGetterLookup() // 转为 HolderGetter.Provider
+                            registryAccess
                     );
                     table.validate(validationContext);
 

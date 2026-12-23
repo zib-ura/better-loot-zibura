@@ -94,8 +94,8 @@ public class FillSeedBundleFunction extends LootItemConditionalFunction {
         for (String seedId : selectedSeeds) {
             Identifier itemLoc = Identifier.tryParse(seedId);
             if (itemLoc != null) {
-                Item item = BuiltInRegistries.ITEM.get(itemLoc);
-                if (item != null && item != BuiltInRegistries.ITEM.get(BuiltInRegistries.ITEM.getDefaultKey())) {
+                Item item = BuiltInRegistries.ITEM.getValue(itemLoc);
+                if (item != null && item != BuiltInRegistries.ITEM.getValue(BuiltInRegistries.ITEM.getDefaultKey())) {
                     int countRange = Math.max(1, this.maxCount - this.minCount + 1);
                     int count = this.minCount + random.nextInt(countRange);
                     bundleItems.add(new ItemStack(item, count));

@@ -1,10 +1,9 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.resources.Identifier;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -72,8 +71,9 @@ public final class ItemUnificationSolver {
      */
     public static String resolveReference(String reference) {
         if (reference == null || reference.isEmpty()) return null;
-        if (RESOLVED_CACHE.containsKey(reference)) {
-            return RESOLVED_CACHE.get(reference);
+        String cached = RESOLVED_CACHE.get(reference);
+        if (cached != null && ItemLookup.findValidItem(cached) != null) {
+            return cached;
         }
 
         // 1. 特殊匹配：lootjs:xxx_and_xxx_block (优先 _block 方块，后单物品)
@@ -83,12 +83,10 @@ public final class ItemUnificationSolver {
             String crateRef = baseName + "_block";
             String singleRef = baseName;
 
-            List<String> candidates = ALL_MAP.get(crateRef);
-            if (candidates == null || candidates.isEmpty()) {
-                candidates = ALL_MAP.get(singleRef);
+            String validId = findFirstValidItem(ALL_MAP.get(crateRef));
+            if (validId == null) {
+                validId = findFirstValidItem(ALL_MAP.get(singleRef));
             }
-
-            String validId = findFirstValidItem(candidates);
             if (validId != null) {
                 RESOLVED_CACHE.put(reference, validId);
                 return validId;
@@ -113,8 +111,7 @@ public final class ItemUnificationSolver {
     private static String findFirstValidItem(List<String> candidates) {
         if (candidates == null) return null;
         for (String id : candidates) {
-            Identifier rl = Identifier.tryParse(id);
-            if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) {
+            if (ItemLookup.findValidItem(id) != null) {
                 return id;
             }
         }

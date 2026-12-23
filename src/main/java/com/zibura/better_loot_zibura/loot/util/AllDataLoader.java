@@ -56,42 +56,81 @@ public final class AllDataLoader {
         loadJsonsFromAllMods("better_loot_zibura/loot_bindings", LootBindingLoader::collectBindings);
     }
 
-    public static void loadUnifications(String subFolder, BiConsumer<String, JsonObject> consumer) {
-        scanJsonFiles(subFolder, (path, jsonElement) -> {
-            if (jsonElement.isJsonObject()) {
-                String fileName = path.getFileName().toString();
-                String key = fileName.substring(0, fileName.lastIndexOf('.'));
-                consumer.accept(key, jsonElement.getAsJsonObject());
+    public static void loadUnifications(
+            String subFolder,
+            BiConsumer<String, JsonObject> consumer
+    ) {
+        scanJsonFiles(subFolder, (relativePath, jsonElement) -> {
+            if (!jsonElement.isJsonObject()) {
+                return;
             }
+
+            int slash = relativePath.lastIndexOf('/');
+            String fileName = slash >= 0
+                    ? relativePath.substring(slash + 1)
+                    : relativePath;
+
+            int dot = fileName.lastIndexOf('.');
+            if (dot <= 0) {
+                return;
+            }
+
+            String key = fileName.substring(0, dot);
+            consumer.accept(key, jsonElement.getAsJsonObject());
         });
     }
 
-    public static void loadJsonsFromAllMods(String subFolder, Consumer<JsonElement> jsonConsumer) {
-        scanJsonFiles(subFolder, (path, jsonElement) -> jsonConsumer.accept(jsonElement));
+    public static void loadJsonsFromAllMods(
+            String subFolder,
+            Consumer<JsonElement> jsonConsumer
+    ) {
+        scanJsonFiles(
+                subFolder,
+                (relativePath, jsonElement) -> jsonConsumer.accept(jsonElement)
+        );
     }
 
     /**
      * 通用 JSON 扫描与解析入口
      */
-    private static void scanJsonFiles(String subFolder, BiConsumer<Path, JsonElement> fileProcessor) {
-        for (IModFileInfo modInfo : ModList.get().getModFiles()) {
-            Path dir = modInfo.getFile().findResource("data", MOD_ID, subFolder);
-            if (dir == null || !Files.exists(dir) || !Files.isDirectory(dir)) continue;
+    private static void scanJsonFiles(
+            String subFolder,
+            BiConsumer<String, JsonElement> fileProcessor
+    ) {
+        String root = "data/" + MOD_ID + "/" + subFolder;
 
-            try (var stream = Files.walk(dir)) {
-                stream.filter(p -> p.toString().endsWith(".json")).forEach(jsonPath -> {
-                    try (InputStream in = Files.newInputStream(jsonPath);
-                         InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+        for (IModFileInfo modInfo : ModList.get().getModFiles()) {
+            var modFile = modInfo.getFile();
+            var contents = modFile.getContents();
+
+            try {
+                contents.visitContent(root, (relativePath, resource) -> {
+                    if (!relativePath.endsWith(".json")) {
+                        return;
+                    }
+
+                    try (var reader = resource.bufferedReader()) {
                         JsonElement jsonElement = JsonParser.parseReader(reader);
+
                         if (jsonElement != null) {
-                            fileProcessor.accept(jsonPath, jsonElement);
+                            fileProcessor.accept(relativePath, jsonElement);
                         }
                     } catch (Exception e) {
-                        LOGGER.error("Failed to parse JSON file: {}", jsonPath, e);
+                        LOGGER.error(
+                                "Failed to parse JSON file [{}] in mod [{}]",
+                                relativePath,
+                                modFile.getId(),
+                                e
+                        );
                     }
                 });
             } catch (Exception e) {
-                LOGGER.error("Failed to walk directory [{}] in mod [{}]", dir, modInfo.moduleName(), e);
+                LOGGER.error(
+                        "Failed to scan directory [{}] in mod [{}]",
+                        root,
+                        modFile.getId(),
+                        e
+                );
             }
         }
     }

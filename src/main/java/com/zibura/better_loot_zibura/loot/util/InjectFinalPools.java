@@ -50,9 +50,11 @@ public final class InjectFinalPools {
 
         List<GroupDTO> cleanConfig = new ArrayList<>();
         for (GroupDTO group : configList) {
+            // Explicit zero/negative weight disables the whole group.
+            if (group.groupWeight <= 0.0) continue;
             GroupDTO cleanGroup = new GroupDTO();
             cleanGroup.groupName = group.groupName != null ? group.groupName : "default";
-            cleanGroup.groupWeight = group.groupWeight > 0 ? group.groupWeight : 1.0;
+            cleanGroup.groupWeight = group.groupWeight;
             cleanGroup.min = group.min;
             cleanGroup.max = group.max;
             cleanGroup.damage = group.damage;
@@ -68,6 +70,8 @@ public final class InjectFinalPools {
 
             double totalRatio = 0.0;
             for (ItemDTO rawItem : group.items) {
+                // Explicit zero/negative ratio disables the item.
+                if (rawItem.ratio <= 0.0) continue;
                 ItemDTO item = copyItemConfig(rawItem);
 
                 if (item.reference != null) {
@@ -102,7 +106,7 @@ public final class InjectFinalPools {
 
                 if (isValidItem(item)) {
                     cleanGroup.items.add(item);
-                    totalRatio += (item.ratio > 0 ? item.ratio : 1.0);
+                    totalRatio += item.ratio;
                 }
             }
 
@@ -151,7 +155,7 @@ public final class InjectFinalPools {
                     .sum();
 
             for (ItemDTO item : group.items) {
-                double ratio = item.ratio > 0 ? item.ratio : 1.0;
+                double ratio = item.ratio;
                 int weight = (int) Math.max(1, (group.groupWeight * ratio * COMMON_MULTIPLIER) / groupTotalRatio);
 
                 LootPoolSingletonContainer.Builder<?> entryBuilder;
@@ -166,10 +170,16 @@ public final class InjectFinalPools {
                     );
                 } else {
                     Identifier itemLoc = Identifier.parse(item.id);
-                    Item itemObj = BuiltInRegistries.ITEM.get(itemLoc);
-                    if (itemObj == null || itemObj == BuiltInRegistries.ITEM.get(BuiltInRegistries.ITEM.getDefaultKey())) {
+
+                    Optional<Holder.Reference<Item>> itemHolder =
+                            BuiltInRegistries.ITEM.get(itemLoc);
+
+                    if (itemHolder.isEmpty() || !ItemLookup.isValid(itemHolder.get().value())) {
                         continue;
                     }
+
+                    Item itemObj = itemHolder.get().value();
+
                     entryBuilder = LootItem.lootTableItem(itemObj);
                     isNormalItem = true;
                 }
@@ -178,8 +188,11 @@ public final class InjectFinalPools {
                 applyItemConditions(entryBuilder, item, group);
 
                 int maxCount = item.max != null ? item.max : (group.max != null ? group.max : 1);
-                int minCount = (item.max != null && group.min != null && item.max < group.min)
-                        ? 0 : (item.min != null ? item.min : (group.min != null ? group.min : 1));
+                int minCount = (item.min != null && item.max != null)
+        ? item.min
+        : ((item.max != null && group.min != null && item.max < group.min)
+            ? 0
+            : (group.min != null ? group.min : 1));
 
                 entryBuilder.apply(SetItemCountFunction.setCount(UniformGenerator.between(minCount, maxCount)));
 
@@ -305,12 +318,16 @@ public final class InjectFinalPools {
 
         // 药水
         String potionId = item.potion != null ? item.potion : group.potion;
+
         if (potionId != null) {
             Identifier potionLoc = Identifier.parse(potionId);
-            if (BuiltInRegistries.POTION.containsKey(potionLoc)) {
-                Holder<Potion> potionHolder = BuiltInRegistries.POTION.wrapAsHolder(BuiltInRegistries.POTION.get(potionLoc));
-                entryBuilder.apply(SetPotionFunction.setPotion(potionHolder));
-            }
+
+            BuiltInRegistries.POTION.get(potionLoc)
+                    .ifPresent(potionHolder ->
+                            entryBuilder.apply(
+                                    SetPotionFunction.setPotion(potionHolder)
+                            )
+                    );
         }
 
         // 随机附魔等级
@@ -443,8 +460,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        Identifier rl = Identifier.tryParse(item.id);
-        return rl != null && BuiltInRegistries.ITEM.containsKey(rl);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {
