@@ -1,6 +1,6 @@
 # 同类物品转换配方指南
 
-适用于 Minecraft 1.20.1 Forge。实现见 [ConvertibleRecipeHandler.java](../projects/1.20.1-forge/src/main/java/com/zibura/better_loot_zibura/loot/unification/ConvertibleRecipeHandler.java)。其他版本迁移时另见 [OEI 兼容检查](OEI_MIGRATION.md)。
+以 Minecraft 1.20.1 Forge 的 [ConvertibleRecipeHandler.java](../projects/1.20.1-forge/src/main/java/com/zibura/better_loot_zibura/loot/unification/ConvertibleRecipeHandler.java) 为例。不同版本的配方入口、测试包用法和验证进度见 [跨版本修复追踪表](VERSION_FIXES.md)。替换规则见 [OEI 兼容检查](OEI_MIGRATION.md)。
 
 ## 哪些物品可以互转
 
@@ -27,3 +27,16 @@
 2. 用 `ItemLookup` 校验候选和实际输入、输出的物品身份。产物声明有剩余物却返回空堆时，跳过整个转换方向，避免空原料进入配方。
 3. 对自返工具、一次返还多个物品、空容器本身有剩余物或依赖 NBT 的物品，先验证双向转换。当前逻辑只追加一个普通原料槽，无法保证这些特殊物品的数量和状态守恒。无法安全互转时放入 `inconvertible`。
 4. 重启服务端，分别测试缺容器、错误容器和正确容器。检查取走产物后的工作台和背包，再反向转换，核对各类容器总数。用一格圆石确认无关输入无法合成。单独执行 `/reload` 不会触发启动事件。
+
+## 实测记录
+
+玩家确认 1.20.1 Forge 容器改动（9904566）的 10 项工作台测试全部通过。测试包 BLZ-container-test-1.20.1.zip 在临时世界中添加以下三组候选，配方由 Better Loot 生成。使用 `/function blztest:kit` 领取材料。
+
+| 测试组 | 已验证结果 |
+| --- | --- |
+| 苹果 ↔ 牛奶桶 | 苹果加空桶可转换，反向返还空桶。单放苹果或加碗均不触发目标配方。 |
+| 蜂蜜瓶 ↔ 水桶 | 正向补空桶、返玻璃瓶，反向补玻璃瓶、返空桶。 |
+| 岩浆桶 ↔ 细雪桶 | 双向都需空桶并返还空桶，单放岩浆桶不触发转换。 |
+| 圆石 | 未出现异常作物转换。 |
+
+后两组容器互转各重复十次，容器总数保持不变。本轮未覆盖禁用容器、战利品实际掉落或 `/reload` 后的行为。

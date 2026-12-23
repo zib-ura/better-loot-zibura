@@ -1,0 +1,22 @@
+--- a/resources/1constants/structure/minecraft/woodland_mansion.js
++++ b/resources/1constants/structure/minecraft/woodland_mansion.js
+@@ -455,7 +455,7 @@
+     [woodland_mansion_all_village_house_special_dish, 2, 3],
+     [woodland_mansion_all_village_house_common_dish, 2, 3],
+     [woodland_mansion_alcohol, 0, 1],
+-    [common_cooking_equipment, 1, 1],
++    [[{groupName: "common_cooking_equipment", groupWeight: 1, items: common_cooking_equipment}], 1, 1],
+ ];
+ 
+ const loot_woodland_mansion = [
+--- a/resources/1constants/structure/mod/t_and_t/pillager_outpost_food.js
++++ b/resources/1constants/structure/mod/t_and_t/pillager_outpost_food.js
+@@ -70,7 +70,7 @@
+     [village_swamp_drinks, 1, 2, { matchBiome: "minecraft:swamp" } ],
+ 
+     // 森林 (Forest)
+-    [village_plains_dish, 1, 1, { matchBiome: "#minecraft:is_forest" } ],
++    [[{groupName: "village_plains_dish", groupWeight: 1, items: village_plains_dish}], 1, 1, { matchBiome: "#minecraft:is_forest" } ],
+     [village_plains_drinks, 1, 2, { matchBiome: "#minecraft:is_forest" } ],
+ 
+ ];

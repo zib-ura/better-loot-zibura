@@ -1,5 +1,11 @@
 # Better Loot Zibura 开发上下文
 
+继续本轮工作先看 [问题清单、方案与验收顺序](LOOT_ISSUES.md) 和 [逐目标引用明细](LOOT_REFERENCE_FINDINGS.tsv)。共享 JS 已修正并完成三端静态复查，旧空池补丁和引用明细仅作修复前对照。
+
+对齐战利品加载逻辑前先看 [12 版本功能审计与进度](VERSION_AUDIT.md) 和 [37 条绑定回归用例](LOOT_BINDING_FAILURES.tsv)。1.20.1 Fabric 已恢复 284/284。不要用旧 generated 目录的测试结果代替当前共享 JS。
+
+处理公共问题时，先核对 [跨版本修复追踪表](VERSION_FIXES.md)。按版本记录代码、编译和实机结果，保留各分支原有改动。
+
 修改同类物品互转时，先看 [转换配方指南](CRAFTING_GUIDE.md)，其中列出了容器消耗、返还和双向测试方法。
 
 跨版本迁移物品检测、转换配方和战利品时，先看 [OEI 兼容与回归检查](OEI_MIGRATION.md)。基准为 1.20.1 Forge 的本地源码，注意带上新增的 ItemLookup.java。
