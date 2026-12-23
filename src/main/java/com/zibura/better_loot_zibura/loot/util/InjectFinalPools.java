@@ -195,7 +195,7 @@ public final class InjectFinalPools {
                     Identifier itemId = Identifier.tryParse(item.id);
                     if (itemId == null) continue;
                     var itemHolderOpt = BuiltInRegistries.ITEM.get(itemId);
-                    if (itemHolderOpt.isEmpty()) continue;
+                    if (itemHolderOpt.isEmpty() || !ItemLookup.isValid(itemHolderOpt.get().value())) continue;
 
                     // 从 Holder 中取出 Item 实例 (或直接传 itemHolderOpt.get().value())
                     Item itemObj = itemHolderOpt.get().value();
@@ -208,8 +208,11 @@ public final class InjectFinalPools {
                 applyItemConditions(entryBuilder, item, group);
 
                 int maxCount = item.max != null ? item.max : (group.max != null ? group.max : 1);
-                int minCount = (item.max != null && group.min != null && item.max < group.min)
-                        ? 0 : (item.min != null ? item.min : (group.min != null ? group.min : 1));
+                int minCount = (item.min != null && item.max != null)
+        ? item.min
+        : ((item.max != null && group.min != null && item.max < group.min)
+            ? 0
+            : (group.min != null ? group.min : 1));
 
                 if (!isEmptyItem) {
                     entryBuilder.apply(SetItemCountFunction.setCount(UniformGenerator.between(minCount, maxCount)));
@@ -474,8 +477,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        Identifier id = Identifier.tryParse(item.id);
-        return id != null && BuiltInRegistries.ITEM.containsKey(id);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {

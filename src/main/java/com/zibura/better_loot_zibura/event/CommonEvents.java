@@ -1,6 +1,7 @@
 package com.zibura.better_loot_zibura.event;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.loot.condition.MatchBiomeRegistryCondition;
 import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
@@ -16,8 +17,9 @@ import net.minecraft.resources.Identifier;
 
 public final class CommonEvents implements ModInitializer {
 
-    public static MapCodec<FillSeedBundleFunction> FILL_SEED_BUNDLE;
-    public static MapCodec<MatchBiomeRegistryCondition> MATCH_BIOME_REGISTRY;
+    public static LootItemFunctionType<FillSeedBundleFunction> FILL_SEED_BUNDLE;
+    public static LootItemConditionType MATCH_BIOME_REGISTRY;
+    public static LootItemConditionType SYNCHRONIZED_SLOT;
 
     @Override
     public void onInitialize() {
@@ -37,19 +39,19 @@ public final class CommonEvents implements ModInitializer {
         FILL_SEED_BUNDLE = Registry.register(
                 BuiltInRegistries.LOOT_FUNCTION_TYPE,
                 Identifier.fromNamespaceAndPath(better_loot_zibura.MOD_ID, "fill_seed_bundle"),
-                FillSeedBundleFunction.CODEC
+                new LootItemFunctionType<>(FillSeedBundleFunction.CODEC)
         );
 
         MATCH_BIOME_REGISTRY = Registry.register(
                 BuiltInRegistries.LOOT_CONDITION_TYPE,
                 Identifier.fromNamespaceAndPath(better_loot_zibura.MOD_ID, "match_biome_registry"),
-                MatchBiomeRegistryCondition.CODEC
+                new LootItemConditionType(MatchBiomeRegistryCondition.CODEC)
         );
 
-        Registry.register(
+        SYNCHRONIZED_SLOT = Registry.register(
                 BuiltInRegistries.LOOT_CONDITION_TYPE,
                 Identifier.fromNamespaceAndPath(better_loot_zibura.MOD_ID, "synchronized_slot"),
-                SynchronizedSlotCondition.CODEC
+                new LootItemConditionType(SynchronizedSlotCondition.CODEC)
         );
     }
 }

@@ -2,6 +2,8 @@ package com.zibura.better_loot_zibura.loot.condition;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.zibura.better_loot_zibura.event.CommonEvents;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.zibura.better_loot_zibura.loot.util.LootEvaluationContext;
 import net.minecraft.core.BlockPos;
@@ -21,8 +23,8 @@ import java.util.List;
 public class MatchBiomeRegistryCondition implements LootItemCondition {
 
     @Override
-    public MapCodec<? extends LootItemCondition> codec() {
-        return CODEC;
+    public LootItemConditionType getType() {
+        return CommonEvents.MATCH_BIOME_REGISTRY;
     }
 
     // 1.21+ 使用 MapCodec 定义数据序列化与反序列化

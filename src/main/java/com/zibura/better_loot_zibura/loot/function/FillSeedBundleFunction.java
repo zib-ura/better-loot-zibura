@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -54,7 +54,7 @@ public class FillSeedBundleFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<FillSeedBundleFunction> codec() {
+    public LootItemFunctionType<FillSeedBundleFunction> getType() {
         return CommonEvents.FILL_SEED_BUNDLE;
     }
 
@@ -100,12 +100,7 @@ public class FillSeedBundleFunction extends LootItemConditionalFunction {
         }
 
         // 写入收纳袋组件数据
-        List<ItemStackTemplate> templates = bundleItems.stream()
-                .filter(stack2 -> !stack2.isEmpty())
-                .map(ItemStackTemplate::fromNonEmptyStack)
-                .toList();
-
-        stack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(templates));
+        stack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(bundleItems));
         return stack;
     }
 

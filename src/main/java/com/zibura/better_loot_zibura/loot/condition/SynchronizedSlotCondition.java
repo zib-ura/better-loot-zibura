@@ -2,6 +2,8 @@ package com.zibura.better_loot_zibura.loot.condition;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.zibura.better_loot_zibura.event.CommonEvents;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -62,8 +64,8 @@ public final class SynchronizedSlotCondition implements LootItemCondition {
     }
 
     @Override
-    public MapCodec<? extends LootItemCondition> codec() {
-        return CODEC;
+    public LootItemConditionType getType() {
+        return CommonEvents.SYNCHRONIZED_SLOT;
     }
 
     public static LootItemCondition.Builder builder(long period, int minSlot, int maxSlot) {
