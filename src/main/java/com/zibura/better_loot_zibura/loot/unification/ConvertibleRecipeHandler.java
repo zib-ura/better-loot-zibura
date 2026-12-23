@@ -1,5 +1,7 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.config.BetterLootConfig;
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -10,7 +12,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Minecraft 26.2 + Fabric + Mojang mappings.
+ * Minecraft 26.1.2 + Fabric + Mojang mappings.
  *
  * Generates convertible recipes during RecipeManager#prepare.
  *
@@ -38,6 +39,8 @@ public final class ConvertibleRecipeHandler {
             Map<Identifier, Recipe<?>> recipes,
             HolderLookup.Provider registries
     ) {
+        if (!BetterLootConfig.enableRecipes) return;
+
         Map<String, List<String>> convertibleMap =
                 ItemUnificationSolver.CONVERTIBLE_MAP;
 
@@ -58,25 +61,16 @@ public final class ConvertibleRecipeHandler {
             }
 
             for (Item source : validItems) {
-                boolean sourceHasBottle =
-                        isBottledItem(source);
-
                 for (Item target : validItems) {
                     if (source == target) {
                         continue;
                     }
 
-                    boolean targetHasBottle =
-                            isBottledItem(target);
-
-                    /*
-                     * If both items already have glass-bottle crafting
-                     * remainder semantics, a normal shapeless conversion
-                     * would create an unwanted extra bottle.
-                     */
-                    if (sourceHasBottle && targetHasBottle) {
-                        continue;
-                    }
+                    ItemStackTemplate remainder = target.getCraftingRemainder();
+                    Item container = remainder == null ? null : remainder.item().value();
+                    if (container != null && !ItemLookup.isValid(container)) continue;
+                    Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
+                    if (container != null && containerId == null) continue;
 
                     Identifier sourceId =
                             BuiltInRegistries.ITEM.getKey(source);
@@ -95,14 +89,12 @@ public final class ConvertibleRecipeHandler {
                         continue;
                     }
 
-                    boolean needsBottle =
-                            !sourceHasBottle && targetHasBottle;
 
                     JsonObject json =
                             createRecipeJson(
                                     sourceId,
                                     targetId,
-                                    needsBottle
+                                    containerId
                             );
 
                     Recipe<?> recipe;
@@ -172,7 +164,7 @@ public final class ConvertibleRecipeHandler {
             Item item =
                     BuiltInRegistries.ITEM.getValue(id);
 
-            if (item == null || item == Items.AIR) {
+            if (!ItemLookup.isValid(item)) {
                 continue;
             }
 
@@ -184,18 +176,10 @@ public final class ConvertibleRecipeHandler {
         return result;
     }
 
-    private static boolean isBottledItem(Item item) {
-        ItemStackTemplate remainder =
-                item.getCraftingRemainder();
-
-        return remainder != null
-                && remainder.item().value() == Items.GLASS_BOTTLE;
-    }
-
     private static JsonObject createRecipeJson(
             Identifier source,
             Identifier target,
-            boolean needsBottle
+            Identifier containerId
     ) {
         JsonObject recipe = new JsonObject();
 
@@ -206,26 +190,9 @@ public final class ConvertibleRecipeHandler {
 
         JsonArray ingredients = new JsonArray();
 
-        JsonObject sourceIngredient =
-                new JsonObject();
-
-        sourceIngredient.addProperty(
-                "item",
-                source.toString()
-        );
-
-        ingredients.add(sourceIngredient);
-
-        if (needsBottle) {
-            JsonObject bottleIngredient =
-                    new JsonObject();
-
-            bottleIngredient.addProperty(
-                    "item",
-                    "minecraft:glass_bottle"
-            );
-
-            ingredients.add(bottleIngredient);
+        ingredients.add(source.toString());
+        if (containerId != null) {
+            ingredients.add(containerId.toString());
         }
 
         recipe.add(
