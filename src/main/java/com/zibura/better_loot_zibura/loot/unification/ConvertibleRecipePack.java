@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
@@ -18,7 +19,6 @@ import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 
 import org.jspecify.annotations.Nullable;
 
@@ -169,9 +169,6 @@ public class ConvertibleRecipePack implements PackResources {
              */
             List<Item> validItems = new ArrayList<>();
 
-            Item defaultItem = BuiltInRegistries.ITEM.getValue(
-                    BuiltInRegistries.ITEM.getDefaultKey()
-            );
 
             for (String itemId : itemList) {
                 Identifier id = Identifier.tryParse(itemId);
@@ -186,7 +183,7 @@ public class ConvertibleRecipePack implements PackResources {
 
                 Item item = BuiltInRegistries.ITEM.getValue(id);
 
-                if (item == null || item == defaultItem) {
+                if (!ItemLookup.isValid(item)) {
                     continue;
                 }
 
@@ -215,26 +212,16 @@ public class ConvertibleRecipePack implements PackResources {
              * C -> B
              */
             for (Item sourceItem : validItems) {
-                boolean sourceHasBottle =
-                        isBottledItem(sourceItem);
-
                 for (Item targetItem : validItems) {
                     if (sourceItem == targetItem) {
                         continue;
                     }
 
-                    boolean targetHasBottle =
-                            isBottledItem(targetItem);
-
-                    // 瓶装 -> 瓶装使用普通 shapeless recipe
-                    // 会返还 source 的玻璃瓶，导致复制空瓶。
-                    // 因此不生成这种转换。
-                    if (sourceHasBottle && targetHasBottle) {
-                        continue;
-                    }
-
-                    boolean needsBottle =
-                            !sourceHasBottle && targetHasBottle;
+                    ItemStackTemplate remainder = targetItem.getCraftingRemainder();
+                    Item container = remainder == null ? null : remainder.item().value();
+                    if (container != null && !ItemLookup.isValid(container)) continue;
+                    Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
+                    if (container != null && containerId == null) continue;
 
                     Identifier sourceId =
                             BuiltInRegistries.ITEM.getKey(sourceItem);
@@ -266,7 +253,7 @@ public class ConvertibleRecipePack implements PackResources {
                             groupKey,
                             sourceId,
                             targetId,
-                            needsBottle
+                            containerId
                     );
 
                     recipes.put(resourceId, json);
@@ -284,7 +271,7 @@ public class ConvertibleRecipePack implements PackResources {
             String groupKey,
             Identifier sourceId,
             Identifier targetId,
-            boolean needsBottle
+            Identifier containerId
     ) {
         JsonObject root = new JsonObject();
 
@@ -302,8 +289,8 @@ public class ConvertibleRecipePack implements PackResources {
 
         ingredients.add(sourceId.toString());
 
-        if (needsBottle) {
-            ingredients.add("minecraft:glass_bottle");
+        if (containerId != null) {
+            ingredients.add(containerId.toString());
         }
 
         root.add(
@@ -325,29 +312,5 @@ public class ConvertibleRecipePack implements PackResources {
 
         return root.toString()
                 .getBytes(StandardCharsets.UTF_8);
-    }
-
-    /**
-     * 判断该物品在合成后是否返还玻璃瓶。
-     * Minecraft 26.3:
-     * Item#getCraftingRemainder()
-     *     -> @Nullable ItemStackTemplate
-     * ItemStackTemplate#item()
-     *     -> Holder<Item>
-     * 如果 crafting remainder 是玻璃瓶，
-     * 就把该物品视为瓶装物品。
-     */
-    @SuppressWarnings("deprecation")
-    private static boolean isBottledItem(Item item) {
-        ItemStackTemplate remainder =
-                item.getCraftingRemainder();
-
-        if (remainder == null) {
-            return false;
-        }
-
-        return remainder.item().is(
-                Items.GLASS_BOTTLE.builtInRegistryHolder()
-        );
     }
 }
