@@ -14,7 +14,8 @@ const village_ocean_base_crops = [
             { reference: "lootjs:wheat_and_wheat_block", ratio: 10 },
 
             { reference: "lootjs:kelp", ratio: 15 },
-            { reference: "lootjs:kelp_and_kelp_block", ratio: 10 },
+            { reference: "lootjs:dried_kelp", ratio: 10 },
+            { reference: "lootjs:dried_kelp_and_dried_kelp_block", ratio: 10 },
 
             { reference: "lootjs:cod", ratio: 15 },
             { reference: "lootjs:cod_and_cod_block", ratio: 10 },

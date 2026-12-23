@@ -16,7 +16,7 @@ const kattersstructures_ocean_random_fish = [
             { id: "kaleidoscope_chinesefood:yellow_croaker", ratio: 25 },
 
             { id: "minecraft:ink_sac", ratio: 25 },
-            { reference: "lootjs:calamari", ratio: 25 },
+            { reference: "lootjs:raw_calamari", ratio: 25 },
 
             { id: "minecraft:kelp", ratio: 25 },
       

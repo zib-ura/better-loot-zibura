@@ -21,8 +21,8 @@ const village_jungle_base_crops = [
             // { reference: "lootjs:pumpkin_slice", ratio: 10 },
             // { reference: "lootjs:pumpkin_slice_and_pumpkin_slice_block", ratio: 10 },
 
-            { reference: "lootjs:cocoabeans", ratio: 15 },
-            { reference: "lootjs:cocoabeans_and_cocoabeans_block", ratio: 10 },
+            { reference: "lootjs:cocoa_beans", ratio: 15 },
+            { reference: "lootjs:cocoa_beans_and_cocoa_beans_block", ratio: 10 },
 
             { reference: "lootjs:raw_coffee_beans", ratio: 15 },
             { reference: "lootjs:raw_coffee_beans_and_raw_coffee_beans_block", ratio: 10 },
@@ -92,7 +92,7 @@ const jungle_seed_type = [
 // common
     "wheat_seeds",
     "melon_seeds",
-    "cocoabeans",
+    "cocoa_beans",
     "raw_coffee_beans",
     "avocado_sapling",
     "cranberry",

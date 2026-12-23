@@ -44,7 +44,7 @@ const village_swamp_base_crops = [
             { reference: "lootjs:blueberry", ratio: 25 },
             { reference: "lootjs:cranberry", ratio: 25 },
             { reference: "lootjs:durian_sapling", ratio: 5 },
-            { reference: "lootjs:durian", ratio: 20 }, 
+            { reference: "lootjs:durian_flesh_block", ratio: 20 },
             { reference: "lootjs:mangosteen_sapling", ratio: 5 },
             { reference: "lootjs:mangosteen", ratio: 20 },
 

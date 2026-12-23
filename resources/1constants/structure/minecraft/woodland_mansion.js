@@ -455,7 +455,7 @@ const woodland_mansion_cuisine_content = [
     [woodland_mansion_all_village_house_special_dish, 2, 3],
     [woodland_mansion_all_village_house_common_dish, 2, 3],
     [woodland_mansion_alcohol, 0, 1],
-    [common_cooking_equipment, 1, 1],
+    [village_cooking_equipment_more, 1, 1],
 ];
 
 const loot_woodland_mansion = [

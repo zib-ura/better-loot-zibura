@@ -475,7 +475,7 @@ const village_swamp_farm_seed = [
             { reference: "lootjs:blueberry", ratio: 10 },
             { reference: "lootjs:cranberry", ratio: 10 },
             { reference: "lootjs:durian_sapling", ratio: 10 },
-            { reference: "lootjs:durian", ratio: 10 },
+            { reference: "lootjs:durian_flesh_block", ratio: 10 },
             { reference: "lootjs:mangosteen_sapling", ratio: 10 },
             { reference: "lootjs:mangosteen", ratio: 10 },
             { reference: "lootjs:tomato_seeds", ratio: 10 },

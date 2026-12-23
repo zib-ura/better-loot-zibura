@@ -109,7 +109,7 @@ const village_taiga_forage = [
     // Wild berries
     { reference: "lootjs:sweet_berry_pips", ratio: 5 },
     { reference: "lootjs:sweet_berries", ratio: 15 },
-    { reference: "lootjs:berry_and_berry_block", ratio: 10 },
+    { reference: "lootjs:sweet_berries_and_sweet_berries_block", ratio: 10 },
 
     { reference: "lootjs:blueberry", ratio: 25 },
 
@@ -204,7 +204,7 @@ const village_taiga_preserved_food = [
     // ============================================================
 
     // 甜浆果果酱
-    { reference: "lootjs:sweetberry_jam", ratio: 10 },
+    { reference: "lootjs:sweet_berry_jam", ratio: 10 },
 
     // 蓝莓果酱
     { id: "fruitsdelight:blueberry_jam", ratio: 10 },
@@ -516,7 +516,7 @@ const village_taiga_bakery_baking_material = [
         min: 1, max: 1,
         items: [
 
-            { reference: "lootjs:sweetberry_jam", ratio: 10 },
+            { reference: "lootjs:sweet_berry_jam", ratio: 10 },
             { id: "fruitsdelight:blueberry_jam", ratio: 10 },
             { id: "fruitsdelight:hawberry_jam", ratio: 10 },
             { id: "fruitsdelight:persimmon_jam", ratio: 10 },

@@ -221,7 +221,7 @@ const food_supply_varied_food_items = [
     // Hamimelon
     { reference: "lootjs:hamimelon_seeds", ratio: 5 },
     { reference: "lootjs:hamimelon_slice", ratio: 10 },
-    { reference: "lootjs:hamimelon_slice_and_hamimelon_block", ratio: 10 },
+    { reference: "lootjs:hamimelon_slice_and_hamimelon_slice_block", ratio: 10 },
 
     // Glowberry
     { reference: "lootjs:glowberry_seeds", ratio: 5 },
@@ -241,7 +241,7 @@ const food_supply_varied_food_items = [
     // Durian
     { reference: "lootjs:durian_sapling", ratio: 5 },
     { reference: "lootjs:durian_flesh", ratio: 10 },
-    { reference: "lootjs:durian_flesh_and_durian_block", ratio: 10 },
+    { reference: "lootjs:durian_flesh_and_durian_flesh_block", ratio: 10 },
 
     // Fig
     { reference: "lootjs:fig_sapling", ratio: 5 },
@@ -327,7 +327,8 @@ const food_supply_varied_food_items = [
 
     // Kelp
     { reference: "lootjs:kelp", ratio: 15 },
-    { reference: "lootjs:kelp_and_dried_kelp_block", ratio: 10 },
+    { reference: "lootjs:dried_kelp", ratio: 10 },
+    { reference: "lootjs:dried_kelp_and_dried_kelp_block", ratio: 10 },
     //
     // // Minced Beef
     // { reference: "lootjs:minced_beef", ratio: 20 },
@@ -363,8 +364,8 @@ const food_supply_special_food_items = [
     { reference: "lootjs:flax_and_flax_block", ratio: 10 },
 
     // Cocoabeans
-    { reference: "lootjs:cocoabeans", ratio: 15 },
-    { reference: "lootjs:cocoabeans_and_cocoabeans_block", ratio: 10 },
+    { reference: "lootjs:cocoa_beans", ratio: 15 },
+    { reference: "lootjs:cocoa_beans_and_cocoa_beans_block", ratio: 10 },
 
     // Raw Coffee Beans
     { reference: "lootjs:raw_coffee_beans", ratio: 15 },

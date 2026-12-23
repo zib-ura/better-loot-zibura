@@ -58,7 +58,6 @@ const village_fisher_seafood_byproduct_items = [
 
     { reference: "lootjs:crab_claw", ratio: 10 },
     { reference: "lootjs:raw_clam_meat", ratio: 10 },
-    { reference: "lootjs:raw_squid_tentacles", ratio: 10 },
     { reference: "lootjs:crab_legs", ratio: 10 },
     { reference: "lootjs:pufferfish_slice", ratio: 10 },
     { reference: "lootjs:tropical_fish_slice", ratio: 10 },
@@ -67,7 +66,7 @@ const village_fisher_seafood_byproduct_items = [
     { reference: "lootjs:roe", ratio: 10 },
     { reference: "lootjs:crab_roe", ratio: 10 },
     { reference: "lootjs:raw_lamprey_fillet", ratio: 10 },
-    { reference: "lootjs:calamari", ratio: 10 },
+    { reference: "lootjs:raw_calamari", ratio: 10 },
 ];
 
 const village_fisher_seafood_byproducts = [

@@ -55,7 +55,7 @@ const stronghold_supply_food = [
             // { reference: "lootjs:sugar_and_sugar_crate", ratio: 5 },
             // { reference: "lootjs:sugar", ratio: 20 },
 
-            { reference: "lootjs:bread_and_bread_crate", ratio: 5 },
+            { reference: "lootjs:bread_and_bread_block", ratio: 5 },
             { reference: "lootjs:bread", ratio: 20 },
 
             // { reference: "lootjs:egg_and_egg_crate", ratio: 5 },
