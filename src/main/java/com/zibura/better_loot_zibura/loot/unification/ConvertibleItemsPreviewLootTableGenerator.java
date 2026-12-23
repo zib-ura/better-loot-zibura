@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.mojang.logging.LogUtils;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
@@ -60,7 +61,7 @@ public final class ConvertibleItemsPreviewLootTableGenerator {
                 if (itemRl != null) {
                     // 1.21.1 推荐从 BuiltInRegistries.ITEM 查找
                     Optional<Holder.Reference<Item>> itemHolder = BuiltInRegistries.ITEM.get(itemRl);
-                    if (itemHolder.isPresent()) {
+                    if (itemHolder.isPresent() && ItemLookup.isValid(itemHolder.get().value())) {
                         poolBuilder.add(LootItem.lootTableItem(itemHolder.get().value()).setWeight(1));
                         validItemCount++;
                     }
