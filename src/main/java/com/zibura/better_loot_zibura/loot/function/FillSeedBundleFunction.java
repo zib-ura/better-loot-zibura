@@ -4,11 +4,10 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSyntaxException;
 import com.google.gson.JsonSerializationContext;
 import com.zibura.better_loot_zibura.event.CommonEvents;
 import com.zibura.better_loot_zibura.loot.unification.ItemUnificationSolver;
-import com.zibura.better_loot_zibura.loot.util.LootEvaluationContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.condition.LootCondition;
 import net.minecraft.loot.context.LootContext;
@@ -25,15 +24,15 @@ import java.util.List;
 
 public class FillSeedBundleFunction extends ConditionalLootFunction {
 
-    private final String seedTypeKey;
+    private final List<String> seedTypes;
     private final double pooldivisor;
     private final int maxDistinctTypes;
     private final int minCount;
     private final int maxCount;
 
-    protected FillSeedBundleFunction(LootCondition[] conditions, String seedTypeKey, double pooldivisor, int maxDistinctTypes, int minCount, int maxCount) {
+    protected FillSeedBundleFunction(LootCondition[] conditions, List<String> seedTypes, double pooldivisor, int maxDistinctTypes, int minCount, int maxCount) {
         super(conditions);
-        this.seedTypeKey = seedTypeKey;
+        this.seedTypes = List.copyOf(seedTypes);
         this.pooldivisor = pooldivisor;
         this.maxDistinctTypes = maxDistinctTypes;
         this.minCount = minCount;
@@ -47,10 +46,9 @@ public class FillSeedBundleFunction extends ConditionalLootFunction {
 
     @Override
     protected ItemStack process(ItemStack stack, LootContext context) {
-        List<String> rawSeeds = getSeedTypeListSafe(this.seedTypeKey);
         List<String> validSeeds = new ArrayList<>();
 
-        for (String type : rawSeeds) {
+        for (String type : seedTypes) {
             String reference = type.startsWith("lootjs:") ? type : "lootjs:" + type;
             String resolvedId = ItemUnificationSolver.resolveReference(reference);
             if (resolvedId != null) {
@@ -68,7 +66,10 @@ public class FillSeedBundleFunction extends ConditionalLootFunction {
         int maxKinds = Math.min(this.maxDistinctTypes, calculatedMax);
         maxKinds = Math.max(1, maxKinds);
 
-        int targetKinds = 1 + random.nextInt(maxKinds);
+        int targetKinds = 1;
+        for (int i = 1; i < maxKinds; i++) {
+            if (random.nextFloat() < 0.5F) targetKinds++;
+        }
         targetKinds = Math.min(targetKinds, validSeeds.size());
 
         Collections.shuffle(validSeeds, new java.util.Random(random.nextLong()));
@@ -92,24 +93,11 @@ public class FillSeedBundleFunction extends ConditionalLootFunction {
         return stack;
     }
 
-    private List<String> getSeedTypeListSafe(String key) {
-        List<String> result = new ArrayList<>();
-        try {
-            JsonElement elem = LootEvaluationContext.resolveElement(new JsonPrimitive(key));
-            if (elem != null && elem.isJsonArray()) {
-                for (JsonElement item : elem.getAsJsonArray()) {
-                    if (item.isJsonPrimitive()) result.add(item.getAsString());
-                }
-            }
-        } catch (Exception ignored) {}
-        return result;
-    }
-
     public static class Serializer extends ConditionalLootFunction.Serializer<FillSeedBundleFunction> {
         @Override
         public void toJson(JsonObject json, FillSeedBundleFunction func, JsonSerializationContext context) {
             super.toJson(json, func, context);
-            json.addProperty("seed_type_key", func.seedTypeKey);
+            json.add("seed_types", context.serialize(func.seedTypes));
             json.addProperty("pool_divisor", func.pooldivisor);
             json.addProperty("max_distinct_types", func.maxDistinctTypes);
             json.addProperty("min_count", func.minCount);
@@ -118,7 +106,14 @@ public class FillSeedBundleFunction extends ConditionalLootFunction {
 
         @Override
         public FillSeedBundleFunction fromJson(JsonObject json, JsonDeserializationContext context, LootCondition[] conditions) {
-            String key = JsonHelper.getString(json, "seed_type_key");
+            JsonArray entries = JsonHelper.getArray(json, "seed_types");
+            List<String> seeds = new ArrayList<>();
+            for (JsonElement entry : entries) {
+                if (!entry.isJsonPrimitive() || !entry.getAsJsonPrimitive().isString()) {
+                    throw new JsonSyntaxException("seed_types entries must be strings");
+                }
+                seeds.add(entry.getAsString());
+            }
             double pooldivisor = json.has("pool_divisor")
                     ? JsonHelper.getDouble(json, "pool_divisor")
                     : JsonHelper.getDouble(json, "x", 1.0);
@@ -127,7 +122,7 @@ public class FillSeedBundleFunction extends ConditionalLootFunction {
                     : JsonHelper.getInt(json, "y", 3);
             int minCount = JsonHelper.getInt(json, "min_count", 1);
             int maxCount = JsonHelper.getInt(json, "max_count", 2);
-            return new FillSeedBundleFunction(conditions, key, pooldivisor, maxDistinctTypes, minCount, maxCount);
+            return new FillSeedBundleFunction(conditions, seeds, pooldivisor, maxDistinctTypes, minCount, maxCount);
         }
     }
 }

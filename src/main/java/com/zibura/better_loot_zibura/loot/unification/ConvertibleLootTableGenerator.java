@@ -1,5 +1,6 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import net.minecraft.item.Item;
@@ -12,13 +13,12 @@ import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
 import net.minecraft.registry.Registries;
-import net.minecraft.server.MinecraftServer;
+import com.google.common.collect.ImmutableSetMultimap;
+import com.zibura.better_loot_zibura.mixin.LootManagerAccessor;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Field;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +50,7 @@ public final class ConvertibleLootTableGenerator {
                 Identifier itemIdentifier = Identifier.tryParse(itemId);
                 if (itemIdentifier != null && Registries.ITEM.containsId(itemIdentifier)) {
                     Item item = Registries.ITEM.get(itemIdentifier);
-                    if (item != null) {
+                    if (ItemLookup.isValid(item)) {
                         poolBuilder.with(ItemEntry.builder(item).weight(1));
                         validItemCount++;
                     }
@@ -70,50 +70,20 @@ public final class ConvertibleLootTableGenerator {
         LOGGER.info("Successfully built {} convertible loot tables", GENERATED_TABLES.size());
     }
 
-    @SuppressWarnings("unchecked")
-    public static void injectIntoServer(MinecraftServer server) {
-        if (!BetterLootConfig.enableLootTables) {
-            return;
-        }
+    public static void injectIntoManager(LootManager manager) {
+        rebuildConvertibleLootTables();
+        if (GENERATED_TABLES.isEmpty()) return;
 
-        if (GENERATED_TABLES.isEmpty()) {
-            rebuildConvertibleLootTables();
-        }
-
-        // 1.20.1 Yarn 下是 getLootManager() 返回 LootManager
-        LootManager lootManager = server.getLootManager();
-        try {
-            Field elementsField = null;
-            // 查找存储 Map<LootDataKey<?>, Object> 的内部字段 (在 Yarn 中通常叫 keyToValue)
-            for (Field field : LootManager.class.getDeclaredFields()) {
-                if (Map.class.isAssignableFrom(field.getType())) {
-                    elementsField = field;
-                    break;
-                }
-            }
-
-            if (elementsField != null) {
-                elementsField.setAccessible(true);
-                Map<LootDataKey<?>, Object> originalMap = (Map<LootDataKey<?>, Object>) elementsField.get(lootManager);
-                Map<LootDataKey<?>, Object> mutableMap = new HashMap<>(originalMap);
-
-                GENERATED_TABLES.forEach((id, table) -> {
-                    // 使用 LootDataKey 和 LootDataType.LOOT_TABLES
-                    LootDataKey<LootTable> key = new LootDataKey<>(LootDataType.LOOT_TABLES, id);
-                    mutableMap.put(key, table);
-                });
-
-                elementsField.set(lootManager, Map.copyOf(mutableMap));
-                LOGGER.info("Successfully injected {} loot tables into LootManager", GENERATED_TABLES.size());
-            } else {
-                LOGGER.warn("Failed to find 'keyToValue' map in LootManager");
-            }
-        } catch (Exception e) {
-            LOGGER.error("Failed to reflectively inject loot tables: ", e);
-        }
-    }
-
-    public static Map<Identifier, LootTable> getGeneratedTables() {
-        return Collections.unmodifiableMap(GENERATED_TABLES);
+        // Keep lookup and enumeration in sync without replacing explicit datapack tables.
+        LootManagerAccessor access = (LootManagerAccessor) manager;
+        Map<LootDataKey<?>, Object> entries = new HashMap<>(access.betterLoot$getEntries());
+        ImmutableSetMultimap.Builder<LootDataType<?>, Identifier> ids = ImmutableSetMultimap.builder();
+        ids.putAll(access.betterLoot$getIds());
+        GENERATED_TABLES.forEach((id, table) -> {
+            entries.putIfAbsent(new LootDataKey<>(LootDataType.LOOT_TABLES, id), table);
+            ids.put(LootDataType.LOOT_TABLES, id);
+        });
+        access.betterLoot$setEntries(Map.copyOf(entries));
+        access.betterLoot$setIds(ids.build());
     }
 }

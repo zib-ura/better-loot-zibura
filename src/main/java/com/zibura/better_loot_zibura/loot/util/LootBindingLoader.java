@@ -1,112 +1,235 @@
 package com.zibura.better_loot_zibura.loot.util;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import com.google.gson.*;
+import com.google.gson.reflect.TypeToken;
 import com.mojang.logging.LogUtils;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.GroupDTO;
-
+import com.zibura.better_loot_zibura.loot.model.AllLevelModel.ItemDTO;
+import net.minecraft.loot.LootPool;
+import net.minecraft.loot.LootTable;
+import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class LootBindingLoader {
-    private static final Gson GSON = new GsonBuilder().create();
+public final class LootBindingLoader {
     private static final Logger LOGGER = LogUtils.getLogger();
+    private static final Gson GSON = new Gson();
 
-    // 暂存所有 target 对应的最新绑定配置，按 target 覆盖
-    private static final Map<String, JsonObject> TARGET_BINDINGS = new LinkedHashMap<>();
+    // Snapshot publication: never clear the live map before a successful link.
+    private static volatile Map<String, JsonObject> TARGET_BINDINGS = Map.of();
+
+    private LootBindingLoader() {}
 
     public static void clear() {
-        TARGET_BINDINGS.clear();
+        TARGET_BINDINGS = Map.of();
     }
 
-    /**
-     * 收集阶段：同名 target 会直接 put 覆盖前面的配置
-     */
-    public static void collectBindings(JsonElement jsonElement) {
-        if (jsonElement == null || !jsonElement.isJsonArray()) return;
-
-        for (JsonElement bElem : jsonElement.getAsJsonArray()) {
-            if (!bElem.isJsonObject()) continue;
-            JsonObject bObj = bElem.getAsJsonObject();
-            if (bObj.has("target") && bObj.get("target").isJsonPrimitive()) {
-                String target = bObj.get("target").getAsString();
-                // 核心：后加载的相同 target 直接覆盖之前的值
-                TARGET_BINDINGS.put(target, bObj);
+    public static void replaceBindings(Map<String, JsonObject> compiled) {
+        Map<String, JsonObject> next = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonObject> entry : compiled.entrySet()) {
+            String target = entry.getKey();
+            if (Identifier.tryParse(target) == null) {
+                throw new IllegalArgumentException("Invalid loot table target: " + target);
             }
+            // Do not filter by namespace / loaded Mod: original Forge did not.
+            next.put(target, entry.getValue().deepCopy());
+        }
+        TARGET_BINDINGS = Collections.unmodifiableMap(next);
+        LOGGER.info("[BetterLoot] Binding snapshot replaced: {} entries", next.size());
+    }
+
+    public static void applyBinding(
+            Identifier tableId,
+            LootTable.Builder tableBuilder
+    ) {
+        JsonObject binding = TARGET_BINDINGS.get(tableId.toString());
+        if (binding == null) return;
+
+        try {
+            processTableWeight(tableId.toString(), tableBuilder, binding);
+        } catch (Exception ex) {
+            LOGGER.error("Error processing loot binding for target {}: {}", tableId, binding, ex);
         }
     }
 
-    /**
-     * 提交阶段：将最终去重覆盖后的 bindings 统一提交给 InjectFinalPools
-     */
-    public static void commitAllBindings() {
-        for (Map.Entry<String, JsonObject> entry : TARGET_BINDINGS.entrySet()) {
-            try {
-                ProcessTableWeight(entry.getKey(), entry.getValue());
-            } catch (Exception e) {
-                LOGGER.error("Error processing loot binding for target {}: {}", entry.getKey(), entry.getValue(), e);
-            }
+    private static void processTableWeight(
+            String target,
+            LootTable.Builder tableBuilder,
+            JsonObject binding
+    ) {
+        JsonElement config = binding.get("config");
+        if (config == null || !config.isJsonArray()) {
+            LOGGER.warn("Expected pre-expanded config array for {}", binding.get("target"));
+            return;
         }
-    }
+        JsonArray lootArray = config.getAsJsonArray();
 
-    private static void ProcessTableWeight(String target, JsonObject bObj) {
-        JsonArray lootArray = LootEvaluationContext.resolveContent(bObj.get("config"));
-        if (lootArray == null || lootArray.isEmpty()) return;
+        if (lootArray.isEmpty()) {
+            return;
+        }
 
-        // 1. 计算总权重
         int totalWeight = 0;
+
         for (JsonElement lootEntry : lootArray) {
-            if (lootEntry.isJsonArray()) {
-                totalWeight += parseWeight(lootEntry.getAsJsonArray());
+            if (!lootEntry.isJsonArray()) {
+                continue;
+            }
+
+            int weight = parseWeight(lootEntry.getAsJsonArray());
+
+            if (weight > 0) {
+                totalWeight += weight;
             }
         }
 
-        // 2. 遍历时间片区间
-        int currentOffset = 0;
-        for (JsonElement lootEntry : lootArray) {
-            if (!lootEntry.isJsonArray()) continue;
-            JsonArray lArr = lootEntry.getAsJsonArray();
-            if (lArr.isEmpty()) continue;
+        if (totalWeight <= 0) {
+            return;
+        }
 
-            int weight = parseWeight(lArr);
+        int currentOffset = 0;
+
+        for (JsonElement lootEntry : lootArray) {
+            if (!lootEntry.isJsonArray()) {
+                continue;
+            }
+
+            JsonArray array = lootEntry.getAsJsonArray();
+
+            if (array.isEmpty()) {
+                continue;
+            }
+
+            int weight = parseWeight(array);
+
+            if (weight <= 0) {
+                continue;
+            }
+
             int minTime = currentOffset;
             int maxTime = currentOffset + weight - 1;
+
             currentOffset += weight;
 
-            FinalProcessLootContent(target, lArr.get(0), totalWeight, minTime, maxTime);
+            finalProcessLootContent(
+                    target,
+                    tableBuilder,
+                    array.get(0),
+                    totalWeight,
+                    minTime,
+                    maxTime
+            );
         }
     }
 
-    private static void FinalProcessLootContent(String target, JsonElement contentElem, int totalWeight, int minTime, int maxTime) {
-        JsonArray contentArray = LootEvaluationContext.resolveContent(contentElem);
-        if (contentArray == null) return;
+    private static void finalProcessLootContent(
+            String target,
+            LootTable.Builder tableBuilder,
+            JsonElement contentElement,
+            int totalWeight,
+            int minTime,
+            int maxTime
+    ) {
+        if (contentElement == null || !contentElement.isJsonArray()) {
+            LOGGER.warn("Expected pre-expanded content array: {}", contentElement);
+            return;
+        }
+        JsonArray contentArray = contentElement.getAsJsonArray();
+
+        if (contentArray == null) {
+            return;
+        }
 
         for (JsonElement subEntry : contentArray) {
-            if (!subEntry.isJsonArray()) continue;
-            JsonArray cArr = subEntry.getAsJsonArray();
-            if (cArr.size() < 3) continue;
+            if (!subEntry.isJsonArray()) {
+                continue;
+            }
 
-            InjectFinalPools.recordExpectedPool(target);
+            JsonArray array = subEntry.getAsJsonArray();
 
-            JsonElement groupElem = cArr.get(0);
-            int minRolls = cArr.get(1).getAsInt();
-            int maxRolls = cArr.get(2).getAsInt();
+            if (array.size() < 3) {
+                continue;
+            }
 
-            JsonObject mergedConditions = MergeTimeConditions(cArr, totalWeight, minTime, maxTime);
-            List<GroupDTO> resolvedGroups = LootEvaluationContext.resolveGroupList(groupElem);
+            JsonElement groupElement = array.get(0);
+            int minRolls = array.get(1).getAsInt();
+            int maxRolls = array.get(2).getAsInt();
 
-            InjectFinalPools.addCustomLoot(target, resolvedGroups, minRolls, maxRolls, mergedConditions);
+            JsonObject mergedConditions =
+                    mergeTimeConditions(
+                            array,
+                            totalWeight,
+                            minTime,
+                            maxTime
+                    );
+
+            List<GroupDTO> resolvedGroups = parseGroups(groupElement);
+
+            LootPool pool = InjectFinalPools.buildLootPool(
+                    target, resolvedGroups,
+                    minRolls,
+                    maxRolls,
+                    mergedConditions
+            );
+
+            if (pool != null) {
+                tableBuilder.pool(pool);
+            }
         }
     }
 
-    private static JsonObject MergeTimeConditions(JsonArray cArr, int totalWeight, int minTime, int maxTime) {
+
+    /** Convert fully expanded group objects into DTOs; no registry lookups. */
+    private static List<GroupDTO> parseGroups(JsonElement element) {
+        if (element == null || !element.isJsonArray()) {
+            throw new IllegalArgumentException("Expected expanded group array: " + element);
+        }
+        List<GroupDTO> result = new ArrayList<>();
+        for (JsonElement entry : element.getAsJsonArray()) {
+            if (!entry.isJsonObject()) {
+                throw new IllegalArgumentException("Expected expanded group object: " + entry);
+            }
+            JsonObject obj = entry.getAsJsonObject();
+            GroupDTO group = new GroupDTO();
+            group.groupName = obj.has("groupName") ? obj.get("groupName").getAsString() : "default";
+            group.groupWeight = obj.has("groupWeight") ? obj.get("groupWeight").getAsDouble() : 1.0;
+            if (obj.has("min")) group.min = obj.get("min").getAsInt();
+            if (obj.has("max")) group.max = obj.get("max").getAsInt();
+            if (obj.has("damage")) group.damage = obj.get("damage");
+            if (obj.has("enchantChance")) group.enchantChance = obj.get("enchantChance").getAsDouble();
+            if (obj.has("enchantLevels")) group.enchantLevels = GSON.fromJson(obj.get("enchantLevels"), new TypeToken<List<Integer>>() {}.getType());
+            if (obj.has("enchantRandomly")) group.enchantRandomly = GSON.fromJson(obj.get("enchantRandomly"), new TypeToken<List<String>>() {}.getType());
+            if (obj.has("potion")) group.potion = obj.get("potion").getAsString();
+            if (obj.has("jsonFunction")) group.jsonFunction = obj.get("jsonFunction");
+            if (obj.has("exactEnchants")) group.exactEnchants = GSON.fromJson(obj.get("exactEnchants"), new TypeToken<Map<String, Integer>>() {}.getType());
+            if (obj.has("nbt") && obj.get("nbt").isJsonObject()) group.nbt = obj.getAsJsonObject("nbt");
+            if (obj.has("conditions")) group.conditions = GSON.fromJson(obj.get("conditions"), new TypeToken<Map<String, Object>>() {}.getType());
+            if (obj.has("items")) {
+                JsonElement items = obj.get("items");
+                if (!items.isJsonArray()) throw new IllegalArgumentException("Expected expanded items array: " + items);
+                group.items = new ArrayList<>();
+                for (JsonElement item : items.getAsJsonArray()) {
+                    if (!item.isJsonObject()) throw new IllegalArgumentException("Expected item object: " + item);
+                    group.items.add(GSON.fromJson(item, ItemDTO.class));
+                }
+            }
+            result.add(group);
+        }
+        return result;
+    }
+
+    private static JsonObject mergeTimeConditions(
+            JsonArray array,
+            int totalWeight,
+            int minTime,
+            int maxTime
+    ) {
         JsonArray timeParams = new JsonArray();
+
         timeParams.add(totalWeight);
         timeParams.add(minTime);
         timeParams.add(maxTime);
@@ -114,19 +237,28 @@ public class LootBindingLoader {
         JsonObject mergedConditions = new JsonObject();
         mergedConditions.add("matchTime", timeParams);
 
-        if (cArr.size() > 3 && cArr.get(3).isJsonObject()) {
-            JsonObject extraConditions = cArr.get(3).getAsJsonObject();
-            for (Map.Entry<String, JsonElement> prop : extraConditions.entrySet()) {
-                mergedConditions.add(prop.getKey(), prop.getValue());
+        if (array.size() > 3 && array.get(3).isJsonObject()) {
+            JsonObject extraConditions = array.get(3).getAsJsonObject();
+
+            for (Map.Entry<String, JsonElement> property
+                    : extraConditions.entrySet()) {
+                mergedConditions.add(
+                        property.getKey(),
+                        property.getValue()
+                );
             }
         }
+
         return mergedConditions;
     }
 
     private static int parseWeight(JsonArray array) {
-        if (array.size() > 1 && array.get(1).isJsonPrimitive() && array.get(1).getAsJsonPrimitive().isNumber()) {
+        if (array.size() > 1
+                && array.get(1).isJsonPrimitive()
+                && array.get(1).getAsJsonPrimitive().isNumber()) {
             return array.get(1).getAsInt();
         }
+
         return 1;
     }
 }

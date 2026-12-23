@@ -3,7 +3,9 @@ package com.zibura.better_loot_zibura.loot.condition;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
-import com.zibura.better_loot_zibura.loot.util.LootEvaluationContext;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonSyntaxException;
 import net.minecraft.loot.condition.LootCondition;
 import net.minecraft.loot.condition.LootConditionType;
 import net.minecraft.loot.context.LootContext;
@@ -23,10 +25,10 @@ public class MatchBiomeRegistryCondition implements LootCondition {
 
     public static LootConditionType TYPE;
 
-    private final String registryKey;
+    private final List<String> registryKeys;
 
-    public MatchBiomeRegistryCondition(String registryKey) {
-        this.registryKey = registryKey;
+    public MatchBiomeRegistryCondition(List<String> registryKeys) {
+        this.registryKeys = List.copyOf(registryKeys);
     }
 
     @Override
@@ -37,24 +39,14 @@ public class MatchBiomeRegistryCondition implements LootCondition {
     @Override
     public boolean test(LootContext context) {
         Vec3d origin = context.get(LootContextParameters.ORIGIN);
-        if (origin == null || this.registryKey == null || this.registryKey.isEmpty()) {
+        if (origin == null || registryKeys.isEmpty()) {
             return false;
         }
 
         BlockPos pos = BlockPos.ofFloored(origin);
         RegistryEntry<Biome> biomeEntry = context.getWorld().getBiome(pos);
 
-        if (this.registryKey.startsWith("#")) {
-            return checkTag(biomeEntry, this.registryKey.substring(1));
-        }
-
-        List<String> allowedEntries = LootEvaluationContext.resolveStringList(this.registryKey);
-
-        if (allowedEntries.isEmpty()) {
-            return checkSingleBiome(biomeEntry, this.registryKey);
-        }
-
-        for (String entry : allowedEntries) {
+        for (String entry : registryKeys) {
             if (entry.startsWith("#")) {
                 if (checkTag(biomeEntry, entry.substring(1))) {
                     return true;
@@ -82,19 +74,30 @@ public class MatchBiomeRegistryCondition implements LootCondition {
     }
 
     public static LootCondition.Builder matchBiomeRegistry(String registryKey) {
-        return () -> new MatchBiomeRegistryCondition(registryKey);
+        return () -> new MatchBiomeRegistryCondition(List.of(registryKey));
     }
 
     public static class Serializer implements JsonSerializer<MatchBiomeRegistryCondition> {
         @Override
         public void toJson(JsonObject json, MatchBiomeRegistryCondition value, JsonSerializationContext context) {
-            json.addProperty("registry_key", value.registryKey);
+            json.add("registry_key", context.serialize(value.registryKeys));
         }
 
         @Override
         public MatchBiomeRegistryCondition fromJson(JsonObject json, JsonDeserializationContext context) {
-            String registryKey = json.has("registry_key") ? json.get("registry_key").getAsString() : "";
-            return new MatchBiomeRegistryCondition(registryKey);
+            JsonElement keys = json.get("registry_key");
+            if (keys == null) throw new JsonSyntaxException("Missing registry_key");
+            JsonArray entries = new JsonArray();
+            if (keys.isJsonArray()) entries = keys.getAsJsonArray();
+            else entries.add(keys);
+            List<String> result = new java.util.ArrayList<>();
+            for (JsonElement entry : entries) {
+                if (!entry.isJsonPrimitive() || !entry.getAsJsonPrimitive().isString()) {
+                    throw new JsonSyntaxException("Expected biome ID or tag in registry_key");
+                }
+                result.add(entry.getAsString());
+            }
+            return new MatchBiomeRegistryCondition(result);
         }
     }
 }

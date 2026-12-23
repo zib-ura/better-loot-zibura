@@ -3,6 +3,9 @@
 	"package": "com.zibura.better_loot_zibura.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
+		"DataPackContentsMixin",
+		"LootManagerAccessor",
+		"VanillaResourcePackProviderMixin",
 		"RecipeManagerAccessor",
 		"RecipeManagerMixin"
 	],

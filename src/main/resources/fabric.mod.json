@@ -15,7 +15,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.zibura.better_loot_zibura.better_loot_zibura"
+			"com.zibura.better_loot_zibura.better_loot_zibura",
+			"com.zibura.better_loot_zibura.event.CommonEvents"
 		]
 	},
 	"mixins": [

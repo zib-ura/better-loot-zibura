@@ -1,11 +1,11 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
+import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.zibura.better_loot_zibura.better_loot_zibura;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import com.zibura.better_loot_zibura.mixin.RecipeManagerAccessor;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeManager;
@@ -43,7 +43,7 @@ public final class ConvertibleRecipeHandler {
                 Identifier identifier = Identifier.tryParse(id);
                 if (identifier != null && Registries.ITEM.containsId(identifier)) {
                     Item item = Registries.ITEM.get(identifier);
-                    if (item != Items.AIR && !validItems.contains(item)) {
+                    if (ItemLookup.isValid(item) && !validItems.contains(item)) {
                         validItems.add(item);
                     }
                 }
@@ -59,14 +59,17 @@ public final class ConvertibleRecipeHandler {
                     Identifier targetId = Registries.ITEM.getId(targetItem);
                     if (sourceId == null || targetId == null) continue;
 
-                    boolean sourceHasBottle = hasBottleContainer(sourceItem);
-                    boolean targetHasBottle = hasBottleContainer(targetItem);
+                    ItemStack source = new ItemStack(sourceItem);
+                    ItemStack result = new ItemStack(targetItem);
+                    if (!ItemLookup.matchesOriginal(source, sourceItem)
+                            || !ItemLookup.matchesOriginal(result, targetItem)) continue;
 
                     DefaultedList<Ingredient> ingredients = DefaultedList.of();
-                    ingredients.add(Ingredient.ofItems(sourceItem));
-
-                    if (!sourceHasBottle && targetHasBottle) {
-                        ingredients.add(Ingredient.ofItems(Items.GLASS_BOTTLE));
+                    ingredients.add(Ingredient.ofStacks(source));
+                    Item container = targetItem.getRecipeRemainder();
+                    if (container != null) {
+                        if (!ItemLookup.isValid(container)) continue;
+                        ingredients.add(Ingredient.ofItems(container));
                     }
 
                     Identifier recipeId = new Identifier(
@@ -76,7 +79,6 @@ public final class ConvertibleRecipeHandler {
                                     sourceId.getNamespace(), sourceId.getPath(),
                                     targetId.getNamespace(), targetId.getPath())
                     );
-                    ItemStack result = new ItemStack(targetItem, 1);
 
                     // 1.20.1 ShapelessRecipe 构造签名:
                     // (Identifier id, String group, CraftingRecipeCategory category, ItemStack output, DefaultedList<Ingredient> input)
@@ -119,10 +121,9 @@ public final class ConvertibleRecipeHandler {
             }
             accessor.setRecipesById(mutableRecipesById);
 
-        } catch (Exception ignored) {}
-    }
-
-    private static boolean hasBottleContainer(Item item) {
-        return item.getRecipeRemainder() == Items.GLASS_BOTTLE;
+        } catch (Exception e) {
+            org.slf4j.LoggerFactory.getLogger(ConvertibleRecipeHandler.class)
+                    .error("Failed to register convertible recipes", e);
+        }
     }
 }

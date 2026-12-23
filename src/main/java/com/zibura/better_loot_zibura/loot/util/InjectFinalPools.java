@@ -8,7 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.GroupDTO;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.ItemDTO;
 import com.zibura.better_loot_zibura.loot.unification.ItemUnificationSolver;
-import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
+import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.Item;
@@ -20,7 +20,6 @@ import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.entry.LeafEntry;
 import net.minecraft.loot.entry.LootTableEntry;
 import net.minecraft.loot.function.*;
-import net.minecraft.loot.operator.BoundedIntUnaryOperator;
 import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
 import net.minecraft.loot.provider.number.UniformLootNumberProvider;
 import net.minecraft.nbt.NbtCompound;
@@ -37,11 +36,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 战利品构建与 Fabric 事件挂载类 (1.20.1 Yarn)
+ * 战利品池构建 (1.20.1 Yarn)
  */
 public final class InjectFinalPools {
 
@@ -49,63 +46,6 @@ public final class InjectFinalPools {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("better_loot_zibura");
     private static final double COMMON_MULTIPLIER = 100000.0;
-
-    /**
-     * 存储各个战利品表 ID 对应要注入的 LootPool 列表
-     */
-    private static final Map<Identifier, List<LootPool>> PENDING_POOLS = new ConcurrentHashMap<>();
-
-    /**
-     * 存储各个战利品表 ID 理论预期配置的池总数量
-     */
-    private static final Map<Identifier, AtomicInteger> EXPECTED_POOL_COUNTS = new ConcurrentHashMap<>();
-
-    /**
-     * 在 Mod 初始化时调用一次该方法完成事件注册
-     */
-    public static void init() {
-        LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) -> {
-            List<LootPool> pools = PENDING_POOLS.get(id);
-
-            int actualCount = (pools != null) ? pools.size() : 0;
-            AtomicInteger expectedCounter = EXPECTED_POOL_COUNTS.get(id);
-            int expectedCount = (expectedCounter != null) ? expectedCounter.get() : 0;
-
-            if (pools != null && !pools.isEmpty()) {
-                for (LootPool pool : pools) {
-                    tableBuilder.pool(pool);
-                }
-            }
-
-            if (actualCount != expectedCount) {
-                LOGGER.warn("[better_loot_zibura] 战利品表 {} 的池数量不匹配！预期配置了 {} 个池，但实际只构建成功了 {} 个池（丢失/过滤了 {} 个）！",
-                        id, expectedCount, actualCount, (expectedCount - actualCount));
-            }
-        });
-    }
-
-    /**
-     * 记录某个 target 理论上应该生成的池数量（+1）
-     */
-    public static void recordExpectedPool(String tableId) {
-        if (tableId == null) return;
-        Identifier targetLoc = Identifier.tryParse(tableId);
-        if (targetLoc != null) {
-            EXPECTED_POOL_COUNTS.computeIfAbsent(targetLoc, k -> new AtomicInteger(0)).incrementAndGet();
-        }
-    }
-
-    /**
-     * 清空已挂载缓存（用于重载配置时）
-     */
-    public static void clearRegisteredPools() {
-        PENDING_POOLS.clear();
-        EXPECTED_POOL_COUNTS.clear();
-    }
-
-    // ==========================================
-    // 战利品构建与注册入口
-    // ==========================================
 
     private record CountRange(int min, int max) {
         static final CountRange DEFAULT = new CountRange(1, 1);
@@ -127,7 +67,7 @@ public final class InjectFinalPools {
         }
     }
 
-    public static LootPool addCustomLoot(
+    public static LootPool buildLootPool(
             String tableId,
             List<GroupDTO> configList,
             int minRolls,
@@ -158,6 +98,7 @@ public final class InjectFinalPools {
             cleanGroup.enchantRandomly = group.enchantRandomly;
             cleanGroup.potion = group.potion;
             cleanGroup.jsonFunction = group.jsonFunction;
+            cleanGroup.nbt = group.nbt;
             cleanGroup.conditions = group.conditions != null ? new HashMap<>(group.conditions) : new HashMap<>();
 
             double totalRatio = 0.0;
@@ -216,14 +157,7 @@ public final class InjectFinalPools {
         }
 
         if (cleanConfig.isEmpty()) return null;
-        LootPool lootPool = buildLootPool(cleanConfig, minRolls, maxRolls, conditionJson);
-
-        if (lootPool != null && tableId != null) {
-            Identifier targetLoc = new Identifier(tableId);
-            PENDING_POOLS.computeIfAbsent(targetLoc, k -> new ArrayList<>()).add(lootPool);
-        }
-
-        return lootPool;
+        return buildLootPool(cleanConfig, minRolls, maxRolls, conditionJson);
     }
 
     private static LootPool buildLootPool(
@@ -258,7 +192,7 @@ public final class InjectFinalPools {
                     entryBuilder = LootTableEntry.builder(new Identifier(refPath));
                 } else {
                     Item itemObj = Registries.ITEM.get(new Identifier(item.id));
-                    if (itemObj == null) continue;
+                    if (!ItemLookup.isValid(itemObj)) continue;
                     entryBuilder = ItemEntry.builder(itemObj);
                     isNormalItem = true;
                 }
@@ -294,7 +228,7 @@ public final class InjectFinalPools {
             int minTime = timeParams.get(1).getAsInt();
             int maxTime = timeParams.get(2).getAsInt();
 
-            poolBuilder.conditionally(TimeCheckLootCondition.create(BoundedIntUnaryOperator.create(minTime, maxTime)).period(period));
+            poolBuilder.conditionally(SynchronizedSlotCondition.builder(period, minTime, maxTime));
         }
         if (conditionJson.has("survivesExplosion") && conditionJson.get("survivesExplosion").getAsBoolean()) {
             poolBuilder.conditionally(SurvivesExplosionLootCondition.builder());
@@ -374,7 +308,7 @@ public final class InjectFinalPools {
 
     private static void applyItemFunctions(LeafEntry.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
         // 1. NBT 写入
-        JsonObject nbtJson = item.nbt != null ? item.nbt : (group.jsonFunction != null && group.jsonFunction.isJsonObject() ? group.jsonFunction.getAsJsonObject() : null);
+        JsonObject nbtJson = item.nbt != null ? item.nbt : group.nbt;
         if (nbtJson != null) {
             try {
                 NbtCompound tag = StringNbtReader.parse(nbtJson.toString());
@@ -535,8 +469,7 @@ public final class InjectFinalPools {
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
         if (item.reference != null || "reference".equals(item.type)) return true;
-        Identifier id = Identifier.tryParse(item.id);
-        return id != null && Registries.ITEM.containsId(id);
+        return ItemLookup.findValidItem(item.id) != null;
     }
 
     private static ItemDTO copyItemConfig(ItemDTO src) {
