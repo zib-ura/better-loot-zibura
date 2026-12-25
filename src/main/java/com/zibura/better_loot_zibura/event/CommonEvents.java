@@ -5,18 +5,15 @@ import com.zibura.better_loot_zibura.loot.condition.MatchBiomeRegistryCondition;
 import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
 import com.zibura.better_loot_zibura.loot.function.FillSeedBundleFunction;
 import com.zibura.better_loot_zibura.loot.util.*;
-//import com.zibura.better_loot_zibura.loot.unification.ConvertibleLootTableGenerator;
-import com.zibura.better_loot_zibura.loot.unification.ConvertibleRecipeHandler;
+import com.zibura.better_loot_zibura.loot.unification.ValidConversionCondition;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 public final class CommonEvents {
@@ -33,6 +30,8 @@ public final class CommonEvents {
 
         @SubscribeEvent
         public static void onRegister(RegisterEvent event) {
+            event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper ->
+                    helper.register(ValidConversionCondition.ID, ValidConversionCondition.CODEC));
             event.register(Registries.LOOT_FUNCTION_TYPE, helper -> {
                 // 原有的 FillSeedBundleFunction
                 FILL_SEED_BUNDLE = new LootItemFunctionType<>(FillSeedBundleFunction.CODEC);
@@ -85,19 +84,6 @@ public final class CommonEvents {
         @SubscribeEvent
         public static void onLootTableLoad(LootTableLoadEvent event) {
             LootBindingLoader.applyBinding(event);
-        }
-
-        @SubscribeEvent
-        public static void onDatapackSync(OnDatapackSyncEvent event) {
-            // A player login uses the existing manager. Only a full reload replaces it.
-            if (event.getPlayer() != null) return;
-            ConvertibleRecipeHandler.injectConvertibleRecipes(event.getPlayerList().getServer().getRecipeManager());
-        }
-
-        @SubscribeEvent
-        public static void onServerStarted(ServerStartedEvent event) {
-            ConvertibleRecipeHandler.injectConvertibleRecipes(event.getServer().getRecipeManager());
-//            ConvertibleLootTableGenerator.injectIntoServer(event.getServer());
         }
     }
 }

@@ -7,8 +7,6 @@ import net.minecraft.server.RegistryLayer;
 import net.minecraft.server.ReloadableServerRegistries;
 import net.minecraft.server.packs.resources.ResourceManager;
 
-import org.slf4j.Logger;
-import com.mojang.logging.LogUtils;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,8 +19,6 @@ import java.util.concurrent.Executor;
 @Mixin(ReloadableServerRegistries.class)
 public abstract class ReloadableServerRegistriesMixin {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
-
     @Inject(method = "reload", at = @At("HEAD"))
     private static void betterLoot$beforeRegistryReload(
             LayeredRegistryAccess<RegistryLayer> registries,
@@ -32,8 +28,6 @@ public abstract class ReloadableServerRegistriesMixin {
                     CompletableFuture<LayeredRegistryAccess<RegistryLayer>>
                     > cir
     ) {
-        LOGGER.info("[BetterLoot] Registry reload started");
-
         AllDataLoader.loadAllData(resourceManager);
     }
 
