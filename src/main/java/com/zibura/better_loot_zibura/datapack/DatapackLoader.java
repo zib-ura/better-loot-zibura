@@ -29,6 +29,23 @@ public final class DatapackLoader {
 
     /** Invoked only for VanillaDataPackProvider, never client asset packs. */
     public static void registerPacks(Consumer<ResourcePackProfile> profileAdder) {
+        var info = new ResourcePackInfo(better_loot_zibura.MOD_ID + "/conversion_recipes",
+                Text.literal("Better Loot Zibura conversion recipes"), ResourcePackSource.BUILTIN, Optional.empty());
+        var factory = new ResourcePackProfile.PackFactory() {
+            @Override
+            public ConvertibleRecipePack open(ResourcePackInfo pack) {
+                return new ConvertibleRecipePack(pack);
+            }
+
+            @Override
+            public ConvertibleRecipePack openWithOverlays(ResourcePackInfo pack, ResourcePackProfile.Metadata metadata) {
+                return open(pack);
+            }
+        };
+        var position = new ResourcePackPosition(true, ResourcePackProfile.InsertionPosition.BOTTOM, true);
+        var profile = ResourcePackProfile.create(info, factory, ResourceType.SERVER_DATA, position);
+        if (profile != null) profileAdder.accept(profile);
+
         if (!BetterLootConfig.enableLootAdditionsAndPacks) return;
 
         Optional<ModContainer> container = FabricLoader.getInstance()
@@ -73,7 +90,7 @@ public final class DatapackLoader {
         );
         if (profile != null) {
             profileAdder.accept(profile);
-            better_loot_zibura.LOGGER.info("Registered builtin datapack {} at TOP (required)", id);
+            better_loot_zibura.LOGGER.debug("Registered builtin datapack {} at TOP (required)", id);
         } else {
             better_loot_zibura.LOGGER.warn("Skipping invalid bundled datapack {} at {}", id, root);
         }

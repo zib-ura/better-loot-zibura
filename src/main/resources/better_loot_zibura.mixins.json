@@ -3,7 +3,7 @@
 	"package": "com.zibura.better_loot_zibura.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"RecipeManagerMixin",
+		"ConversionBucketMixin",
 		"ReloadableRegistriesMixin",
 		"VanillaResourcePackProviderMixin"
 	],

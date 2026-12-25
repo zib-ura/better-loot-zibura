@@ -8,6 +8,8 @@ import com.zibura.better_loot_zibura.loot.function.FillSeedBundleFunction;
 import com.zibura.better_loot_zibura.loot.unification.ConvertibleLootTableGenerator;
 import com.zibura.better_loot_zibura.loot.util.LootBindingLoader;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import com.zibura.better_loot_zibura.loot.unification.ValidConversionCondition;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.loot.condition.LootConditionType;
 import net.minecraft.loot.function.LootFunctionType;
@@ -24,6 +26,7 @@ public final class CommonEvents implements ModInitializer {
     @Override
     public void onInitialize() {
         registerLootTypes();
+        ResourceConditions.register(ValidConversionCondition.TYPE);
 
         LootTableEvents.MODIFY.register(
                 (key, tableBuilder, source, registries) -> {

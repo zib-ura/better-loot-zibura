@@ -2,10 +2,10 @@ package com.zibura.better_loot_zibura.loot.util;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
-import java.util.Map.Entry;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
+import com.zibura.better_loot_zibura.datapack.ConvertibleRecipePack;
 import com.zibura.better_loot_zibura.loot.unification.ItemUnificationSolver;
 import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
@@ -14,10 +14,10 @@ import org.slf4j.Logger;
 
 import java.io.Reader;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map.Entry;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-
 
 public final class AllDataLoader {
 
@@ -26,33 +26,14 @@ public final class AllDataLoader {
     private AllDataLoader() {}
 
     public static void loadAllData(ResourceManager manager) {
-        LOGGER.info("[BetterLoot] Reloading custom data from the active server resource packs");
-        ItemUnificationSolver.clear();
+        // Keep live candidates intact if reading or linking a new pack fails.
+        Map<String, List<String>> convertible = new LinkedHashMap<>();
+        Map<String, List<String>> inconvertible = new LinkedHashMap<>();
+        loadUnifications(manager, "better_loot_zibura/item_unifications/convertible",
+                (key, json) -> ItemUnificationSolver.parseAndPut(key, json, convertible));
+        loadUnifications(manager, "better_loot_zibura/item_unifications/inconvertible",
+                (key, json) -> ItemUnificationSolver.parseAndPut(key, json, inconvertible));
 
-        loadUnifications(
-                manager,
-                "better_loot_zibura/item_unifications/convertible",
-                (key, json) -> ItemUnificationSolver.parseAndPut(
-                        key,
-                        json,
-                        ItemUnificationSolver.CONVERTIBLE_MAP
-                )
-        );
-
-        loadUnifications(
-                manager,
-                "better_loot_zibura/item_unifications/inconvertible",
-                (key, json) -> ItemUnificationSolver.parseAndPut(
-                        key,
-                        json,
-                        ItemUnificationSolver.INCONVERTIBLE_MAP
-                )
-        );
-
-        ItemUnificationSolver.rebuildAllMap();
-
-        // Keep Forge's behavior: merge every raw loot_pools registry before
-        // compiling explicit template/output roots. Do NOT change the directory.
         JsonObject rawRegistry = new JsonObject();
         scanJsonFiles(manager, "better_loot_zibura/loot_pools", (id, element) -> {
             if (!element.isJsonObject()) {
@@ -69,7 +50,7 @@ public final class AllDataLoader {
         JsonObject expandedRegistry = LootRecursiveTemplateExpander.expand(rawRegistry);
         // Match the Forge pipeline: recursive templates first, then Matrix DSL.
         JsonObject matrixRegistry = LootMatrixExpander.expand(expandedRegistry);
-        LOGGER.info("[BetterLoot] Template/Matrix expansion: {} raw keys -> {} template keys -> {} matrix keys",
+        LOGGER.debug("[BetterLoot] Template/Matrix expansion: {} raw keys -> {} template keys -> {} matrix keys",
                 rawRegistry.size(), expandedRegistry.size(), matrixRegistry.size());
 
         // Link only against the compiled registry, exactly as in Forge.
@@ -96,9 +77,21 @@ public final class AllDataLoader {
                 }
             });
 
+            // Build from this reload's local candidates before publishing any new live maps.
+            manager.streamResourcePacks().filter(ConvertibleRecipePack.class::isInstance)
+                    .map(ConvertibleRecipePack.class::cast).findFirst()
+                    .ifPresentOrElse(pack -> LOGGER.info("[BetterLoot] Prepared {} conversion candidates",
+                                    pack.rebuild(convertible)),
+                            () -> LOGGER.warn("[BetterLoot] Conversion recipe pack missing"));
+
             // The old live bindings remain unchanged if compilation fails.
             LootBindingLoader.replaceBindings(compiled);
-            LOGGER.info("[BetterLoot] Compiled and published {} loot bindings", compiled.size());
+            ItemUnificationSolver.clear();
+            ItemUnificationSolver.CONVERTIBLE_MAP.putAll(convertible);
+            ItemUnificationSolver.INCONVERTIBLE_MAP.putAll(inconvertible);
+            ItemUnificationSolver.rebuildAllMap();
+            LOGGER.info("[BetterLoot] Loaded {} raw loot pool keys and compiled {} loot bindings",
+                    rawRegistry.size(), compiled.size());
         } catch (Exception ex) {
             LOGGER.error("[BetterLoot] Loot compilation failed; previous bindings retained", ex);
             throw new IllegalStateException("BetterLoot loot compilation failed", ex);
@@ -120,21 +113,6 @@ public final class AllDataLoader {
         });
     }
 
-    public static void loadJsonsFromAllMods(
-            ResourceManager manager,
-            String subFolder,
-            Consumer<JsonElement> jsonConsumer
-    ) {
-        scanJsonFiles(manager, subFolder, (id, element) -> jsonConsumer.accept(element));
-    }
-
-    /**
-     * Read from the current SERVER_DATA ResourceManager, not directly from mod JARs.
-     *
-     * Keep subFolder unchanged, including its intentional better_loot_zibura prefix.
-     * E.g. data/<namespace>/better_loot_zibura/loot_pools/*.json.
-     * ResourceManager provides the winning resource for duplicate identifiers.
-     */
     private static void scanJsonFiles(
             ResourceManager manager,
             String subFolder,
@@ -144,7 +122,7 @@ public final class AllDataLoader {
                 subFolder,
                 id -> id.getPath().endsWith(".json")
         );
-        LOGGER.info("[BetterLoot] Scanning {}: {} JSON resources", subFolder, resources.size());
+        LOGGER.debug("[BetterLoot] Scanning {}: {} JSON resources", subFolder, resources.size());
 
         resources.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
