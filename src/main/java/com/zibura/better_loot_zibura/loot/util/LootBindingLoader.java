@@ -153,6 +153,12 @@ public class LootBindingLoader {
                 continue;
             }
 
+            // matchTime belongs to the weighted selection, never to the input pool.
+            if (cArr.size() > 3 && (!cArr.get(3).isJsonObject()
+                    || cArr.get(3).getAsJsonObject().has("matchTime"))) {
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", event.getName(), cArr.get(3));
+                continue;
+            }
             JsonElement groupElem = cArr.get(0);
             int minRolls = cArr.get(1).getAsInt();
             int maxRolls = cArr.get(2).getAsInt();

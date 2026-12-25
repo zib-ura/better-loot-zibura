@@ -166,6 +166,7 @@ public final class InjectFinalPools {
         }
 
         return buildPreparedPool(
+                tableId,
                 cleanConfig,
                 minRolls,
                 maxRolls,
@@ -175,6 +176,7 @@ public final class InjectFinalPools {
     }
 
     private static LootPool buildPreparedPool(
+            String tableId,
             List<GroupDTO> cleanConfig,
             int minRolls,
             int maxRolls,
@@ -188,11 +190,12 @@ public final class InjectFinalPools {
                 .setRolls(UniformGenerator.between(minRolls, maxRolls));
 
         if (conditionJson != null) {
-            applyConditionsToPool(
-                    poolBuilder,
-                    conditionJson,
-                    registryOps
-            );
+            try {
+                applyConditionsToPool(poolBuilder, conditionJson, registryOps);
+            } catch (RuntimeException ex) {
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", tableId, conditionJson, ex);
+                return null;
+            }
         }
 
         for (GroupDTO group : cleanConfig) {
@@ -254,66 +257,32 @@ public final class InjectFinalPools {
             JsonObject conditionJson,
             RegistryOps<JsonElement> registryOps
     ) {
-
+        for (String key : conditionJson.keySet()) {
+            if (!key.equals("matchTime") && !key.equals("customCondition")) {
+                throw new IllegalArgumentException("Unknown pool condition: " + key);
+            }
+        }
         if (conditionJson.has("matchTime")) {
-            JsonArray timeParams =
-                    conditionJson.getAsJsonArray("matchTime");
-
-            long period = timeParams.get(0).getAsLong();
-            int minSlot = timeParams.get(1).getAsInt();
-            int maxSlot = timeParams.get(2).getAsInt();
-
-            if (period > 1) {
-                poolBuilder.when(
-                        SynchronizedSlotCondition.builder(
-                                period,
-                                minSlot,
-                                maxSlot
-                        )
-                );
-            }
+            JsonArray time = conditionJson.getAsJsonArray("matchTime");
+            if (time.size() != 3) throw new IllegalArgumentException("Expected period and two slot bounds");
+            poolBuilder.when(SynchronizedSlotCondition.builder(
+                    time.get(0).getAsBigDecimal().longValueExact(),
+                    time.get(1).getAsBigDecimal().intValueExact(),
+                    time.get(2).getAsBigDecimal().intValueExact()));
         }
-
-
         if (conditionJson.has("customCondition")) {
-            JsonElement customElem =
-                    conditionJson.get("customCondition");
-
-            if (customElem.isJsonArray()) {
-                for (JsonElement elem : customElem.getAsJsonArray()) {
-                    if (!elem.isJsonObject()) {
-                        continue;
-                    }
-
-                    LootItemCondition.DIRECT_CODEC
-                            .parse(registryOps, elem)
-                            .resultOrPartial(err ->
-                                    LOGGER.error(
-                                            "Failed to parse custom loot condition in array: {} | Error: {}",
-                                            elem,
-                                            err
-                                    )
-                            )
-                            .ifPresent(condition ->
-                                    poolBuilder.when(() -> condition)
-                            );
-                }
-
-            } else if (customElem.isJsonObject()) {
-                LootItemCondition.DIRECT_CODEC
-                        .parse(registryOps, customElem)
-                        .resultOrPartial(err ->
-                                LOGGER.error(
-                                        "Failed to parse custom loot condition: {} | Error: {}",
-                                        customElem,
-                                        err
-                                )
-                        )
-                        .ifPresent(condition ->
-                                poolBuilder.when(() -> condition)
-                        );
+            for (JsonElement elem : conditionEntries(conditionJson.get("customCondition"))) {
+                LootItemCondition condition = LootItemCondition.DIRECT_CODEC.parse(registryOps, elem).getOrThrow();
+                poolBuilder.when(() -> condition);
             }
         }
+    }
+
+    private static Iterable<JsonElement> conditionEntries(JsonElement value) {
+        if (!value.isJsonArray()) return List.of(value);
+        JsonArray array = value.getAsJsonArray();
+        if (array.isEmpty()) throw new IllegalArgumentException("Empty loot condition array");
+        return array;
     }
 
     private static void applyItemConditions(LootPoolSingletonContainer.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {

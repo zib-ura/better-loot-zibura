@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 
 import java.io.Reader;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -70,8 +71,24 @@ public final class AllDataLoader {
                 }
             });
 
-            // Do not clear the live map before successful compilation.
+            Map<String, List<String>> convertible = new LinkedHashMap<>();
+            Map<String, List<String>> inconvertible = new LinkedHashMap<>();
+            loadUnifications(manager, "better_loot_zibura/item_unifications/convertible",
+                    (key, json) -> ItemUnificationSolver.parseAndPut(key, json, convertible));
+            loadUnifications(manager, "better_loot_zibura/item_unifications/inconvertible",
+                    (key, json) -> ItemUnificationSolver.parseAndPut(key, json, inconvertible));
+            manager.listPacks().filter(ConvertibleRecipePack.class::isInstance)
+                    .map(ConvertibleRecipePack.class::cast).findFirst()
+                    .ifPresentOrElse(pack -> LOGGER.info("[BetterLoot] Prepared {} conversion candidates",
+                                    pack.rebuild(convertible)),
+                            () -> LOGGER.warn("[BetterLoot] Conversion recipe pack missing"));
+
+            // Publish only after reading both groups and preparing this manager's recipes.
             LootBindingLoader.replaceBindings(compiled);
+            ItemUnificationSolver.clear();
+            ItemUnificationSolver.CONVERTIBLE_MAP.putAll(convertible);
+            ItemUnificationSolver.INCONVERTIBLE_MAP.putAll(inconvertible);
+            ItemUnificationSolver.rebuildAllMap();
             LOGGER.info("[BetterLoot] Loaded {} raw loot pool keys and compiled {} loot bindings",
                     registry.size(), compiled.size());
         } catch (Exception ex) {
@@ -79,19 +96,6 @@ public final class AllDataLoader {
             // Intentionally fail reload rather than silently loading an inconsistent snapshot.
             throw new IllegalStateException("BetterLoot loot compilation failed", ex);
         }
-
-        ItemUnificationSolver.clear();
-        loadUnifications(manager, "better_loot_zibura/item_unifications/convertible",
-                (key, json) -> ItemUnificationSolver.parseAndPut(
-                        key, json, ItemUnificationSolver.CONVERTIBLE_MAP));
-        loadUnifications(manager, "better_loot_zibura/item_unifications/inconvertible",
-                (key, json) -> ItemUnificationSolver.parseAndPut(
-                        key, json, ItemUnificationSolver.INCONVERTIBLE_MAP));
-        ItemUnificationSolver.rebuildAllMap();
-        manager.listPacks().filter(ConvertibleRecipePack.class::isInstance)
-                .map(ConvertibleRecipePack.class::cast).findFirst()
-                .ifPresentOrElse(pack -> LOGGER.info("[BetterLoot] Prepared {} conversion candidates", pack.rebuild()),
-                        () -> LOGGER.warn("[BetterLoot] Conversion recipe pack missing"));
     }
 
     public static void loadUnifications(

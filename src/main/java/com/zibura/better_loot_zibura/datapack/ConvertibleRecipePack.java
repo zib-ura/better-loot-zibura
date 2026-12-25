@@ -11,6 +11,7 @@ import net.minecraft.server.packs.resources.IoSupplier;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -40,8 +41,8 @@ public final class ConvertibleRecipePack extends AbstractPackResources {
         super(info);
     }
 
-    public int rebuild() {
-        recipes = ConvertibleRecipeHandler.generate();
+    public int rebuild(Map<String, List<String>> groups) {
+        recipes = ConvertibleRecipeHandler.generate(groups);
         return recipes.size();
     }
 
