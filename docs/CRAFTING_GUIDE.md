@@ -17,6 +17,10 @@
 
 ## 容器如何计算
 
+**合成余物仍是物品自身时，排除该物品的所有转换方向。** 按物品身份比较，忽略耐久差异。此过滤只用于生成转换配方，不移除战利品候选，也不影响同组其他物品互转。
+
+LINDENFELD 的 Bakeries 1.3.3 橄榄油（`bakeries:olive_oil`）有 6 点耐久，每次合成返还损耗一点的自身，耗尽后消失。回归时检查 `cooking_oil` 组，橄榄油作原料或产物均不应有 BLZ 转换配方，其他有效油品仍按下表处理。
+
 **额外消耗由产物决定，返还由原料决定。** 产物声明的容器另占一个原料槽。取走产物后，游戏按每个输入槽的合成余物返还。特殊桶在 BLZ 配方内补齐缺失的声明，不改物品全局属性。
 
 | 转换方向 | 工作台输入 | 取得产物后返还 |
@@ -57,7 +61,7 @@
 
 ## 实测记录
 
-1.20.1 Forge 容器改动（9904566）此前反馈 10 项通过，细雪桶项因新发现重新开放。测试包 BLZ-container-test-1.20.1.zip 在临时世界中添加以下三组候选，配方由 Better Loot 生成。使用 `/function blztest:kit` 领取材料。
+1.20.1 Forge 容器改动（9904566）此前反馈 10 项通过，细雪桶项因新发现重新开放。测试包 BLZ-container-test.zip 在临时世界中添加以下三组候选，配方由 Better Loot 生成。使用 `/function blztest:kit` 领取材料。
 
 | 测试组 | 已验证结果 |
 | --- | --- |
@@ -90,27 +94,37 @@
 
 先查[版本表](VERSION_AUDIT.md#各版本编译与实测)的测试资源列，确定使用 ZIP 还是 JAR。
 
-在根目录运行 `python tools/container_test_pack.py`，按 projects 的游戏版本在 `workspace/container-tests/` 生成 ZIP。也可指定单个版本。脚本复用项目的版本格式表，不写入正式资源目录。
+在根目录运行 `python tools/container_test_pack.py`，默认在 `workspace/container-tests/shared/` 生成四个通用 ZIP，供 1.20.1 和 1.21.1 双端使用。两版共用 BLZ 输入，分别读取新旧目录内的函数、战利品表和覆盖配方。包格式声明为 15，支持范围为 15 到 48，仅以这两个游戏版本为测试目标。其他版本需要时显式指定以生成单版本容器基础包。脚本复用项目的版本格式表，不写入正式资源目录。
+
+请先移除存档中带旧版本号的同类测试包，避免重复加载。`BLZ-container-test` 和 `BLZ-conditions` 可一起启用。`BLZ-reload` 将苹果换成胡萝卜，`BLZ-id-override` 将苹果加桶的产物改成金苹果，两个覆盖包应分别启用和撤销。共用脚本在 `workspace/container-tests/kubejs/server_scripts/`。OEI 专项包见[兼容性记录](OEI_MIGRATION.md)。
 
 1. **ZIP** 表示通过服务器资源管理器读取候选。在临时世界创建时启用对应版本 ZIP。
 2. **JAR** 表示加载器直接扫描模组文件，世界 ZIP 中的候选组不会被读取。用自己刚构建的未签名模组运行 `python tools/container_test_pack.py 26.2 --jar "路径/当前版本.jar"`。脚本创建带测试资源的独立副本，文件名以 `-TEST-ONLY.jar` 结尾。只在独立测试实例中加载该副本，避免同时加载原版和副本。不要发布测试副本。
 3. 保持配方开关开启，进入允许命令的临时世界，执行 `/function blztest:kit`。按 [实测记录](#实测记录) 核对三组双向转换、缺料、错误容器及圆石。函数只发放材料，配方必须由模组生成。
 4. 在同一世界检查战利品和种子包，然后单独测试 `/reload`。记录版本、加载器、模组组合和失败的具体方向。不要凭编译成功标记实测通过。
 
-### 1.21.1 NeoForge 同 ID 覆盖
+### 转换配方 ID
 
-仅启用基础包，确认苹果加空桶得到牛奶桶。再将 `workspace/container-tests/BLZ-id-override-1.21.1.zip` 放入世界 datapacks，重载并确认它已启用且优先级高于虚拟包。相同输入应得到金苹果，再次重载仍为金苹果。禁用它后应恢复牛奶桶。不要同时启用胡萝卜覆盖包。
+所有版本使用 `better_loot_zibura:convertible/<组键>/<原料命名空间>/<原料路径>/to/<产物命名空间>/<产物路径>`。例如苹果转牛奶桶为 `better_loot_zibura:convertible/blz_container_test_0/minecraft/apple/to/minecraft/milk_bucket`。1.20.1 的数据包目录为 `recipes/`，1.21.1 起为 `recipe/`。统一表输入路径和战利品表 ID 不变。
 
-### 1.20.1 Forge 验证 KubeJS 删除和修改
+旧扁平 ID 不再注册。按 ID 覆盖的 JSON 需调整目录，脚本中的精确 ID 也需同步修改。
+
+### 1.21.1 双端同 ID 覆盖
+
+仅启用基础包，确认苹果加空桶得到牛奶桶。再将 `workspace/container-tests/shared/BLZ-id-override.zip` 放入世界 datapacks，重载并确认它已启用且优先级高于虚拟包。相同输入应得到金苹果，再次重载仍为金苹果。禁用它后应恢复牛奶桶。不要同时启用胡萝卜覆盖包。
+
+### 1.20.1 KubeJS 删除和修改测试（可选）
+
+两端共用 `BLZ-container-test.zip` 和 `BLZ-id-override.zip`，可按上一节验证同 ID 覆盖。Fabric 还需确认日志中没有 `Conversion recipe pack missing`，并实测重载前后的特殊桶返还。
 
 完成五步后仅保留基础包。将以下内容放入测试实例的 `kubejs/server_scripts/blz_conversion_test.js`，执行 `/reload`。脚本只针对测试组的两个方向。
 
 ```js
 ServerEvents.recipes(event => {
-  const prefix = 'better_loot_zibura:convertible/blz_container_test_0_from_'
-  event.remove({ id: prefix + 'minecraft_apple_to_minecraft_milk_bucket' })
+  const prefix = 'better_loot_zibura:convertible/blz_container_test_0/'
+  event.remove({ id: prefix + 'minecraft/apple/to/minecraft/milk_bucket' })
   event.replaceOutput(
-    { id: prefix + 'minecraft_milk_bucket_to_minecraft_apple' },
+    { id: prefix + 'minecraft/milk_bucket/to/minecraft/apple' },
     'minecraft:apple', 'minecraft:carrot'
   )
 })

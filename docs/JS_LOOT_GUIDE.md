@@ -180,6 +180,8 @@ const demo_mine_content = [
 - 先给核心功能一次调用。可选内容可从 0–1 起步，需要多次独立选择才提高调用次数。最小值与最大值使用非负整数，前者不大于后者。调用一次仍可能为空。
 - 想让一捆物资更大，调数量。想让箱子有更多抽取机会，调调用次数。两次抽取仍可能选中同一物品。
 - 条件写在受限的那一行。上例中唱片受群系限制，矿石和照明仍各自调用。固定排除的池直接省略。
+- JS 的 `matchBiome` 由 `loot_convert.py` 转成 `customCondition` 下的 `better_loot_zibura:match_biome_registry`。生成后的池条件只写 `customCondition`。爆炸和玩家击杀条件分别用原版 `minecraft:survives_explosion` 和 `minecraft:killed_by_player`。`matchTime` 由权重分配内部生成。
+- 1.20.1 和 1.21.1 双端遇到非法条件对象、未知条件键或无法解析的自定义条件时，记录目标表并跳过该池。条件数组中任一项无效也会跳过整池。无条件时省略第四项。
 
 #### 最终表数组控制备选方案
 

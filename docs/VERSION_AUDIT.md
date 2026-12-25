@@ -4,7 +4,23 @@
 
 5 个版本完成绑定解析，7 个版本仍需迁移。下表记录各端最近一次解析结果。共享 JS 修复后的三端复查和待测项见[问题清单](LOOT_ISSUES.md)，构建状态见[各版本编译与实测](#各版本编译与实测)。
 
-1.20.1 Fabric 已从 247/284 恢复到 284/284。目录资源测试通过覆盖、无效绑定保留旧值和撤包恢复。真实加载器及 Mixin 仍待实测。
+1.20.1 Fabric 已从 247/284 恢复到 284/284。目录资源测试通过覆盖、无效绑定保留旧值和撤包恢复。单人加载与重载记录见下文。
+
+### 1.20.1 Fabric 结构输入和条件回归
+
+结构模组名单参照 1.20.1 Forge，文件按 Fabric 和游戏版本独立选取。2026-12-25 从 Modrinth 获取 22 个 Fabric 兼容发布文件，其中 Trek B0.6.2 为 Beta。核对 SHA-512 和 `fabric.mod.json` 的模组 ID。原版另取自 1.20.1 客户端。将基础战利品表及模组元数据放入 `resources/structure/1.20.1-fabric/<来源目录>/`，归属见 `resources/structure_mod_ids.json`。本地 JAR 与下载记录位于 `workspace/fabric-1201-inputs/mods/` 和同级 `sources.tsv`，不随 Git 分发。
+
+`python -X utf8 tools/main.py --target 1.20.1-fabric` 生成成功。284 个绑定目标中 238 个找到对应原表，46 个未命中。新输出的 Java 绑定解析通过 284/284。绑定能解析不代表目标表在该版本存在。
+
+池条件隔离测试使用 Minecraft 的条件解析和池构建代码，用计数器接收 Fabric Mixin 的加池调用。4 个有效样例均保留两池，11 个错误样例均只保留后续正常池。双端游戏内验证见下文。
+
+### 1.20.1 Forge 群系条件
+
+`better_loot_zibura:match_biome_registry` 接受单个字符串和非空数组，ID 和标签可混用，任一项匹配即可。保留单值字符串写法。隔离测试使用模拟群系持有者和注册表根键，已检查读写、匹配和非法输入。单个池内的条件解析失败时丢弃该池并记录目标，后续池继续处理。
+
+双端临时世界启用 `workspace/container-tests/shared/BLZ-conditions.zip` 后，在原版平原执行 `/loot give @s loot blztest:conditions`。应得到苹果和木棍，不应得到钻石或绿宝石。测试包故意包含未知条件 `blztest:invalid`，应看到该池的错误日志。重载后复测并撤包。
+
+Forge 存档确认得到苹果和木棍各 1 件。Fabric 首测掉落 2 件，之后因缺少条件包两次掉落 0 件。恢复该包并重载后绑定从 284 增至 285，连续两次各掉落 2 件。两端均记录了跳过非法条件池的预期错误。
 
 ## 配置解析
 
@@ -49,7 +65,7 @@
 
 ## 实施次序与验收
 
-1. 对照 1.20.1 Forge 的业务规则和 1.21.1 Fabric 的加载入口，复核 1.20.1 Fabric 的正式运行结果。
+1. 对照 1.20.1 Forge 与 1.21.1 NeoForge 的虚拟包行为，1.20.1 Fabric 已完成原生单人加载与重载回归。
 2. **1.21.1 双端**保留现有编译器，作为回归对照。核实 NeoForge 预览开关是否仍应公开。**1.21.11 双端**补数量继承及编译链，Fabric 还需真实依赖的完整构建。
 3. **26.1.2 与 26.2 双端**按加载器分别迁移。**26.3 NeoForge**对照 26.3 Fabric 的新版格式和 NeoForge 自身的虚拟包，保留 type 与组件处理。
 4. 每组验收均需重新生成当前 JS，确认 37 条旧失败消失、原 247 条无回退。再检查有效池数量、条件、数量、种子包与容器。输入发生变化时重新计算目标集合，不把 284 固定为长期要求。
@@ -68,29 +84,49 @@
 | --- | --- | --- |
 | 1.20.1 Forge | 每轮资源重载开始时读取生效数据包 | 低优先级虚拟包提供无序配方 JSON，Forge 条件校验原始候选 |
 | 1.21.1 NeoForge | 每轮资源重载开始时读取生效数据包 | 低优先级虚拟包提供无序配方 JSON，`neoforge:conditions` 校验原始候选 |
-| 1.20.1 Fabric | `DataPackContents.reload` HEAD | 在 RETURN 包装加载 Future，成功后由 applyExecutor 注入，再交付本轮资源 |
-| 1.21.1 Fabric | `ReloadableRegistries.reload` HEAD | `RecipeManager.apply` HEAD 合并 JSON，避开已有 ID |
+| 1.20.1 Fabric | `DataPackContents.reload` HEAD | 低优先级虚拟包提供无序配方 JSON，Fabric 资源条件校验原始候选 |
+| 1.21.1 Fabric | `ReloadableRegistries.reload` HEAD | 低优先级虚拟包提供无序配方 JSON，Fabric 资源条件校验原始候选 |
 | 1.21.11、26.1.2、26.2 Fabric | 初始化时扫描模组 | `RecipeManager.prepare` 中用 `Recipe.CODEC` 解析生成的配方，候选来自启动缓存 |
 | 26.3 Fabric | `ReloadableServerRegistries.reload` HEAD | 在 `RegistryDataLoader.load` 前包装资源管理器，提供本轮配方 |
 | 1.21.11、26.1.2、26.2、26.3 NeoForge | 初始化时扫描模组 | `AddPackFindersEvent` 注册虚拟包，由 `ConvertibleRecipePack` 用启动缓存提供配方资源 |
 
-### Fabric 1.20.1 完成回调
+### Fabric 1.21.1 虚拟配方包
 
-本机魔改版 KubeJS Fabric 2001.6.5-build.16 在配方事件存在时取消 apply。已移除原 TAIL 注入。DataPackContentsMixin 用 thenApplyAsync 串联原 Future，加载失败时跳过注入。入口不依赖玩家在线。该改动不回滚 HEAD 发布的统一表，也无法让更早的监听器看到追加配方。
+`DataPackContents.reload` 先调用 `ReloadableRegistries.reload`，后续才启动资源监听器。沿用后者的 HEAD 读取统一表和编译绑定，在配方扫描前填充本轮低优先级包的 `recipe/convertible/`。已移除 `RecipeManager.apply` 注入。Fabric 使用 `ResourceConditionType` 注册 `better_loot_zibura:valid_conversion`，以原始物品 ID 校验输入、产物和容器。分层 ID 见[合成指南](CRAFTING_GUIDE.md#转换配方-id)。
 
-保留 RecipeManagerAccessor。原版 values() 收集为无序集合，setRecipes() 重建全部类型。现在只复制工作台索引、外层类型表和 ID 索引，保留原顺序，任一索引已有同 ID 时跳过。24 个主源码文件独立编译通过，回调调度、失败传播及模拟索引合并已检查。仍需 runClient 验证 Mixin、KubeJS 和重载同步。
+Java 21 主源码编译与 Fabric 结构资源生成通过。隔离测试使用本地 Yarn 类和 Fabric API，手动调用注册与重载入口。基础绑定 284 个，加入条件包后 285 个。七轮覆盖基础资源、六条测试转换、统一表切换、同 ID 金苹果覆盖、恢复、关闭配方和撤包。精简条件入口前另测四个合法条件和十二个非法条件，非法池均被跳过，后续池保留。
+
+待 runClient 核对 Mixin 织入、实际合成与返桶。在主世界启用 `workspace/container-tests/shared/BLZ-conditions.zip`，执行 `/loot give @s loot blztest:conditions` 应只得到苹果和木棍各一个。每轮重载预期出现一次包含 `blztest:invalid` 的跳池错误。撤包后该错误应消失。
+
+### Fabric 1.20.1 虚拟配方包
+
+`VanillaDataPackProvider` 注册低优先级服务端包，独立于战利品开关。`DataPackContents.reload` 的 HEAD 读取本轮统一表，在发布新绑定前填充包内 `recipes/convertible/`。配方开关关闭时快照为空。已移除重载完成后的追加逻辑和 `RecipeManagerAccessor`，避免恢复脚本已删除的配方。
+
+Fabric API 0.92.12 的资源条件在调用加载器 apply 前过滤 JSON。`fabric:load_conditions` 中的 `better_loot_zibura:valid_conversion` 使用原始 ID 校验输入、产物及容器。特殊桶原料使用专用组，返桶由 `ConversionBucketMixin` 处理。
+
+Java 17 隔离测试使用 Fabric Loader 的 PackageAccessFixer 处理本地 Yarn 测试副本。基础 ZIP 中的 6 条转换经 AllDataLoader、资源扫描、条件判定和无序配方解析通过。同 ID 覆盖与恢复、空候选、关闭配方、错误容器、空气产物及特殊桶分组均已检查。
+
+2026-12-25，Fabric runClient 未装 Polymorph。换回 1.20.1 基础包后，进世界和重载共 16 轮，每轮准备 6 条转换候选。日志确认返桶 Mixin 已织入，统一表和同 ID 配方覆盖包均已启用、重载并撤销。存档中有金苹果和牛奶桶。日志无法确认逐次合成及返桶数量。本机 KubeJS Fabric 是魔改版，本轮不纳入验收。独立服务器同步尚未实测。
+
+### NeoForge 1.21.1 条件与通用测试包
+
+与 Fabric 对齐，先读两类统一表并生成本轮配方，再发布绑定和统一表。非法条件只跳过当前池。外部条件统一使用 `customCondition`，时间槽由权重分配生成，自定义条件数组中任一解析失败即跳过整池。
+
+Java 21 隔离环境用空模组列表启动原版注册表，手动注册配方条件。精简条件入口后通过 20 个池构建用例（4 个合法、16 个拒绝），检查后续正常池始终保留。直接读取四个通用 ZIP，通过基础六条配方、统一表切换、损坏 JSON 保留上轮候选和绑定、分层 ID 覆盖、撤销覆盖、关闭配方及撤包七轮检查。
+
+此前单人回归早于分层 ID 和本轮条件修改。仍需在游戏内复测金苹果覆盖与恢复，以及主世界 `/loot give @s loot blztest:conditions` 仅得到苹果和木棍。隔离测试未执行实际掉落。
 
 ### Forge 1.20.1 与 NeoForge 1.21.1 同步时机
 
-两端都在每轮读取完统一表后，为本轮资源管理器中的虚拟包生成配方。1.20.1 Forge 使用 `recipes/` 和 `conditions`，1.21.1 NeoForge 使用 `recipe/` 和 `neoforge:conditions`。保留原有配方 ID，允许高优先级数据包覆盖。启动和同步阶段不再补注入，以免恢复被 KubeJS 删除的配方。
+两端都在每轮读取完统一表后，为本轮资源管理器中的虚拟包生成配方。1.20.1 Forge 使用 `recipes/` 和 `conditions`，1.21.1 NeoForge 使用 `recipe/` 和 `neoforge:conditions`。统一采用[分层配方 ID](CRAFTING_GUIDE.md#转换配方-id)，允许高优先级数据包覆盖。启动和同步阶段不再补注入，以免恢复被 KubeJS 删除的配方。
 
 NeoForge 21.1.248 通过 `NeoForgeRegistries.Keys.CONDITION_CODECS` 注册 `better_loot_zibura:valid_conversion`。隔离测试覆盖样例资源扫描、同名覆盖、撤包恢复、清空和条件字段编解码。runClient 已确认虚拟包注册和返桶 Mixin 织入。NeoForge 21.1.249 已完成 [OEI 和 KubeJS 单人兼容回归](OEI_MIGRATION.md#1211-neoforge-单人兼容回归)。
 
 Forge 的入口选择还受 [KubeJS 接管和 OEI 映射时序](OEI_MIGRATION.md#forge-1201-配方注入时机)影响。按[重载验收](CRAFTING_GUIDE.md#转换配方重载验收)复测，未关闭的风险见[待办清单](LOOT_ISSUES.md)。
 
-### Forge 1.20.1 与 NeoForge 1.21.1 重载日志
+### 1.20.1 和 1.21.1 双端重载日志
 
-正常加载时两端每轮各输出两条 `[BetterLoot]` INFO。第一条统计原始战利品池键数和编译后的绑定数，第二条 `Prepared … conversion candidates` 统计虚拟包生成的候选。绑定数不能用来推算实际注入的池数，候选数也可能因条件过滤、覆盖或脚本编辑而与最终配方数不同。
+正常加载时每端每轮输出两条 `[BetterLoot]` INFO。一条统计原始战利品池键数和编译后的绑定数，另一条 `Prepared … conversion candidates` 统计虚拟包生成的候选。绑定数不能用来推算实际注入的池数，候选数也可能因条件过滤、覆盖或脚本编辑而与最终配方数不同。
 
 目录扫描和模板展开数量见 DEBUG。已移除目标抽样和逐池注入日志。排查失败时先查 WARN 和 ERROR，再用实际掉落或合成验证结果。
 
@@ -100,10 +136,10 @@ Forge 的入口选择还受 [KubeJS 接管和 OEI 映射时序](OEI_MIGRATION.md
 
 | 版本 | 配方入口 | [测试资源](CRAFTING_GUIDE.md#一次启动完成合成回归) | 独立 Java 编译 | 游戏实测 |
 | --- | --- | --- | --- | --- |
-| 1.20.1 Fabric | DataPackContents.reload 完成回调 | ZIP | 全部主源码通过，绑定 284/284 | 待测 |
+| 1.20.1 Fabric | 虚拟包 + Fabric 资源条件 | ZIP | 全部主源码通过，绑定 284/284 | 原生单人重载已测 |
 | 1.20.1 Forge | 虚拟包 + Forge 条件 | ZIP | 主源码编译及资源扫描通过 | 旧版 0bee1cd 通过五项，新入口待复测 |
-| 1.21.1 Fabric | JSON，物品对象 | ZIP | 全部主源码通过 | 待测 |
-| 1.21.1 NeoForge | 虚拟包 + NeoForge 条件 | ZIP | 主源码编译及资源扫描通过 | [单人虚拟包回归已完成](CRAFTING_GUIDE.md#转换配方重载验收) |
+| 1.21.1 Fabric | 虚拟包 + Fabric 资源条件 | ZIP | 主源码及隔离重载通过，绑定 284/284 | 待单人实测 |
+| 1.21.1 NeoForge | 虚拟包 + NeoForge 条件 | ZIP | 主源码编译及资源扫描通过 | [旧版单人回归已完成](CRAFTING_GUIDE.md#转换配方重载验收)，分层 ID 和条件待复测 |
 | 1.21.11 Fabric | Recipe.CODEC | JAR | 核心接口检查通过，完整编译待验证 | 待测 |
 | 1.21.11 NeoForge | 虚拟配方包 | JAR | 全部主源码通过 | 待测 |
 | 26.1.2 Fabric | Recipe.CODEC | JAR | 全部主源码通过 | 待测 |
