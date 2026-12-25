@@ -6,6 +6,7 @@
   "refmap": "better_loot_zibura.refmap.json",
   "mixins": [
     "ReloadableServerRegistriesMixin",
+    "ConversionBucketMixin",
     "ForgeHooksLootTableMixin"
   ],
   "client": [],

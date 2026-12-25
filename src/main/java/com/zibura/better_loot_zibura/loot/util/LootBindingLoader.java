@@ -41,10 +41,6 @@ public class LootBindingLoader {
             next.put(target, entry.getValue().deepCopy());
         }
         TARGET_BINDINGS = java.util.Collections.unmodifiableMap(next);
-        LOGGER.info(
-                "[BetterLoot DEBUG] Sample binding targets: {}",
-                next.keySet().stream().limit(15).toList()
-        );
     }
 
     public static void applyBinding(LootTableLoadEvent event) {
@@ -191,11 +187,6 @@ public class LootBindingLoader {
 
             if (pool != null) {
                 table.addPool(pool);
-
-                LOGGER.info(
-                        "[BetterLoot DEBUG] INJECTED table={}",
-                        name
-                );
             }
         }
     }

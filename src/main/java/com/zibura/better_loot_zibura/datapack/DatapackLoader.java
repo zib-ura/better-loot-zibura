@@ -22,6 +22,13 @@ public final class DatapackLoader {
     @SubscribeEvent
     public static void onAddPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
+        Pack recipes = Pack.readMetaAndCreate(
+                better_loot_zibura.MOD_ID + "/convertible_recipes",
+                Component.literal("Better Loot Zibura - Conversion Recipes"),
+                true, ConvertibleRecipePack::new, PackType.SERVER_DATA,
+                Pack.Position.BOTTOM, PackSource.BUILT_IN);
+        if (recipes != null) event.addRepositorySource(consumer -> consumer.accept(recipes));
+
         if (!BetterLootConfig.ENABLE_LOOT_ADDITIONS_AND_PACKS.get()) return;
 
         Path packsRoot = ModList.get().getModFileById(better_loot_zibura.MOD_ID)

@@ -1,6 +1,7 @@
 package com.zibura.better_loot_zibura.loot.util;
 
 import com.google.gson.JsonArray;
+import com.zibura.better_loot_zibura.datapack.ConvertibleRecipePack;
 import net.minecraft.core.RegistryAccess;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -38,7 +39,6 @@ public final class AllDataLoader {
     public static void loadAllData(ResourceManager manager) {
         try {
             JsonObject registry = new JsonObject();
-            Map<String, ResourceLocation> poolSources = new LinkedHashMap<>();
             scanJsonFiles(manager, "better_loot_zibura/loot_pools", (id, element) -> {
                 if (!element.isJsonObject()) {
                     throw new IllegalArgumentException("Expected pool registry object: " + id);
@@ -46,17 +46,14 @@ public final class AllDataLoader {
                 for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject().entrySet()) {
                     // Temporary policy: later scanned entries replace earlier ones.
                     registry.add(entry.getKey(), entry.getValue().deepCopy());
-                    poolSources.put(entry.getKey(), id);
                 }
             });
 
-            LOGGER.info("[BetterLoot] Loaded {} raw loot pool keys from {} files", registry.size(),
-                    poolSources.values().stream().distinct().count());
             // Expand explicit output templates first, then compile legacy matrix DSL.
             // This makes generated registry keys available to normal reference linking.
             JsonObject generatedTemplates = LootRecursiveTemplateExpander.expand(registry);
             JsonObject expandedMatrices = LootMatrixExpander.expand(generatedTemplates);
-//            LOGGER.info("[BetterLoot] Expanded matrix DSL: {} -> {} registry keys", registry.size(), expandedMatrices.size());
+            LOGGER.debug("[BetterLoot] Expanded {} raw loot pool keys to {} keys", registry.size(), expandedMatrices.size());
             LootReferenceResolver resolver = new LootReferenceResolver(expandedMatrices);
             Map<String, JsonObject> compiled = new LinkedHashMap<>();
             scanJsonFiles(manager, "better_loot_zibura/loot_bindings", (id, element) -> {
@@ -81,7 +78,8 @@ public final class AllDataLoader {
 
             // Do not clear the live map before successful compilation.
             LootBindingLoader.replaceBindings(compiled);
-            LOGGER.info("[BetterLoot] Compiled {} loot bindings", compiled.size());
+            LOGGER.info("[BetterLoot] Loaded {} raw loot pool keys and compiled {} loot bindings",
+                    registry.size(), compiled.size());
         } catch (Exception ex) {
             LOGGER.error("[BetterLoot] Loot compilation failed; previous bindings retained", ex);
             // Intentionally fail reload rather than silently loading an inconsistent snapshot.
@@ -96,7 +94,10 @@ public final class AllDataLoader {
                 (key, json) -> ItemUnificationSolver.parseAndPut(
                         key, json, ItemUnificationSolver.INCONVERTIBLE_MAP));
         ItemUnificationSolver.rebuildAllMap();
-        LOGGER.info("[BetterLoot] ResourceManager data loading completed");
+        manager.listPacks().filter(ConvertibleRecipePack.class::isInstance)
+                .map(ConvertibleRecipePack.class::cast).findFirst()
+                .ifPresentOrElse(pack -> LOGGER.info("[BetterLoot] Prepared {} conversion candidates", pack.rebuild()),
+                        () -> LOGGER.warn("[BetterLoot] Conversion recipe pack missing"));
     }
 
     public static void loadUnifications(
@@ -138,10 +139,7 @@ public final class AllDataLoader {
                         id -> id.getPath().endsWith(".json")
                 );
 
-        LOGGER.info("[BetterLoot] Scanning {}: {} JSON resources", subFolder, resources.size());
-//        if (subFolder.equals("better_loot_zibura/loot_pools")) {
-//            resources.keySet().stream().sorted().forEach(id -> LOGGER.info("[BetterLoot] Pool file: {}", id));
-//        }
+        LOGGER.debug("[BetterLoot] Scanning {}: {} JSON resources", subFolder, resources.size());
         resources.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .forEach(entry -> {

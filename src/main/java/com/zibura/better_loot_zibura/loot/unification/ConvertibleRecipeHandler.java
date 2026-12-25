@@ -1,143 +1,100 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
-import com.zibura.better_loot_zibura.better_loot_zibura;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import com.zibura.better_loot_zibura.loot.util.ItemLookup;
-import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.*;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
-import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
+import static com.zibura.better_loot_zibura.better_loot_zibura.MOD_ID;
 
 public final class ConvertibleRecipeHandler {
-
     private ConvertibleRecipeHandler() {}
 
     // These vanilla buckets return a bucket on use, but declare no crafting remainder.
-    private static boolean needsBucketFallback(ItemStack stack) {
-        Item item = stack.getItem();
+    public static boolean needsBucketFallback(ItemStack stack) {
+        return specialBucket(stack.getItem()) && !stack.hasCraftingRemainingItem();
+    }
+
+    private static boolean specialBucket(Item item) {
         return (item == Items.POWDER_SNOW_BUCKET || item == Items.COD_BUCKET
                 || item == Items.SALMON_BUCKET || item == Items.PUFFERFISH_BUCKET
                 || item == Items.TROPICAL_FISH_BUCKET || item == Items.AXOLOTL_BUCKET
-                || item == Items.TADPOLE_BUCKET) && !stack.hasCraftingRemainingItem();
+                || item == Items.TADPOLE_BUCKET);
     }
 
-    public static void injectConvertibleRecipes(RecipeManager recipeManager) {
-        if (!BetterLootConfig.ENABLE_CONVERTIBLE_RECIPES.get() || recipeManager == null) {
-            return;
-        }
+    // null means no container. AIR marks an invalid declared remainder.
+    static Item container(ItemStack result) {
+        if (!result.hasCraftingRemainingItem()) return specialBucket(result.getItem()) ? Items.BUCKET : null;
+        ItemStack remainder = result.copy().getCraftingRemainingItem();
+        return remainder.isEmpty() ? Items.AIR : remainder.getItem();
+    }
 
-        Map<String, List<String>> convertibleMap = ItemUnificationSolver.CONVERTIBLE_MAP;
-        if (convertibleMap.isEmpty()) {
-            return;
-        }
-
-        List<Recipe<?>> newRecipes = new ArrayList<>();
-
-        convertibleMap.forEach((groupKey, itemList) -> {
-            if (itemList == null || itemList.isEmpty()) return;
-
-            List<Item> validItems = new ArrayList<>();
-            for (String id : itemList) {
-                Item item = ItemLookup.findValidItem(id);
-                if (item != null && !validItems.contains(item)) {
-                    validItems.add(item);
+    public static Map<ResourceLocation, byte[]> generate() {
+        if (!BetterLootConfig.ENABLE_CONVERTIBLE_RECIPES.get()) return Map.of();
+        Map<ResourceLocation, byte[]> files = new HashMap<>();
+        ItemUnificationSolver.CONVERTIBLE_MAP.forEach((group, values) -> {
+            Map<ResourceLocation, Item> items = new HashMap<>();
+            for (String value : values) {
+                ResourceLocation id = ResourceLocation.tryParse(value);
+                if (id == null) continue;
+                Item item = ForgeRegistries.ITEMS.getValue(id);
+                if (item != null && item != Items.AIR && id.equals(ForgeRegistries.ITEMS.getKey(item))) {
+                    items.put(id, item);
                 }
             }
+            items.forEach((target, item) -> {
+                // OEI may still hold the previous reload's mappings. Keep the original IDs.
+                ItemStack stack = new ItemStack(item);
+                Item required = ItemLookup.matchesOriginal(stack, item) ? container(stack)
+                        : specialBucket(item) ? Items.BUCKET : item.getCraftingRemainingItem();
+                ResourceLocation extra = required == null ? null : ForgeRegistries.ITEMS.getKey(required);
+                if (required == Items.AIR || (required != null && extra == null)) return;
 
-            if (validItems.size() < 2) return;
-
-            for (Item sourceItem : validItems) {
-                for (Item targetItem : validItems) {
-                    if (sourceItem == targetItem) continue;
-
-                    ResourceLocation sourceId = ForgeRegistries.ITEMS.getKey(sourceItem);
-                    ResourceLocation targetId = ForgeRegistries.ITEMS.getKey(targetItem);
-                    if (sourceId == null || targetId == null) continue;
-
-                    ItemStack result = new ItemStack(targetItem, 1);
-                    if (!ItemLookup.matchesOriginal(result, targetItem)) continue;
-
-                    NonNullList<Ingredient> ingredients = NonNullList.create();
-                    ItemStack source = new ItemStack(sourceItem);
-                    if (!ItemLookup.matchesOriginal(source, sourceItem)) continue;
-                    ingredients.add(Ingredient.of(source));
-
-                    // 优先使用原生合成余物，仅为未声明余物的原版特殊桶补齐消耗和返还。
-                    boolean returnBucket = needsBucketFallback(source);
-                    boolean requireBucket = needsBucketFallback(result);
-                    if ((returnBucket || requireBucket)
-                            && !ItemLookup.matchesOriginal(new ItemStack(Items.BUCKET), Items.BUCKET)) continue;
-                    if (requireBucket) {
-                        ingredients.add(Ingredient.of(Items.BUCKET));
-                    } else if (result.hasCraftingRemainingItem()) {
-                        ItemStack container = result.copy().getCraftingRemainingItem();
-                        // 已声明容器却拿到空堆时跳过整条配方，避免产生空原料。
-                        if (container.isEmpty()) continue;
-                        ingredients.add(Ingredient.of(container));
-                    }
-
-                    ResourceLocation recipeId = fromNamespaceAndPath(
-                            better_loot_zibura.MOD_ID,
-                            String.format("convertible/%s_from_%s_%s_to_%s_%s",
-                                    groupKey.toLowerCase(Locale.ROOT),
-                                    sourceId.getNamespace(), sourceId.getPath(),
-                                    targetId.getNamespace(), targetId.getPath())
-                    );
-                    String group = "convertible_" + groupKey;
-                    ShapelessRecipe recipe;
-                    if (returnBucket) {
-                        recipe = new ShapelessRecipe(recipeId, group, CraftingBookCategory.MISC, result, ingredients) {
-                            @Override
-                            public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
-                                NonNullList<ItemStack> remaining = super.getRemainingItems(input);
-                                for (int slot = 0; slot < remaining.size(); slot++) {
-                                    ItemStack actual = input.getItem(slot);
-                                    if (actual.getItem() == sourceItem && remaining.get(slot).isEmpty()
-                                            && needsBucketFallback(actual)) {
-                                        remaining.set(slot, new ItemStack(Items.BUCKET));
-                                        break;
-                                    }
-                                }
-                                return remaining;
-                            }
-                        };
-                    } else {
-                        recipe = new ShapelessRecipe(recipeId, group, CraftingBookCategory.MISC, result, ingredients);
-                    }
-
-                    newRecipes.add(recipe);
+                for (ResourceLocation source : items.keySet()) {
+                    if (source.equals(target)) continue;
+                    String path = String.format(Locale.ROOT, "recipes/convertible/%s_from_%s_%s_to_%s_%s.json",
+                            group.toLowerCase(Locale.ROOT), source.getNamespace(), source.getPath(),
+                            target.getNamespace(), target.getPath());
+                    ResourceLocation file = ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+                    var condition = new ValidConversionCondition(source, target, extra);
+                    files.put(file, recipe(group, condition).toString().getBytes(StandardCharsets.UTF_8));
                 }
-            }
+            });
         });
+        return Map.copyOf(files);
+    }
 
-        if (newRecipes.isEmpty()) {
-            return;
-        }
+    static JsonObject recipe(String group, ValidConversionCondition candidate) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "minecraft:crafting_shapeless");
+        json.addProperty("group", "convertible_" + group);
+        json.addProperty("category", "misc");
+        JsonArray conditions = new JsonArray();
+        conditions.add(ValidConversionCondition.SERIALIZER.getJson(candidate));
+        json.add("conditions", conditions);
+        JsonArray ingredients = new JsonArray();
+        ingredients.add(itemJson(candidate.source()));
+        if (candidate.container() != null) ingredients.add(itemJson(candidate.container()));
+        json.add("ingredients", ingredients);
+        JsonObject result = itemJson(candidate.target());
+        result.addProperty("count", 1);
+        json.add("result", result);
+        return json;
+    }
 
-        try {
-            Map<ResourceLocation, Recipe<?>> combinedRecipes = new HashMap<>();
-            for (Recipe<?> existingRecipe : recipeManager.getRecipes()) {
-                combinedRecipes.put(existingRecipe.getId(), existingRecipe);
-            }
-            for (Recipe<?> newRecipe : newRecipes) {
-                combinedRecipes.put(newRecipe.getId(), newRecipe);
-            }
-
-            recipeManager.replaceRecipes(combinedRecipes.values());
-        } catch (Exception e) {
-            com.mojang.logging.LogUtils.getLogger().error("[BetterLoot] Failed to register convertible recipes", e);
-        }
+    private static JsonObject itemJson(ResourceLocation id) {
+        JsonObject json = new JsonObject();
+        json.addProperty("item", id.toString());
+        return json;
     }
 }
