@@ -18,6 +18,7 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStackTemplate;
 
 import org.jspecify.annotations.Nullable;
@@ -137,10 +138,10 @@ public class ConvertibleRecipePack implements PackResources {
      * 根据 CONVERTIBLE_MAP 动态构建全部转换配方资源。
      * Pack 中的资源路径：
      * better_loot_zibura:
-     * recipe/convertible/<group>_from_<source>_to_<target>.json
+     * recipe/convertible/<group>/<source_ns>/<source_path>/to/<target_ns>/<target_path>.json
      * Minecraft 最终得到的配方 ID：
      * better_loot_zibura:
-     * convertible/<group>_from_<source>_to_<target>
+     * convertible/<group>/<source_ns>/<source_path>/to/<target_ns>/<target_path>
      */
     private static Map<Identifier, byte[]> buildRecipeResources() {
         Map<Identifier, byte[]> recipes = new LinkedHashMap<>();
@@ -187,6 +188,8 @@ public class ConvertibleRecipePack implements PackResources {
                     continue;
                 }
 
+                var remainder = item.getCraftingRemainder();
+                if (remainder != null && remainder.item().value() == item) continue;
                 if (!validItems.contains(item)) {
                     validItems.add(item);
                 }
@@ -219,6 +222,8 @@ public class ConvertibleRecipePack implements PackResources {
 
                     ItemStackTemplate remainder = targetItem.getCraftingRemainder();
                     Item container = remainder == null ? null : remainder.item().value();
+                    if (container == null && ConversionBuckets.contains(targetItem)) container = Items.BUCKET;
+                    if (ConversionBuckets.contains(sourceItem) && !ItemLookup.isValid(Items.BUCKET)) continue;
                     if (container != null && !ItemLookup.isValid(container)) continue;
                     Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
                     if (container != null && containerId == null) continue;
@@ -235,8 +240,8 @@ public class ConvertibleRecipePack implements PackResources {
 
                     String recipePath = String.format(
                             Locale.ROOT,
-                            "recipe/convertible/%s_from_%s_%s_to_%s_%s.json",
-                            groupKey.toLowerCase(Locale.ROOT),
+                            "recipe/convertible/%s/%s/%s/to/%s/%s.json",
+                            groupKey.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_.-]", "_"),
                             sourceId.getNamespace(),
                             sourceId.getPath(),
                             targetId.getNamespace(),
@@ -282,7 +287,7 @@ public class ConvertibleRecipePack implements PackResources {
 
         root.addProperty(
                 "group",
-                "convertible_" + groupKey
+                ConversionBuckets.containsId(sourceId) ? ConversionBuckets.GROUP : "convertible_" + groupKey
         );
 
         JsonArray ingredients = new JsonArray();
