@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 
@@ -68,6 +69,8 @@ public final class ConvertibleRecipeHandler {
 
                     ItemStack remainder = target.getCraftingRemainder();
                     Item container = remainder.isEmpty() ? null : remainder.getItem();
+                    if (container == null && ConversionBuckets.contains(target)) container = Items.BUCKET;
+                    if (ConversionBuckets.contains(source) && !ItemLookup.isValid(Items.BUCKET)) continue;
                     if (container != null && !ItemLookup.isValid(container)) continue;
                     Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
                     if (container != null && containerId == null) continue;
@@ -168,6 +171,8 @@ public final class ConvertibleRecipeHandler {
                 continue;
             }
 
+            var remainder = item.getCraftingRemainder();
+            if (!remainder.isEmpty() && remainder.getItem() == item) continue;
             if (seen.add(item)) {
                 result.add(item);
             }
@@ -182,6 +187,7 @@ public final class ConvertibleRecipeHandler {
             Identifier containerId
     ) {
         JsonObject recipe = new JsonObject();
+        if (ConversionBuckets.containsId(source)) recipe.addProperty("group", ConversionBuckets.GROUP);
 
         recipe.addProperty(
                 "type",
