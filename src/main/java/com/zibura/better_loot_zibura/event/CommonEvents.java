@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -83,6 +84,13 @@ public final class CommonEvents {
         @SubscribeEvent
         public static void onLootTableLoad(LootTableLoadEvent event) {
             LootBindingLoader.applyBinding(event);
+        }
+
+        @SubscribeEvent
+        public static void onDatapackSync(OnDatapackSyncEvent event) {
+            // A player login uses the existing manager. Only a full reload replaces it.
+            if (event.getPlayer() != null) return;
+            ConvertibleRecipeHandler.injectConvertibleRecipes(event.getPlayerList().getServer().getRecipeManager());
         }
 
         @SubscribeEvent
