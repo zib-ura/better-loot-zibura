@@ -19,7 +19,7 @@
 
 ## 二、确认战利品表 ID 与实际建筑（阶段 1）
 
-在 [2apply](resources/2apply) 搜索完整目标 ID，再反搜右侧的配置名。一个目标是游戏或模组的表 ID，一个配置名可以被多个目标共用。比如 [minecraft.js 第 2 行](resources/2apply/minecraft.js#L2) 把 minecraft:chests/abandoned_mineshaft 绑定到 loot_abandoned_mineshaft。修改前确认其他结构是否应一起变化。
+在 [2apply](../resources/2apply) 搜索完整目标 ID，再反搜右侧的配置名。一个目标是游戏或模组的表 ID，一个配置名可以被多个目标共用。比如 [minecraft.js 第 2 行](../resources/2apply/minecraft.js#L2) 把 minecraft:chests/abandoned_mineshaft 绑定到 loot_abandoned_mineshaft。修改前确认其他结构是否应一起变化。
 
 对照目标版本的原始表、结构模板和实际建筑，逐项核实。
 
@@ -55,7 +55,7 @@
 
 ## 五、简例：废弃营地
 
-[目标绑定](resources/2apply/minecraft.js#L67)与[现有内容](resources/1constants/structure/minecraft/abandoned_camp.js#L127)分为木桶、普通箱和秘密箱。26.3 Fabric 的部分营地模板同时引用多种容器，也有重复引用木桶表的情况。设计时先看全营地的补给总量，再区分各容器承担的功能。
+[目标绑定](../resources/2apply/minecraft.js#L67)与[现有内容](../resources/1constants/structure/minecraft/abandoned_camp.js#L127)分为木桶、普通箱和秘密箱。26.3 Fabric 的部分营地模板同时引用多种容器，也有重复引用木桶表的情况。设计时先看全营地的补给总量，再区分各容器承担的功能。
 
 ## 六、用物资类别与原型对应表衔接两个阶段
 
@@ -98,9 +98,9 @@
 
 **拆分依据是以后是否需要独立调节。** 如果两类物品在不同原型中的占比、数量或条件会分别变化，就分开。只因来源模组不同而拆组，会让后续分配组权重更困难。只有本地使用的短列表可以直接写在 items 中。
 
-[平原住宅](resources/1constants/structure/0village/0vanilla/village_plains_house.js#L13)把原料分为 staple（主粮）、common_produce（日常原料）、varied_produce（补充饮食）、special_produce（特色或经济作物）。成品又分 simple_food、prepared_food、preserved_food、dish。这样能增加某户的腌制食品份额，同时保留所有家庭共用的腌制食品清单。
+[平原住宅](../resources/1constants/structure/0village/0vanilla/village_plains_house.js#L13)把原料分为 staple（主粮）、common_produce（日常原料）、varied_produce（补充饮食）、special_produce（特色或经济作物）。成品又分 simple_food、prepared_food、preserved_food、dish。这样能增加某户的腌制食品份额，同时保留所有家庭共用的腌制食品清单。
 
-先查 [common_item](resources/1constants/common_item)、[item](resources/1constants/item)、[公共参数](resources/1constants/common_data.js) 和[共享房间配置](resources/1constants/structure/0village/0room)。复用前看数组的元素形状。物品列表放入 items，已有的组列表可以直接作为池，内容列表才可放入最终表。改公共数组前反查其他结构。
+先查 [common_item](../resources/1constants/common_item)、[item](../resources/1constants/item)、[公共参数](../resources/1constants/common_data.js) 和[共享房间配置](../resources/1constants/structure/0village/0room)。复用前看数组的元素形状。物品列表放入 items，已有的组列表可以直接作为池，内容列表才可放入最终表。改公共数组前反查其他结构。
 
 #### 物品数组
 
@@ -115,7 +115,7 @@ const demo_supplies = [
 ];
 ~~~
 
-- 需要指定确切物品时用 id。需要在兼容物品中选取候选时用 reference，并核对 [crate_and_bag.js](resources/1constants/crate_and_bag.js) 的逻辑名与候选。直接复用数组变量与写逻辑物品名是两种不同的引用。
+- 需要指定确切物品时用 id。需要在兼容物品中选取候选时用 reference，并核对 [crate_and_bag.js](../resources/1constants/crate_and_bag.js) 的逻辑名与候选。直接复用数组变量与写逻辑物品名是两种不同的引用。
 - **ratio 只在同组可参与的条目之间比较。** 先给同等常见的物品相同正整数，再按相对需求调整。以 10 为基准，5 表示相对一半，20 表示相对两倍。10 与 5 只有在这两项都有效且没有其他候选时才对应 2/3 与 1/3 的设计份额。
 - 同一资源的普通、成组、加工形式要合并评估。给一种资源增加三个等权变体，可能挤压其他资源的份额。若希望总份额不变，拆分原权重或另建独立组。
 - 物品级 min、max 用于偏离组内常规数量的个例。示例中面包固定一件。物品的完整范围可以超出组范围。许多物品都需要例外时，考虑重新分组。
@@ -159,7 +159,7 @@ const demo_cache_pool = [
 |groupWeight|先定类别之间的比例，再分配组内 ratio。60、30、10 便于审阅，6、3、1 的相对关系相同。单组可沿用 100。每个实际调用的池应保留可用的正权重组。|
 |min、max|表示一次命中物品时的数量范围。建议装备、地图先按 1–1，普通补给根据实际用途成批配置。核对堆叠上限、单位价值、重复抽取和容器数量。|
 |items|指向基础数组或写内联列表。组合多个数组时检查重复 ID、共享候选与空条目。|
-|附加属性|装备可参考 [营地装备组](resources/1constants/structure/minecraft/abandoned_camp.js#L51) 的 damage、enchantLevels。地图等特殊条目保留对应 jsonFunction。按同类已验证配置取值，避免给整组无关物品附加属性。|
+|附加属性|装备可参考 [营地装备组](../resources/1constants/structure/minecraft/abandoned_camp.js#L51) 的 damage、enchantLevels。地图等特殊条目保留对应 jsonFunction。按同类已验证配置取值，避免给整组无关物品附加属性。|
 
 按上例的配置估算，假定候选全部有效，一次抽到面包的设计份额为 60/100 × 5/15 = 20%。再加入一个 ratio 为 15 的主粮，面包份额降至 10%，用品组仍占 30%。多次调用、条件过滤和缺少模组会改变实际开箱表现。
 
@@ -167,7 +167,7 @@ const demo_cache_pool = [
 
 #### 内容数组控制共同出现的池
 
-每行写成 [池, 最少调用次数, 最多调用次数, 可选条件对象]。下面节选自[废弃矿井](resources/1constants/structure/minecraft/abandoned_mineshaft.js#L185)。
+每行写成 [池, 最少调用次数, 最多调用次数, 可选条件对象]。下面节选自[废弃矿井](../resources/1constants/structure/minecraft/abandoned_mineshaft.js#L185)。
 
 ~~~js
 const demo_mine_content = [
@@ -204,9 +204,9 @@ const loot_demo_mine = [
 
 #### 用 empty 缓解缺少模组时的掉落偏移
 
-[平原住宅的主粮数组](resources/1constants/structure/0village/0vanilla/village_plains_house.js#L13)和多组农产品、食品数组都保留了 { id: "empty", ratio: 1 }。当某一组依赖可选模组、缺失后又不希望其他物资填满这部分份额时，优先在该组的物品数组里保留一个低权重空条目。
+[平原住宅的主粮数组](../resources/1constants/structure/0village/0vanilla/village_plains_house.js#L13)和多组农产品、食品数组都保留了 { id: "empty", ratio: 1 }。当某一组依赖可选模组、缺失后又不希望其他物资填满这部分份额时，优先在该组的物品数组里保留一个低权重空条目。
 
-以 [1.21.1 Fabric 的权重处理](projects/1.21.1-fabric/src/main/java/com/zibura/better_loot_zibura/loot/util/InjectFinalPools.java#L92) 为例，无法解析的引用和无效物品会被过滤。剩余条目按组内有效 ratio 总和重新分配权重，empty 仍作为有效空结果参与。
+以 [1.21.1 Fabric 的权重处理](../projects/1.21.1-fabric/src/main/java/com/zibura/better_loot_zibura/loot/util/InjectFinalPools.java#L92) 为例，无法解析的引用和无效物品会被过滤。剩余条目按组内有效 ratio 总和重新分配权重，empty 仍作为有效空结果参与。
 
 - **部分缺失**　若两个物品与空条目的比例为 10、10、1，缺少一个物品后，空结果的组内份额从约 4.8% 升至 9.1%。剩余物品仍会更常出现，但不会独占整组。
 - **全部实物缺失**　若只剩有效的 empty，该组的份额会落空。若没有它，整个组可能被过滤，其他组的相对份额随之升高。独立空组无法按缺失组的权重自动补位。
@@ -225,7 +225,7 @@ ratio 为 1 可作为小权重起点，不代表固定 1%。按完整候选、�
 
 #### 模板的写法
 
-以下是[牧羊人配置](resources/1constants/structure/0village/0vanilla/village_shepherd.js)的简化示例。外层创建独立的池，内层把颜色逐个展开到 items。
+以下是[牧羊人配置](../resources/1constants/structure/0village/0vanilla/village_shepherd.js)的简化示例。外层创建独立的池，内层把颜色逐个展开到 items。
 
 ~~~js
 const demo_color_items = [
@@ -244,7 +244,7 @@ const demo_generated = [
 ~~~
 
 - 顶层入口数组直接放带 template 和 output 的调用。每层 param 绑定一个变量。单个值写成 ["plains"]，字符串参数值指向数组名。子调用继承父参数，占位符用于字符串值。
-- 有 output 时注册独立名称并返回引用，无 output 时在普通列表中展开元素。若在内容行首位生成池引用，每行只能得到一个输出名，见[木匠配置](resources/1constants/structure/0village/0room/village_carpenter.js)。
+- 有 output 时注册独立名称并返回引用，无 output 时在普通列表中展开元素。若在内容行首位生成池引用，每行只能得到一个输出名，见[木匠配置](../resources/1constants/structure/0village/0room/village_carpenter.js)。
 - 平原的四种颜色生成四条地毯，线仅添加一次。全部有效时地毯与线合计权重比为 40 比 10。若希望不同群系的地毯总占比稳定，应把颜色系列独立成组。
 - 通用参数列表排除已有专属输出的例外。核对参数来源、空列表、生成名称冲突、递归循环及最终引用者。
 
@@ -299,11 +299,11 @@ const demo_table_matrix = {
 
 手工验算 tools 行。它占最终表 1/4，调用 demo_tools_stock 一次，主粮与用品的组权重为 25 比 75，另有 0–1 次 demo_cache_pool。可选池也能给主粮，因此 25% 只描述第一个池。
 
-新增行时同步核对各矩阵的行名、行序和输出名。不同矩阵可以使用不同的行集合。[针叶林住宅](resources/1constants/structure/0village/0vanilla/village_taiga_house.js#L543)只为农户和林户生成生产池，猎户、渔户用别名连接已有职业池。按展开后的名称检查，避免把动态引用误判为未使用。
+新增行时同步核对各矩阵的行名、行序和输出名。不同矩阵可以使用不同的行集合。[针叶林住宅](../resources/1constants/structure/0village/0vanilla/village_taiga_house.js#L543)只为农户和林户生成生产池，猎户、渔户用别名连接已有职业池。按展开后的名称检查，避免把动态引用误判为未使用。
 
 ### 阶段 7　绑定目标
 
-在 [2apply](resources/2apply) 对应文件的 Object.assign 中使用带引号的目标 ID 和不带引号的最终配置名，例如 [minecraft.js](resources/2apply/minecraft.js#L2) 中的 `"minecraft:chests/abandoned_mineshaft": loot_abandoned_mineshaft`。矩阵生成的表使用 output 名。检查同名目标、其他共用入口、[清表列表](resources/1constants/0tableToClear.js)和[修改器列表](resources/1constants/modifiersToRemove.js)，按原有设计决定哪些来源应保留。
+在 [2apply](../resources/2apply) 对应文件的 Object.assign 中使用带引号的目标 ID 和不带引号的最终配置名，例如 [minecraft.js](../resources/2apply/minecraft.js#L2) 中的 `"minecraft:chests/abandoned_mineshaft": loot_abandoned_mineshaft`。矩阵生成的表使用 output 名。检查同名目标、其他共用入口、[清表列表](../resources/1constants/0tableToClear.js)和[修改器列表](../resources/1constants/modifiersToRemove.js)，按原有设计决定哪些来源应保留。
 
 ### 阶段 8　逐层验收
 

@@ -25,6 +25,17 @@
 
 在根目录提交共享资源、生成器和文档。在对应版本目录提交 Java、Gradle 和版本专用资源。跨版本修改分别检查并提交。每个本地仓库只获取对应版本，其他版本的提交需要单独获取才能移植。
 
+### 提交描述
+
+- 用一行英文写清这次实际改了什么，按改动性质选用 `fix:`、`feat:`、`docs:` 等前缀。必要时简述目的，不另写正文。
+- 同一改动分别提交到多个版本分支时，统一使用完全相同的描述。若某个版本的实际改动范围不同，按该版本的暂存内容调整措辞。
+
+例如，1.20.1 Forge 和 1.21.1 NeoForge 都改用虚拟数据包加载转换配方，并精简了重载日志，两端共用以下描述。
+
+```text
+fix: load conversion recipes through virtual datapacks for KubeJS compatibility and reduce reload logging
+```
+
 ## 4. IntelliJ IDEA
 
 打开项目根目录。在版本控制的目录映射中保留根目录和 12 个版本目录，共 13 个 Git 根。不要将 projects 父目录、实验副本或备份目录添加为 Git 根。
