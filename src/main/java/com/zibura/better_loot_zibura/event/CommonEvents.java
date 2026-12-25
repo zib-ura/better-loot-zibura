@@ -1,14 +1,16 @@
 package com.zibura.better_loot_zibura.event;
 
 import com.zibura.better_loot_zibura.better_loot_zibura;
+import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import com.zibura.better_loot_zibura.loot.condition.MatchBiomeRegistryCondition;
+import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
 import com.zibura.better_loot_zibura.loot.function.FillSeedBundleFunction;
 import com.zibura.better_loot_zibura.loot.unification.ConvertibleLootTableGenerator;
-import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
-import com.zibura.better_loot_zibura.config.BetterLootConfig;
+import com.zibura.better_loot_zibura.loot.unification.ValidConversionCondition;
 import com.zibura.better_loot_zibura.loot.util.LootBindingLoader;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.loot.condition.LootConditionType;
 import net.minecraft.loot.function.LootFunctionType;
 import net.minecraft.registry.Registries;
@@ -21,6 +23,7 @@ public final class CommonEvents implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ResourceConditions.register(ValidConversionCondition.ID, ValidConversionCondition::test);
         registerLootTypes();
         LootTableEvents.MODIFY.register((resources, manager, id, builder, source) -> {
             if (BetterLootConfig.enableLootAdditionsAndPacks) {

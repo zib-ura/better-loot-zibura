@@ -67,7 +67,7 @@ public final class ConvertibleLootTableGenerator {
                 GENERATED_TABLES.put(tableId, lootTable);
             }
         }
-        LOGGER.info("Successfully built {} convertible loot tables", GENERATED_TABLES.size());
+        LOGGER.debug("Successfully built {} convertible loot tables", GENERATED_TABLES.size());
     }
 
     public static void injectIntoManager(LootManager manager) {

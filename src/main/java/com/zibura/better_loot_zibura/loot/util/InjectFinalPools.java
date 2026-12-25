@@ -26,12 +26,9 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.StringNbtReader;
 import net.minecraft.potion.Potion;
-import net.minecraft.predicate.entity.LocationPredicate;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.biome.Biome;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -157,10 +154,11 @@ public final class InjectFinalPools {
         }
 
         if (cleanConfig.isEmpty()) return null;
-        return buildLootPool(cleanConfig, minRolls, maxRolls, conditionJson);
+        return buildPreparedPool(tableId, cleanConfig, minRolls, maxRolls, conditionJson);
     }
 
-    private static LootPool buildLootPool(
+    private static LootPool buildPreparedPool(
+            String tableId,
             List<GroupDTO> cleanConfig,
             int minRolls,
             int maxRolls,
@@ -170,7 +168,13 @@ public final class InjectFinalPools {
                 .rolls(UniformLootNumberProvider.create(minRolls, maxRolls));
 
         if (conditionJson != null) {
-            applyConditionsToPool(poolBuilder, conditionJson);
+            try {
+                applyConditionsToPool(poolBuilder, conditionJson);
+            } catch (RuntimeException ex) {
+                // Discard this builder, including any conditions already attached to it.
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", tableId, conditionJson, ex);
+                return null;
+            }
         }
 
         for (GroupDTO group : cleanConfig) {
@@ -222,78 +226,34 @@ public final class InjectFinalPools {
     // ==========================================
 
     private static void applyConditionsToPool(LootPool.Builder poolBuilder, JsonObject conditionJson) {
+        for (String key : conditionJson.keySet()) {
+            if (!key.equals("matchTime") && !key.equals("customCondition")) {
+                throw new IllegalArgumentException("Unknown pool condition: " + key);
+            }
+        }
         if (conditionJson.has("matchTime")) {
-            JsonArray timeParams = conditionJson.getAsJsonArray("matchTime");
-            long period = timeParams.get(0).getAsLong();
-            int minTime = timeParams.get(1).getAsInt();
-            int maxTime = timeParams.get(2).getAsInt();
-
-            poolBuilder.conditionally(SynchronizedSlotCondition.builder(period, minTime, maxTime));
+            JsonArray time = conditionJson.getAsJsonArray("matchTime");
+            if (time.size() != 3) throw new IllegalArgumentException("Expected period and two slot bounds");
+            poolBuilder.conditionally(SynchronizedSlotCondition.builder(
+                    time.get(0).getAsBigDecimal().longValueExact(),
+                    time.get(1).getAsBigDecimal().intValueExact(),
+                    time.get(2).getAsBigDecimal().intValueExact()));
         }
-        if (conditionJson.has("survivesExplosion") && conditionJson.get("survivesExplosion").getAsBoolean()) {
-            poolBuilder.conditionally(SurvivesExplosionLootCondition.builder());
-        }
-        if (conditionJson.has("killedByPlayer") && conditionJson.get("killedByPlayer").getAsBoolean()) {
-            poolBuilder.conditionally(KilledByPlayerLootCondition.builder());
-        }
-
-        if (conditionJson.has("matchBiome")) {
-            JsonElement biomeElement = conditionJson.get("matchBiome");
-
-            if (biomeElement.isJsonArray()) {
-                JsonArray biomeArray = biomeElement.getAsJsonArray();
-                List<LootCondition.Builder> conditions = new ArrayList<>();
-
-                for (JsonElement elem : biomeArray) {
-                    Identifier biomeId = new Identifier(elem.getAsString());
-                    RegistryKey<Biome> biomeKey = RegistryKey.of(RegistryKeys.BIOME, biomeId);
-
-                    conditions.add(LocationCheckLootCondition.builder(
-                            LocationPredicate.Builder.create().biome(biomeKey)
-                    ));
-                }
-
-                if (!conditions.isEmpty()) {
-                    poolBuilder.conditionally(AnyOfLootCondition.builder(conditions.toArray(new LootCondition.Builder[0])));
-                }
-            } else if (biomeElement.isJsonPrimitive()) {
-                Identifier biomeId = new Identifier(biomeElement.getAsString());
-                RegistryKey<Biome> biomeKey = RegistryKey.of(RegistryKeys.BIOME, biomeId);
-
-                poolBuilder.conditionally(LocationCheckLootCondition.builder(
-                        LocationPredicate.Builder.create().biome(biomeKey)
-                ));
-            }
-        }
-
         if (conditionJson.has("customCondition")) {
-            JsonElement customElem = conditionJson.get("customCondition");
-            Gson conditionGson = LootDataType.PREDICATES.getGson();
-
-            if (customElem.isJsonArray()) {
-                for (JsonElement elem : customElem.getAsJsonArray()) {
-                    if (elem.isJsonObject()) {
-                        try {
-                            LootCondition condition = conditionGson.fromJson(elem, LootCondition.class);
-                            if (condition != null) {
-                                poolBuilder.conditionally(() -> condition);
-                            }
-                        } catch (Exception e) {
-                            LOGGER.error("Failed to parse custom loot condition in array: " + elem, e);
-                        }
-                    }
-                }
-            } else if (customElem.isJsonObject()) {
-                try {
-                    LootCondition condition = conditionGson.fromJson(customElem.getAsJsonObject(), LootCondition.class);
-                    if (condition != null) {
-                        poolBuilder.conditionally(() -> condition);
-                    }
-                } catch (Exception e) {
-                    LOGGER.error("Failed to parse custom loot condition: " + customElem, e);
-                }
+            Gson gson = LootDataType.PREDICATES.getGson();
+            for (JsonElement elem : conditionEntries(conditionJson.get("customCondition"))) {
+                LootCondition condition = gson.fromJson(elem.getAsJsonObject(), LootCondition.class);
+                if (condition == null) throw new IllegalArgumentException("Empty custom loot condition");
+                poolBuilder.conditionally(() -> condition);
             }
         }
+    }
+
+    private static Iterable<JsonElement> conditionEntries(JsonElement value) {
+        if (!value.isJsonArray()) return List.of(value);
+        JsonArray array = value.getAsJsonArray();
+        if (array.isEmpty()) throw new IllegalArgumentException("Empty loot condition array");
+        return array;
     }
 
     private static void applyItemConditions(LeafEntry.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {

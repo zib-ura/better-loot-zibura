@@ -19,7 +19,7 @@ import java.util.function.Consumer;
 
 /**
  * Port of Forge AddPackFindersEvent registration.
- * Native Yarn TOP insertion, required=true, source=BUILTIN.
+ * Bundled loot packs use TOP. Generated recipes use BOTTOM to allow world overrides.
  * Resource paths inside the mod are deliberately unchanged: packs/<modid>/.
  */
 public final class DatapackLoader {
@@ -29,6 +29,13 @@ public final class DatapackLoader {
 
     /** Invoked only for VanillaDataPackProvider, never client asset packs. */
     public static void registerPacks(Consumer<ResourcePackProfile> profileAdder) {
+        String id = better_loot_zibura.MOD_ID + "/convertible_recipes";
+        ResourcePackProfile recipes = ResourcePackProfile.create(
+                id, Text.literal("Better Loot Zibura - Conversion Recipes"), true,
+                ConvertibleRecipePack::new, ResourceType.SERVER_DATA,
+                ResourcePackProfile.InsertionPosition.BOTTOM, ResourcePackSource.BUILTIN);
+        if (recipes != null) profileAdder.accept(recipes);
+
         if (!BetterLootConfig.enableLootAdditionsAndPacks) return;
 
         Optional<ModContainer> container = FabricLoader.getInstance()
@@ -62,7 +69,7 @@ public final class DatapackLoader {
         );
         if (profile != null) {
             profileAdder.accept(profile);
-            LOGGER.info("Registered builtin datapack {} at TOP (required)", id);
+            LOGGER.debug("Registered builtin datapack {} at TOP (required)", id);
         } else {
             LOGGER.warn("Skipping invalid bundled datapack {} at {}", id, root);
         }
