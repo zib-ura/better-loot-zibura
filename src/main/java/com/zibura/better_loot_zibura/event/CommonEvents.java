@@ -15,6 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -84,6 +85,13 @@ public final class CommonEvents {
         @SubscribeEvent
         public static void onLootTableLoad(LootTableLoadEvent event) {
             LootBindingLoader.applyBinding(event);
+        }
+
+        @SubscribeEvent
+        public static void onDatapackSync(OnDatapackSyncEvent event) {
+            // A player login uses the existing manager. Only a full reload replaces it.
+            if (event.getPlayer() != null) return;
+            ConvertibleRecipeHandler.injectConvertibleRecipes(event.getPlayerList().getServer().getRecipeManager());
         }
 
         @SubscribeEvent

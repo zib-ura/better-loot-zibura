@@ -6,6 +6,8 @@ import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -19,6 +21,15 @@ import java.util.*;
 public final class ConvertibleRecipeHandler {
 
     private ConvertibleRecipeHandler() {}
+
+    // These vanilla buckets return a bucket on use, but declare no crafting remainder.
+    private static boolean needsBucketFallback(ItemStack stack) {
+        Item item = stack.getItem();
+        return (item == Items.POWDER_SNOW_BUCKET || item == Items.COD_BUCKET
+                || item == Items.SALMON_BUCKET || item == Items.PUFFERFISH_BUCKET
+                || item == Items.TROPICAL_FISH_BUCKET || item == Items.AXOLOTL_BUCKET
+                || item == Items.TADPOLE_BUCKET) && !stack.hasCraftingRemainingItem();
+    }
 
     public static void injectConvertibleRecipes(RecipeManager recipeManager) {
         if (!BetterLootConfig.ENABLE_CONVERTIBLE_RECIPES.get() || recipeManager == null) {
@@ -63,7 +74,13 @@ public final class ConvertibleRecipeHandler {
 
                     NonNullList<Ingredient> ingredients = NonNullList.create();
                     ingredients.add(Ingredient.of(source));
-                    if (result.hasCraftingRemainingItem()) {
+                    boolean returnBucket = needsBucketFallback(source);
+                    boolean requireBucket = needsBucketFallback(result);
+                    if ((returnBucket || requireBucket)
+                            && !ItemLookup.matchesOriginal(new ItemStack(Items.BUCKET), Items.BUCKET)) continue;
+                    if (requireBucket) {
+                        ingredients.add(Ingredient.of(Items.BUCKET));
+                    } else if (result.hasCraftingRemainingItem()) {
                         ItemStack container = result.copy().getCraftingRemainingItem();
                         if (container.isEmpty()) continue;
                         ingredients.add(Ingredient.of(container));
@@ -77,12 +94,27 @@ public final class ConvertibleRecipeHandler {
                     ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(better_loot_zibura.MOD_ID, path);
 
 
-                    ShapelessRecipe recipe = new ShapelessRecipe(
-                            "convertible_" + groupKey,
-                            CraftingBookCategory.MISC,
-                            result,
-                            ingredients
-                    );
+                    String group = "convertible_" + groupKey;
+                    ShapelessRecipe recipe;
+                    if (returnBucket) {
+                        recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, result, ingredients) {
+                            @Override
+                            public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+                                NonNullList<ItemStack> remaining = super.getRemainingItems(input);
+                                for (int slot = 0; slot < remaining.size(); slot++) {
+                                    ItemStack actual = input.getItem(slot);
+                                    if (actual.getItem() == sourceItem && remaining.get(slot).isEmpty()
+                                            && needsBucketFallback(actual)) {
+                                        remaining.set(slot, new ItemStack(Items.BUCKET));
+                                        break;
+                                    }
+                                }
+                                return remaining;
+                            }
+                        };
+                    } else {
+                        recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, result, ingredients);
+                    }
 
                     newRecipes.add(new RecipeHolder<>(recipeId, recipe));
                 }
