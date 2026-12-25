@@ -18,6 +18,7 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -170,6 +171,8 @@ public final class ConvertibleRecipePack implements PackResources {
                     continue;
                 }
 
+                var remainder = item.getCraftingRemainder();
+                if (!remainder.isEmpty() && remainder.getItem() == item) continue;
                 if (!validItems.contains(item)) {
                     validItems.add(item);
                 }
@@ -187,6 +190,8 @@ public final class ConvertibleRecipePack implements PackResources {
 
                     ItemStack remainder = targetItem.getCraftingRemainder();
                     Item container = remainder.isEmpty() ? null : remainder.getItem();
+                    if (container == null && ConversionBuckets.contains(targetItem)) container = Items.BUCKET;
+                    if (ConversionBuckets.contains(sourceItem) && !ItemLookup.isValid(Items.BUCKET)) continue;
                     if (container != null && !ItemLookup.isValid(container)) continue;
                     Identifier containerId = container == null ? null : BuiltInRegistries.ITEM.getKey(container);
                     if (container != null && containerId == null) continue;
@@ -214,7 +219,7 @@ public final class ConvertibleRecipePack implements PackResources {
                      */
                     String resourcePath = String.format(
                             Locale.ROOT,
-                            "recipe/convertible/%s_from_%s_%s_to_%s_%s.json",
+                            "recipe/convertible/%s/%s/%s/to/%s/%s.json",
                             sanitizePathPart(groupKey),
                             sourceId.getNamespace(),
                             sourceId.getPath(),
@@ -259,7 +264,7 @@ public final class ConvertibleRecipePack implements PackResources {
 
         root.addProperty(
                 "group",
-                "convertible_" + groupKey
+                ConversionBuckets.containsId(sourceId) ? ConversionBuckets.GROUP : "convertible_" + groupKey
         );
 
         JsonArray ingredients = new JsonArray();
