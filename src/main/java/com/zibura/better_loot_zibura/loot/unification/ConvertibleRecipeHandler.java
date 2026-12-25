@@ -52,18 +52,27 @@ public final class ConvertibleRecipeHandler {
                     items.put(id, item);
                 }
             }
-            items.forEach((target, item) -> {
+            // Exclude reusable ingredients from both directions before pairing.
+            Map<ResourceLocation, Item> containers = new HashMap<>();
+            items.entrySet().removeIf(entry -> {
+                Item item = entry.getValue();
                 // OEI may still hold the previous reload's mappings. Keep the original IDs.
                 ItemStack stack = new ItemStack(item);
                 Item required = ItemLookup.matchesOriginal(stack, item) ? container(stack)
                         : specialBucket(item) ? Items.BUCKET : item.getCraftingRemainingItem();
+                if (required == item) return true;
+                containers.put(entry.getKey(), required);
+                return false;
+            });
+            items.forEach((target, item) -> {
+                Item required = containers.get(target);
                 ResourceLocation extra = required == null ? null : ForgeRegistries.ITEMS.getKey(required);
                 if (required == Items.AIR || (required != null && extra == null)) return;
 
                 for (ResourceLocation source : items.keySet()) {
                     if (source.equals(target)) continue;
-                    String path = String.format(Locale.ROOT, "recipes/convertible/%s_from_%s_%s_to_%s_%s.json",
-                            group.toLowerCase(Locale.ROOT), source.getNamespace(), source.getPath(),
+                    String path = String.format(Locale.ROOT, "recipes/convertible/%s/%s/%s/to/%s/%s.json",
+                            group.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_.-]", "_"), source.getNamespace(), source.getPath(),
                             target.getNamespace(), target.getPath());
                     ResourceLocation file = ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
                     var condition = new ValidConversionCondition(source, target, extra);

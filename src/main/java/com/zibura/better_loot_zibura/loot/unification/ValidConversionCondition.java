@@ -28,11 +28,13 @@ public record ValidConversionCondition(ResourceLocation source, ResourceLocation
         Item input = ItemLookup.findValidItem(source.toString());
         Item output = ItemLookup.findValidItem(target.toString());
         if (input == null || output == null || input == output) return false;
-        if (ConvertibleRecipeHandler.needsBucketFallback(new ItemStack(input))
+        ItemStack ingredient = new ItemStack(input);
+        if (ConvertibleRecipeHandler.container(ingredient) == input) return false;
+        if (ConvertibleRecipeHandler.needsBucketFallback(ingredient)
                 && !ItemLookup.matchesOriginal(new ItemStack(Items.BUCKET), Items.BUCKET)) return false;
 
         Item required = ConvertibleRecipeHandler.container(new ItemStack(output));
-        if (required == Items.AIR) return false;
+        if (required == output || required == Items.AIR) return false;
         if (container == null) return required == null;
         return required != null && ItemLookup.findValidItem(container.toString()) == required;
     }
