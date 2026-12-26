@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.GroupDTO;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.ItemDTO;
 import com.zibura.better_loot_zibura.loot.unification.ItemUnificationSolver;
@@ -24,7 +23,6 @@ import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
 import net.minecraft.loot.provider.number.UniformLootNumberProvider;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtList;
-import net.minecraft.nbt.StringNbtReader;
 import net.minecraft.potion.Potion;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
@@ -95,7 +93,6 @@ public final class InjectFinalPools {
             cleanGroup.enchantRandomly = group.enchantRandomly;
             cleanGroup.potion = group.potion;
             cleanGroup.jsonFunction = group.jsonFunction;
-            cleanGroup.nbt = group.nbt;
             cleanGroup.conditions = group.conditions != null ? new HashMap<>(group.conditions) : new HashMap<>();
 
             double totalRatio = 0.0;
@@ -267,15 +264,6 @@ public final class InjectFinalPools {
     // ==========================================
 
     private static void applyItemFunctions(LeafEntry.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
-        // 1. NBT 写入
-        JsonObject nbtJson = item.nbt != null ? item.nbt : group.nbt;
-        if (nbtJson != null) {
-            try {
-                NbtCompound tag = StringNbtReader.parse(nbtJson.toString());
-                entryBuilder.apply(SetNbtLootFunction.builder(tag));
-            } catch (CommandSyntaxException ignored) {}
-        }
-
         // 2. 耐久损伤
         JsonElement damageElem = item.damage != null ? item.damage : group.damage;
         if (damageElem != null && !damageElem.isJsonNull()) {
@@ -448,7 +436,6 @@ public final class InjectFinalPools {
         copy.enchantRandomly = src.enchantRandomly;
         copy.jsonFunction = src.jsonFunction;
         copy.potion = src.potion;
-        copy.nbt = src.nbt;
         copy.conditions = src.conditions != null ? new HashMap<>(src.conditions) : new HashMap<>();
         return copy;
     }
