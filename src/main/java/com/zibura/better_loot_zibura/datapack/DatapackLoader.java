@@ -29,6 +29,7 @@ public final class DatapackLoader {
 
     /** Called by VanillaResourcePackProviderMixin on BuiltInPackSource.loadPacks for ServerPacksSource only. */
     public static void registerPacks(Consumer<Pack> packAdder) {
+        packAdder.accept(ConvertibleRecipePack.create());
         if (!BetterLootConfig.enableLootAdditionsAndPacks) return;
 
         Optional<ModContainer> container = FabricLoader.getInstance()
@@ -72,7 +73,7 @@ public final class DatapackLoader {
         );
         if (pack != null) {
             packAdder.accept(pack);
-            better_loot_zibura.LOGGER.info("Registered builtin datapack {} at TOP (required)", id);
+            better_loot_zibura.LOGGER.debug("Registered builtin datapack {} at TOP (required)", id);
         } else {
             better_loot_zibura.LOGGER.warn("Skipping invalid bundled datapack {} at {}", id, root);
         }

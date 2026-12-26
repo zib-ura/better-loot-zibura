@@ -41,7 +41,7 @@ public final class LootBindingLoader {
             next.put(target, entry.getValue().deepCopy());
         }
         TARGET_BINDINGS = Collections.unmodifiableMap(next);
-        LOGGER.info("[BetterLoot] Binding snapshot replaced: {} entries", next.size());
+        LOGGER.debug("[BetterLoot] Binding snapshot replaced: {} entries", next.size());
     }
 
     public static void applyBinding(
@@ -164,6 +164,12 @@ public final class LootBindingLoader {
             int minRolls = array.get(1).getAsInt();
             int maxRolls = array.get(2).getAsInt();
 
+            // Only the weighted selection may set matchTime.
+            if (array.size() > 3 && (!array.get(3).isJsonObject()
+                    || array.get(3).getAsJsonObject().has("matchTime"))) {
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", target, array.get(3));
+                continue;
+            }
             JsonObject mergedConditions =
                     mergeTimeConditions(
                             array,
