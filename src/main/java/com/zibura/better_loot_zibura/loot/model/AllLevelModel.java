@@ -62,9 +62,6 @@ public final class AllLevelModel {
         public JsonElement jsonFunction;
         public String potion;
 
-        // 兼容旧版 NBT 与 1.21.1 Data Components
-        public JsonObject nbt;
-        public JsonObject components;
 
         public Map<String, Object> conditions = new HashMap<>();
         public List<ItemDTO> items = new ArrayList<>();
@@ -86,9 +83,6 @@ public final class AllLevelModel {
         public JsonElement jsonFunction;
         public String potion;
 
-        // 兼容旧版 NBT 与 1.21.1 Data Components
-        public JsonObject nbt;
-        public JsonObject components;
 
         public Map<String, Object> conditions = new HashMap<>();
     }

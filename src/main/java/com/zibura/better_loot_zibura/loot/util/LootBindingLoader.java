@@ -210,7 +210,6 @@ public class LootBindingLoader {
             if (obj.has("potion")) group.potion = obj.get("potion").getAsString();
             if (obj.has("jsonFunction")) group.jsonFunction = obj.getAsJsonArray("jsonFunction");
             if (obj.has("exactEnchants")) group.exactEnchants = GSON.fromJson(obj.get("exactEnchants"), new TypeToken<Map<String, Integer>>() {}.getType());
-            if (obj.has("nbt") && obj.get("nbt").isJsonObject()) group.nbt = obj.getAsJsonObject("nbt");
             if (obj.has("conditions")) group.conditions = GSON.fromJson(obj.get("conditions"), new TypeToken<Map<String, Object>>() {}.getType());
             if (obj.has("items")) {
                 JsonElement items = obj.get("items");
