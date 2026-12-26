@@ -55,7 +55,8 @@ public final class DatapackLoader {
                 id,
                 Component.literal("Better Loot Zibura - " + packName),
                 true,
-                packId -> new PathPackResources(packId, false, root),
+                // Forge only fires LootTableLoadEvent for built-in resources.
+                packId -> new PathPackResources(packId, true, root),
                 PackType.SERVER_DATA,
                 Pack.Position.TOP,
                 PackSource.BUILT_IN
