@@ -114,7 +114,6 @@ public final class InjectFinalPools {
             cleanGroup.potion = group.potion;
             cleanGroup.jsonFunction = group.jsonFunction;
             cleanGroup.conditions = group.conditions != null ? new HashMap<>(group.conditions) : new HashMap<>();
-            cleanGroup.nbt = group.nbt;
 
             double totalRatio = 0.0;
             for (ItemDTO rawItem : group.items) {
@@ -444,7 +443,6 @@ public final class InjectFinalPools {
         copy.enchantRandomly = src.enchantRandomly;
         copy.jsonFunction = src.jsonFunction;
         copy.potion = src.potion;
-        copy.nbt = src.nbt;
         copy.conditions = src.conditions != null ? new HashMap<>(src.conditions) : new HashMap<>();
         return copy;
     }

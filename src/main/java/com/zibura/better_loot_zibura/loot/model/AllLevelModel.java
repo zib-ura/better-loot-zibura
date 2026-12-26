@@ -61,7 +61,6 @@ public final class AllLevelModel {
         public List<String> enchantRandomly;
         public JsonElement jsonFunction;
         public String potion;
-        public JsonObject nbt;
         public Map<String, Object> conditions = new HashMap<>();
         public List<ItemDTO> items = new ArrayList<>();
     }
@@ -82,7 +81,6 @@ public final class AllLevelModel {
         public List<String> enchantRandomly;
         public JsonElement jsonFunction;
         public String potion;
-        public JsonObject nbt;
         public Map<String, Object> conditions = new HashMap<>();
     }
 }
