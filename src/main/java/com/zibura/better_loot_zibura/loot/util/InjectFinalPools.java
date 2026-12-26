@@ -299,16 +299,6 @@ public final class InjectFinalPools {
     // ==========================================
 
     private static void applyItemFunctions(RegistryWrapper.WrapperLookup registries, LeafEntry.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
-        // 1. 自定义 NBT (1.21 改用 SetCustomDataLootFunction)
-        JsonObject nbtJson = item.nbt != null ? item.nbt : (group.jsonFunction != null && group.jsonFunction.isJsonObject() ? group.jsonFunction.getAsJsonObject() : null);
-        if (nbtJson != null) {
-            try {
-                NbtCompound tag = StringNbtReader.parse(nbtJson.toString());
-                entryBuilder.apply(SetCustomDataLootFunction.builder(tag));
-            } catch (CommandSyntaxException ignored) {
-            }
-        }
-
         // 2. 耐久损伤
         JsonElement damageElem = item.damage != null ? item.damage : group.damage;
         if (damageElem != null && !damageElem.isJsonNull()) {
@@ -480,7 +470,6 @@ public final class InjectFinalPools {
         copy.enchantRandomly = src.enchantRandomly;
         copy.jsonFunction = src.jsonFunction;
         copy.potion = src.potion;
-        copy.nbt = src.nbt;
         copy.conditions = src.conditions != null ? new HashMap<>(src.conditions) : new HashMap<>();
         return copy;
     }
