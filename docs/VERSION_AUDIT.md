@@ -87,7 +87,7 @@ Forge 存档确认得到苹果和木棍各 1 件。Fabric 首测掉落 2 件，�
 | 1.20.1 Fabric | `DataPackContents.reload` HEAD | 低优先级虚拟包提供无序配方 JSON，Fabric 资源条件校验原始候选 |
 | 1.21.1 Fabric | `ReloadableRegistries.reload` HEAD | 低优先级虚拟包提供无序配方 JSON，Fabric 资源条件校验原始候选 |
 | 1.21.11、26.1.2、26.2 Fabric | 初始化时扫描模组 | `RecipeManager.prepare` 中用 `Recipe.CODEC` 解析生成的配方，候选来自启动缓存 |
-| 26.3 Fabric | `ReloadableServerRegistries.reload` HEAD | 在 `RegistryDataLoader.load` 前包装资源管理器，提供本轮配方 |
+| 26.3 Fabric | `ReloadableServerRegistries.reload` HEAD | 在 `RegistryDataLoader.load` 前填充低优先级虚拟配方包 |
 | 1.21.11、26.1.2、26.2、26.3 NeoForge | 初始化时扫描模组 | `AddPackFindersEvent` 注册虚拟包，由 `ConvertibleRecipePack` 用启动缓存提供配方资源 |
 
 ### Fabric 1.21.1 虚拟配方包
@@ -130,6 +130,18 @@ Forge 的入口选择还受 [KubeJS 接管和 OEI 映射时序](OEI_MIGRATION.md
 
 目录扫描和模板展开数量见 DEBUG。已移除目标抽样和逐池注入日志。排查失败时先查 WARN 和 ERROR，再用实际掉落或合成验证结果。
 
+### 26.3 Fabric 条件与重载回归
+
+基于 `e1658f0` 的工作树。每个服务端资源管理器独立打开低优先级的 `better_loot_zibura/conversion_recipes`。在 `ReloadableServerRegistries.reload` 入口读取统一表，检查物品、产物和容器后生成配方，绑定校验成功后发布数据。移除了包装资源管理器的 `RecipeManagerMixin`。同 ID 外部配方优先。关闭 `enableRecipes` 时发布空配方集。未验证后续监听器失败时的全局回滚。
+
+池条件由生成器写入 `customCondition`，条件与物品函数均使用 26.3 原生 `type`。旧的 `condition` 和 `function` 写法不自动转换。非法条件记错并跳过所属池，外部配置不能覆盖内部的 `matchTime`。函数解码失败时跳过对应物品，保留其他有效物品，池中没有条目时跳过该池。组级自定义数据取 `group.nbt`。
+
+JDK 25 隔离回归记录在本地 `workspace/feature-audit/26.3-fabric/sync/`。Gradle 离线构建使用隔离生成的 1066 个资源文件。原始键 726 个，284 个绑定均解析成功。
+
+- 条件覆盖 4 个合法和 13 个非法样例，物品函数覆盖 2 个合法和 6 个非法样例，检查后续有效池仍可加载。
+- 通过真实资源管理器检查同 ID 覆盖、撤包恢复、配方开关、绑定编译失败时保留旧绑定与物品候选和配方，切换候选及撤包后配方数 6 → 2 → 0。
+- 原生配方解码通过共享容器组 6 条及 8 种特殊桶双向共 16 条。核对目标桶的空桶原料和来源桶的专用组。尚未进游戏验证 Mixin、实际掉落、容器返还和客户端同步。
+
 ## 各版本编译与实测
 
 基准为 1.20.1 Forge 的 `13c30c0`（物品有效性与候选回退）和 `9904566`（按产物补容器）。其余 11 个工作树均已迁移这两项逻辑。分别检查 [OEI 机制](OEI_MIGRATION.md) 和 [合成规则](CRAFTING_GUIDE.md)。
@@ -146,7 +158,7 @@ Forge 的入口选择还受 [KubeJS 接管和 OEI 映射时序](OEI_MIGRATION.md
 | 26.1.2 NeoForge | 虚拟配方包 | JAR | 全部主源码通过 | 待测 |
 | 26.2 Fabric | Recipe.CODEC | JAR | 全部主源码通过 | 待测 |
 | 26.2 NeoForge | 虚拟配方包 | JAR | 全部主源码通过 | 待测 |
-| 26.3 Fabric | 虚拟资源管理器 | ZIP | 全部主源码通过 | 待测 |
+| 26.3 Fabric | 虚拟配方包 | ZIP | Gradle 构建、条件、函数、配方解码与隔离重载通过 | 待测 |
 | 26.3 NeoForge | 虚拟配方包 | JAR | 全部主源码通过 | 待测 |
 
 ### 验证范围
