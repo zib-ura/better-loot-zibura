@@ -68,6 +68,9 @@ const modifiersToRemove = [
     "muffins_thaidelight:add_loot_village_desert_house",
     "muffins_thaidelight:add_loot_pillager_outpost",
     "muffins_thaidelight:add_loot_abandoned_mineshaft",
+    // ThaisDelight Forge 1.20.1 2.0.4 这两项的注册名没有 loot_。
+    "muffins_thaidelight:add_pillager_outpost",
+    "muffins_thaidelight:add_abandoned_mineshaft",
 
     "chalk:abandoned_mineshaft_chest_chalks",
     "chalk:bonus_chest_chalks",

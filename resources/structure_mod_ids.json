@@ -1,4 +1,4 @@
-  {
+{
   "1.20.1-fabric": {
     "version": "1.20.1",
     "loader": "fabric",
@@ -16,7 +16,12 @@
           "ctov"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d5717ee8a7984cdfd3d839120fc62add33eb7ca755edc4ee828007e32fd8a44c7b91432a2df120dc5feff89802ce0dc7367dbe6f9441d214cb0ba6e22d557975",
+        "sha1": "398954d32ba01fe63e2ae8a49c5921089f7e3eb7",
+        "provider": "Modrinth",
+        "published": "2025-04-24T15:47:26.013564Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.0-fabric-1.20.1",
@@ -24,7 +29,12 @@
           "abridged"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "6575aa091511a5ffd022600938a8d33d5b0f875730c2102c30fe86f0d40ef360cc25536fca3bd6ceb591c246df7e99ee05d102e3c10821fdc5edf94b18b46eb9",
+        "sha1": "20ea9c4d93f2003001802cab54b3525c38263fde",
+        "provider": "CurseForge",
+        "published": "2025-07-08T07:10:34.177Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "artifacts-fabric-9.5.17",
@@ -32,7 +42,12 @@
           "artifacts"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "061e4f7a8b4db566273e04029e679774abe257413eeebd6141ec6de024020bc0a6d48b5dbd0ed470430f9b52737892ee04bde8d559eb7aa68aba4d85dd318754",
+        "sha1": "c851630a411fa287ac64214ba73d1c978d805048",
+        "provider": "Modrinth",
+        "published": "2026-04-05T16:46:08.486115Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "beautify-3.7.6-fabric+1.20.1",
@@ -40,7 +55,12 @@
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0448451cb9bf7578c7b07fc7a2e4cb850f7a4ce909ab760825e4b8f176c9eee20eaceaed963d05b1600e549151b089fe44b5aef2e661a2968eaa392f5a431e5c",
+        "sha1": "1af363c2ab2aabc683be5697a75bdbe5acbd287c",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:02.219063Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "cherry-villages-1.1.2",
@@ -48,23 +68,38 @@
           "mr_cherry_villages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-3.0.3.f",
+        "mod_folder": "dungeons-and-taverns-3.0.3.f[Fabric]",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "73d56095b131f37c01ffde9ff5b495534e2ae0896eeec737e325dbea43644bb440fff5e48088cbf8809b226f1157125658bb68172cd7d4ab0aaf2afa72848146",
+        "sha1": "b1b86b4615d078fb592e9f067c94f9f97c6e2f25",
+        "provider": "CurseForge",
+        "published": "2024-03-23T22:59:57.32Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.6.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5-mc1.20",
@@ -72,7 +107,12 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "4fabff31bd82835d9950b75d7678d1feeb169859ddb57fe1ed70512bf4b120c13fd4ebdfe0f718dbca54622e2e9fc3a8dce2c4c3ccf657c6df11f1255ea4bf41",
+        "sha1": "baffe74c5b996540bd62a88e6017df040770b405",
+        "provider": "CurseForge",
+        "published": "2025-07-20T19:07:42.78Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-1.6",
@@ -80,7 +120,12 @@
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "95a5124de3c5e7763ddad859a65977bc60623b857df14d471da6588f00b22e607e5ac2a2109fa992535d9beb88aa7b30f5e4f37ab6d4a1026be3531988ae50ba",
+        "sha1": "d8dbdf7e33374055bf4f366698f34399b5e75f13",
+        "provider": "Modrinth",
+        "published": "2024-04-07T02:47:13.378961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "letsdo-bakery-fabric-2.0.6",
@@ -88,7 +133,12 @@
           "bakery"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "129d664e0e9e05eab2ea6e8aef27f7cf741ba419d90617e9943d2db254c73d549b0632a2ee821a3b80c4455d918773fc3becbb9019c2a572c9d727726de525ca",
+        "sha1": "203dd030920eda073520f0fe9c3de47259234480",
+        "provider": "Modrinth",
+        "published": "2025-08-04T18:54:17.407673Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "letsdo-brewery-fabric-2.0.6",
@@ -96,7 +146,12 @@
           "brewery"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9fe9c809215874453f1f7d832975d0855b0d66e0b8b4933a4182aadeed52899b4b9c49680cd1a7325eefafe72541b3ba6b44e90ee4039b21a6a14ccc7afcff35",
+        "sha1": "626c51b6474da30250b7ad793f8d210943b8c819",
+        "provider": "Modrinth",
+        "published": "2025-08-04T18:12:50.668238Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
@@ -104,7 +159,12 @@
           "mr_lukis_grandcapitals"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "MoogsVoyagerStructures-universal-1.20-5.2.0",
@@ -112,7 +172,12 @@
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "b6168ad0ff6336b9e27d24ad696b87b51cba01bafc55e762ebd39fc5b502ac899e74f8a5647068fb399d0e1b488bb55055dcbf202ad6e4019804786b7e803f77",
+        "sha1": "48237f841035d787256b0f20acea796faf5b9761",
+        "provider": "Modrinth",
+        "published": "2026-12-05T16:28:30.443137Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "PhilipsRuins1.20.1-5.7-Fabric",
@@ -120,7 +185,12 @@
           "philipsruins"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "53bf488c9c987ef5d0000629a786453863acd2430ab820316b8fad8f5dc0fc4d6c25a0eae76cda641e044e66b9ae8a88e62ddeeef5a3df5f5978f5740d8dc90c",
+        "sha1": "762ed8d4fb46ca53d47f29718cd13e27fd440d71",
+        "provider": "Modrinth",
+        "published": "2025-09-23T03:07:33.824892Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.1.25+1.20.1-fabric",
@@ -128,7 +198,12 @@
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "f59cf40bd687e9b6e89510f3b7130e047cb1aafaa9d9741579b249fe54bfb9c36651e8db73654b494577ac3568bab75714a804c9e9de867bf95e9ee2f6ff9e6d",
+        "sha1": "37a3b34dfe97f217f40b5e96b07d284129b83190",
+        "provider": "Modrinth",
+        "published": "2026-08-20T00:58:45.692691Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "roadweaver-fabric-2.3.2-1.20.1",
@@ -136,7 +211,12 @@
           "roadweaver"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "2880b3fd7f3469e113866072ec9fd220f50258e509f89535faa2257120e6e649fc51377d9753053b527eeb39b554e78c9cad517cbef41b97f2612f817c7b5347",
+        "sha1": "e9de1a081ec93897faf9b63a962113c464a64b69",
+        "provider": "Modrinth",
+        "published": "2026-10-17T11:17:26.215366Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "supplementaries-1.20-3.1.45-fabric",
@@ -144,15 +224,25 @@
           "supplementaries"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9838316b124d83be437b8b787c829e1e3038fc347bb1fbdbfcb2628801178eecb5488d76f1a9cef096fffea682422c795864df338f1b608bc140faacec8d4451",
+        "sha1": "516b139c3ff9a06669546ae073d0e82c60c9f5b2",
+        "provider": "CurseForge",
+        "published": "2026-11-15T19:00:34.467Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "takesapillage-1.1.0-1.20.1-fabric",
+        "mod_folder": "takesapillage-fabric-1.0.13+mc1.20.1",
         "mod_ids": [
           "takesapillage"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "27032e28f142630584ed2a10d60a30ac21377da198e6d863e89cc8449440e680a9cd8eb74038c3d86391ece8cc8279fd8fa9d62ab1f7c39c5a04b738e02a5aaa",
+        "sha1": "303061cae087f84c5e7f2afc2f837f54519e9c59",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:11:56.997838Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Towns-and-Towers-1.12-Fabric+Forge",
@@ -160,7 +250,12 @@
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "ed734046c356bb996b628c2e0c47e64ba598c87016591fd77533069de68f27b8bfdcd2173d7d3db97f1981ebb806133c3d1751c330d539ade3d6c37ed2d5598f",
+        "sha1": "5a28ec56457cf1bf154e993cf73dba0428a7921b",
+        "provider": "Modrinth",
+        "published": "2023-12-03T19:18:27.477830Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -176,7 +271,12 @@
           "villagesandpillages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "86906f639dcb4c0d46ce7269115b80c9d14e051aa7d1be7dfa9baf8b7a66be09386753c4df6983ed31fe829ee3adc639abf55f41c3e5d878440b72603f752c95",
+        "sha1": "c8eeab75230caea1d457d6f514bd4e970c7996d3",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:33:26.200213Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "YungsBetterWitchHuts-1.20-Fabric-3.0.3",
@@ -184,7 +284,12 @@
           "betterwitchhuts"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "4182c4b580ac0446968d28561088807a5fc96c4ad792401bf918b2e693f7eb343237f2887d63121469af8a120c4ccc8c84d7add731ea1a45cb429f49092bd6ac",
+        "sha1": "2803abcf20bf150aa735faa409a23406da69415c",
+        "provider": "Modrinth",
+        "published": "2023-09-26T04:52:38.721036Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -205,7 +310,12 @@
           "ctov"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "66c5846c0065afb1bad3001bccaa32f58cb8e608c3914d6611a20e30fd145dd0487a6255ee410b72cfee6f28f06c19dda4216459b230ded693c2772b2576b28e",
+        "sha1": "8fa73fd4c5ae58636e159e54321651adf555ac44",
+        "provider": "Modrinth",
+        "published": "2025-04-24T15:43:36.783039Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.0-forge-1.20.1",
@@ -213,15 +323,25 @@
           "abridged"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "04c7b07067104d6b0bb24c6064f21a6292312dd030639dd9d87c81f0fa2da371aa55bfb8d5792f47668f059051bbe5af89863670084c1d7b68073d6705e520a3",
+        "sha1": "8f459c299da47ab0382267e88805ea3cc0dcd959",
+        "provider": "CurseForge",
+        "published": "2025-07-08T18:50:11.003Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "artifacts-forge-9.5.19.jar-奇异饰品",
+        "mod_folder": "artifacts-forge-9.5.20.jar-奇异饰品",
         "mod_ids": [
           "artifacts"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d3d95d6ef25deed30038a61c087cdb73164c5383eeea78f826300f8a9c3e7c86ac58a67f30b2545c087017c4e8bcbe4d3a641d23fa0614dde646e1f5fd985fe0",
+        "sha1": "b4c61542d49b300b76141a3645dbc472aaa092a2",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:19:06.373432Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "beautify-2.0.2.jar-美化！",
@@ -229,47 +349,77 @@
           "beautify"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e1484165b14dd71473c6934647a71e62db3a281cbaaa66ef7eaf4f5325e9807820954156354fc92626c65f1dc17b7e9be4649c1ef6191b83b27bf749af0f302f",
+        "sha1": "497ab2ebccbf89f15845428cf0e26ca5d9c4ce76",
+        "provider": "Modrinth",
+        "published": "2023-10-04T10:48:18.531094Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "cherry-villages-1.1.2.jar",
+        "mod_folder": "cherry-villages-1.1.2",
         "mod_ids": [
           "mr_cherry_villages"
         ],
-        "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "metadata": "META-INF/mods.toml",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-3.0.3.f[Forge].jar-地下城与酒馆",
+        "mod_folder": "dungeons-and-taverns-3.0.3.f.jar-地下城与酒馆",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "66008a7439fde95270350433adbff7b74944ad97e216ad165d11b3a023647a8cd18c17aa12ded2a58fa793ff29433e9bcbbd55e6ffd5a3af44f72c1ea12c1089",
+        "sha1": "3f324242f3daf4785a8b9338f228679418f4870a",
+        "provider": "Modrinth",
+        "published": "2024-03-23T22:52:04.593200Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
-        "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "metadata": "META-INF/mods.toml",
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5-mc1.20",
         "mod_ids": [
           "formationsoverworld"
         ],
-        "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "metadata": "META-INF/mods.toml",
+        "status": "confirmed",
+        "sha512": "4fabff31bd82835d9950b75d7678d1feeb169859ddb57fe1ed70512bf4b120c13fd4ebdfe0f718dbca54622e2e9fc3a8dce2c4c3ccf657c6df11f1255ea4bf41",
+        "sha1": "baffe74c5b996540bd62a88e6017df040770b405",
+        "provider": "CurseForge",
+        "published": "2025-07-20T19:07:42.78Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "katters-structures-1.6-forge",
+        "mod_folder": "katters-structures-1.6",
         "mod_ids": [
           "mr_katters_structures"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "95a5124de3c5e7763ddad859a65977bc60623b857df14d471da6588f00b22e607e5ac2a2109fa992535d9beb88aa7b30f5e4f37ab6d4a1026be3531988ae50ba",
+        "sha1": "d8dbdf7e33374055bf4f366698f34399b5e75f13",
+        "provider": "Modrinth",
+        "published": "2024-04-07T02:47:13.378961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "letsdo-bakery-forge-2.0.6.jar-馥郁烘焙",
@@ -277,7 +427,12 @@
           "bakery"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "85922a4f0035a6d8eacfbbb109c0a7ffd79a8b227163588f39d42007fe33466f9a067ec88990bce8ff09e515d86839a8f3feb1566586028cd3e6c7ceec6ea7cf",
+        "sha1": "75f35ba47c07d4af5b8b4e05fcffb74fc1583685",
+        "provider": "Modrinth",
+        "published": "2025-08-04T18:53:41.143795Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "letsdo-brewery-forge-2.0.6.jar-盛节精酿",
@@ -285,23 +440,38 @@
           "brewery"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d949dc9c8a1b777e1f2acc4306468b1ff430746841368909aadb8211f65742ce3b4c01edf2a3d68fb2787a2459fdc1417390e095a55cfceddffc219288b04a1d",
+        "sha1": "ce364781ec9accfdd5bb04f8280ffb542243b1ae",
+        "provider": "Modrinth",
+        "published": "2025-08-04T18:12:18.211179Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
         "mod_ids": [
           "mr_lukis_grandcapitals"
         ],
-        "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "metadata": "META-INF/mods.toml",
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.20-5.1.1",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.20-5.2.0",
         "mod_ids": [
           "mvs"
         ],
-        "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "metadata": "META-INF/mods.toml",
+        "status": "confirmed",
+        "sha512": "b6168ad0ff6336b9e27d24ad696b87b51cba01bafc55e762ebd39fc5b502ac899e74f8a5647068fb399d0e1b488bb55055dcbf202ad6e4019804786b7e803f77",
+        "sha1": "48237f841035d787256b0f20acea796faf5b9761",
+        "provider": "Modrinth",
+        "published": "2026-12-05T16:28:30.443137Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "PhilipsRuins1.20.1-5.7",
@@ -309,7 +479,12 @@
           "philipsruins"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "31294b0f26cbe5a85626fdf7c31a319c318c8adc5dbf09e1353cfb0da2cb3c5cce82749d483ab8adb0af7444d2018ca8b3f288a7614a2389d9d1010a964b1a18",
+        "sha1": "2b5ca7b5adc7feb6721ce6406fcd903e4c382c38",
+        "provider": "Modrinth",
+        "published": "2025-09-23T03:06:46.084712Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.1.25+1.20.1-forge",
@@ -317,31 +492,51 @@
           "repurposed_structures"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d160ced7958023c450cded996c75a8b4c894d8ddd13e1b8a5e44316875e32c475c455cd494666a530698189be479ca78700a8f94e33855d0f7fa1d3da0649a49",
+        "sha1": "a1534373cf9bcd237d5c444ebdfdbd9a04584006",
+        "provider": "Modrinth",
+        "published": "2026-08-20T01:01:13.137160Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "roadweaver-forge-2.3.0-1.20.1.jar-阡陌交通",
+        "mod_folder": "roadweaver-forge-2.3.2-1.20.1.jar-阡陌交通",
         "mod_ids": [
           "roadweaver"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1ddb9fd7fa03fc0f6c8eaa090ba79859e009a7864a1bd9bf32daedd57977b2730a7edcf62992cbdb6970c551ca1dbd3445b3642d8b0540b696248c8c8145c9b3",
+        "sha1": "9e55a5e759d2d9eb1be2cb1957c63b7087e6e62f",
+        "provider": "Modrinth",
+        "published": "2026-10-17T11:16:59.674739Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "supplementaries-1.20-3.1.43-forge.jar-锦致装饰",
+        "mod_folder": "supplementaries-1.20-3.1.45-forge.jar-锦致装饰",
         "mod_ids": [
           "supplementaries"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c36348069266890b8476e515bd44a571c6632a406a61b2d2e4fc121fd47fdbb2127e28dbffc8dff0242b8e2dea1968e64c68a370408aee9d090b26070e767bdf",
+        "sha1": "cca362c149570e3926aac82be199d66aaf94928a",
+        "provider": "CurseForge",
+        "published": "2026-11-15T19:00:33.883Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "takesapillage-1.0.3-1.20.1",
+        "mod_folder": "takesapillage-1.1.0-1.20.1-forge",
         "mod_ids": [
           "takesapillage"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "f036f0f1e6fe9d9521e91cab5e7dd7218c523ca358c1fe7a94097ba731bffe13e6d12e58c68fb828dbfca23536836c5c0089bf8b731baf785b2ec64ca50af27c",
+        "sha1": "b2ea2b30d21ce869f4896f5e5f1881e0ce9b7139",
+        "provider": "CurseForge",
+        "published": "2026-12-12T05:28:40.2Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Towns-and-Towers-1.12-Fabric+Forge",
@@ -349,7 +544,12 @@
           "t_and_t"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "ed734046c356bb996b628c2e0c47e64ba598c87016591fd77533069de68f27b8bfdcd2173d7d3db97f1981ebb806133c3d1751c330d539ade3d6c37ed2d5598f",
+        "sha1": "5a28ec56457cf1bf154e993cf73dba0428a7921b",
+        "provider": "Modrinth",
+        "published": "2023-12-03T19:18:27.477830Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2-forge",
@@ -360,12 +560,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-forge-mc1.20.1-1.0.2",
+        "mod_folder": "villagesandpillages-forge-2.0.1+mc1.20.1",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "6ea5afd31f5aeb0c6b5308f2b2bc6bdf98cdfeb13d7c97edb6895da1c19e9d594287f885e143a7e0e9583ef1a5d8e59b128bc8d619cf4d65e76d4cab9f566455",
+        "sha1": "87ab594b0df578c112a8aa913634867778f6135c",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:45:37.568936Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar-YUNG 的沼泽小屋优化",
@@ -373,7 +578,12 @@
           "betterwitchhuts"
         ],
         "metadata": "META-INF/mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c17d5b07ecf44aa4539bd7af37882a63ab73ec10dd2c9675ed715e7c1f0ee73ee9d9c32bfddfb67f8f3c6f8b753cb965119e31e64926ea6d50ef33f881fc61f1",
+        "sha1": "71fee574f920c6b05004f100ba07e9b8d5844169",
+        "provider": "Modrinth",
+        "published": "2023-09-26T04:52:32.551824Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -389,12 +599,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[Fabric]ctov-3.6.3",
+        "mod_folder": "[fabric]ctov-1.21.1-3.6.4",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "078e668b24f64b97881f7ec7916e17cab434cbf31a9f6d1b92fba398ccac9c20b2f2468091f3d3105cf5ee212b4a5de785eee6382eb92d2801c46f48d41b2a04",
+        "sha1": "d3bfb6e02c8848485987893c7074d3c8fc2e8662",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:06:27.353977Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-fabric-21.1",
@@ -402,7 +617,12 @@
           "abridged"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "dafde29ac28c33cd103c563d8b60c04b45ec09e2c139e7eb8b5a36543a98b6ee8066e09424bb459672c12eda6329f83a4619263f622a10e928b24ba265b3455f",
+        "sha1": "33edc2dfb122289ec46ba5220483b06a79d71d0e",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:21.833Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "artifacts-fabric-13.2.4.jar-奇异饰品",
@@ -410,15 +630,25 @@
           "artifacts"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9c119bd0b7c3752ede281acf227936306a6b0bd533fdd52c1dd7e1ac296ddfa500ed8f015162c549e4b3cb4394834d9a410e8b693e8b37cebf255ba0d32a5dd9",
+        "sha1": "58c9d21078945dec2d20df05aeacd635be9d3502",
+        "provider": "CurseForge",
+        "published": "2026-09-01T16:01:24.66Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-2.0.0+1.21.1.jar-美化！重织",
+        "mod_folder": "beautify-3.7.6-fabric+1.21.1.jar-美化！重织",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "7cde2fae239c9428941e1460ee99973ce928df299ed47c2a9d419bbed5db4d48c70056a7a1f0d7607db7b5d45803dd726908d40d5e96b15b1aa947fde3aa9882",
+        "sha1": "6059c9dd4749c1a2cf95b3f50a88d3569e5810f1",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:03.062699Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "cherry-villages-1.1.2",
@@ -426,7 +656,12 @@
           "mr_cherry_villages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "dungeons-and-taverns-v4.4.4 [Fabric].jar-地下城与酒馆",
@@ -434,15 +669,25 @@
           "mr_dungeons_andtaverns"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "ceeaaa41bafeb23d54abb498a4291b1905a53b6b3d17d14d892e9fa0d81cd56275c5edfdc999910520547939a17c1884d4553543d5aaafcf2295fb818cadba01",
+        "sha1": "68c6f0dea960ce94f55f1f05d8893623da207be8",
+        "provider": "CurseForge",
+        "published": "2024-09-29T20:16:27.04Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -450,7 +695,12 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.1",
@@ -458,23 +708,38 @@
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1562bf6d760955a3f192995d6f8bdab92bcad9ffb402ea5a13ca914188320f4d53f42fa8277fd96d6e51c7c38810d828a32278676bcdd89edb84879518272158",
+        "sha1": "0e0f9c1c9eb3ac25d7e0ff8f2618ff9df55b464c",
+        "provider": "Modrinth",
+        "published": "2024-11-27T19:53:51.405544Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "letsdo-bakery-fabric-2.1.7.jar-馥郁烘焙",
+        "mod_folder": "letsdo-bakery-fabric-2.1.12.jar-馥郁烘焙",
         "mod_ids": [
           "bakery"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "a0b4d965be722d142d065ff2648ebd25d3368d12c30a7382da419ecec8fc678ee35b7652bd4a415846a262ee4e1991c853ef88ea037638c4f0e539b1a478c7ab",
+        "sha1": "dd43d8eabde00001579650d8b8e37fe51500b6ec",
+        "provider": "Modrinth",
+        "published": "2026-11-22T07:53:26.385618Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "letsdo-brewery-fabric-2.1.11.jar-盛节精酿",
+        "mod_folder": "letsdo-brewery-fabric-2.1.15.jar-盛节精酿",
         "mod_ids": [
           "brewery"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0cb435c5b17565f034fca77332cb24ec8efbcd2e70e8bb331d4eead83a93145e5f07772591d9f449abf13a771701c7b522c5ba03585255bf45c268b0391cc356",
+        "sha1": "1fce0f89a5906980c36dbc63437bb759f13c5619",
+        "provider": "Modrinth",
+        "published": "2026-12-08T07:48:34.744048Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
@@ -482,15 +747,25 @@
           "mr_lukis_grandcapitals"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Philips-Ruins1.21.1-1.9-Fabric",
@@ -507,23 +782,38 @@
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "22378fa8b8ccd2640f303e6dee9d8656c15d90281346d6da67ac7aad6b013a252aea599ec6a58cd5e5a9b598518e343fb442eb0c3e2623cc9d0858c794ada55b",
+        "sha1": "5cd080074996fbb0abdf1549bab5669094e73f69",
+        "provider": "Modrinth",
+        "published": "2026-08-20T01:28:29.052367Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "roadweaver-fabric-2.3.1-1.21.1-hotfix.jar-阡陌交通",
+        "mod_folder": "roadweaver-fabric-2.3.2-1.21.1.jar-阡陌交通",
         "mod_ids": [
           "roadweaver"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "f5566f684fe736d18675692f0009d430c5fcac4591dd171de4981a346488d5dc57a2a9f69d7abec69c3b164ddacf4be19bd466a915e852a585ed7e50c52a3152",
+        "sha1": "b7b28d5dc8baf9f31d0b38ae1df77984afe5af1f",
+        "provider": "Modrinth",
+        "published": "2026-10-17T11:16:00.435998Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "supplementaries-1.21.1-3.9.9-fabric.jar-锦致装饰",
+        "mod_folder": "supplementaries-1.21.1-4.1.9-fabric.jar-锦致装饰",
         "mod_ids": [
           "supplementaries"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1d90450de4b3b54abef4eafcaec57b8b8c0a038ed8dee746db5c4dab445bc3604b334e12bebe5fab8114f10b6b9571fc468312bb57469774b8c01595a95004ac",
+        "sha1": "25626a4da7f5d21087813fa8fccf04e997ad2412",
+        "provider": "Modrinth",
+        "published": "2026-12-26T06:06:53.476988Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "t_and_t-fabric-neoforge-1.13.11",
@@ -531,7 +821,12 @@
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "7464b1556250ceee25b4b531e07f65568c98a9d26f97232c1f6016be63ff243891de8283e072981deb968ea7d8b83bdc1579ee842b6b792446f4c26a43af4b62",
+        "sha1": "8f00e36a11568c0b66bbdf5c0e9ee492e511b303",
+        "provider": "Modrinth",
+        "published": "2026-08-15T20:24:47.131842Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-fabric-1.0.13+mc1.21.1",
@@ -539,7 +834,12 @@
           "takesapillage"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c8b3021a059dcd35f09ee4b01167fd6a6ffa78bab9630762817a5933fd41cf0b991cf962db92dc5d81b707ce20fb2b67078407535d881b9205190694c69e4b33",
+        "sha1": "9e9e018c9fc8b50d3a9dbd365de61a750889796f",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:12:13.825491Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -550,12 +850,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-fabric-2.0.0+mc1.21.1",
+        "mod_folder": "villagesandpillages-fabric-2.0.1+mc1.21.1",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0246bd9529ec4284d07663679507003175f277cbc232eb7cb982e60282136660993cfaf6f867ed1eb4771e85ce916419f60416bc9f5eca12f6c7856f4d3bb166",
+        "sha1": "97c2b47253d97c62fa93c4af57bfa2f38d3857e8",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:33:31.395226Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "YungsBetterWitchHuts-1.21.1-Fabric-4.1.1.jar-YUNG 的沼泽小屋优化",
@@ -563,7 +868,12 @@
           "betterwitchhuts"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "ca6749bd01cd5b623d6f58561a57c2e2a8f769c31e3947fceac22e495f5da5b803d05777c6e3e122da40c4dd49444d58aaface0220b0a3106a5b5e27658b2d9f",
+        "sha1": "52389a853f0b0d7d134147a1be842675e5c67e40",
+        "provider": "Modrinth",
+        "published": "2024-10-14T20:29:23.727655Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -579,12 +889,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[Neoforge]ctov-3.6.3",
+        "mod_folder": "[neoforge]ctov-1.21.1-3.6.4",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "5e8666e25e280d619a1a8c74d35918fcfe9642416bf7c4d546284467d6ba080bd026893e9e4761ce98a1fb8395b2dcfdbdc51412263d069f6db1a3ec76bbfaa8",
+        "sha1": "753b631f6cb258a448ac12b858e9a1cacbfefb6b",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:08:25.407711Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-neoforge-21.1",
@@ -592,7 +907,12 @@
           "abridged"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "5bf522ff49f52871ab340dad27c404da91e0aa83fc03e3efb06f8f587f7c74cf8f91a4c57d987275b6cd303420fa363f7ebd11d656911b49554a1bf114455336",
+        "sha1": "980c3bb14c537ed5e00ec106bfbd01fcc7e9bfdd",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:23.157Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "artifacts-neoforge-13.2.5.jar-奇异饰品",
@@ -600,39 +920,64 @@
           "artifacts"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9079bc8a22c237881b22b38027bbab2a8a2e685a1f49c1e1e0e5796f3e0a5509a130d73753c7b2980f12e4f00845f8e8c967ee969f1eadcd52139c2780afe09d",
+        "sha1": "fb6cd3be2d034dde369ffd7558c95c6daa44189e",
+        "provider": "CurseForge",
+        "published": "2026-09-02T11:15:26.817Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-neoforge-1.21.1-2.0.2.jar-美化！",
+        "mod_folder": "beautify-3.7.6-neoforge-1.21.1.jar-美化！",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "dd37daf0a2e6db09b7303e17765d410507dac3b365289caf5fcbcff87114b3e4860af344c47a5eaa06c11271c692d3da0fbe54dde61ff626a71be044909966a5",
+        "sha1": "72ece2fe9e7cbf3ef66dd856891bb95d22a1fd7e",
+        "provider": "CurseForge",
+        "published": "2026-12-23T04:36:37.43Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "cherry-villages-1.1.2.jar",
+        "mod_folder": "cherry-villages-1.1.2",
         "mod_ids": [
           "mr_cherry_villages"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-v4.4.4 [NeoForge].jar-地下城与酒馆",
+        "mod_folder": "dungeons-and-taverns-v4.4.4.jar-地下城与酒馆",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "83069dc336bcc212059f753923373d9522aa5953bf4b4fe2a8cfa666b4e28d2d017daa66c4b35e315c3be8d1ad60c2872879dd47cc1f47665ebbfd102da76976",
+        "sha1": "249a5bdd0e8622b8a11f88758e6f5fd5fda036a3",
+        "provider": "Modrinth",
+        "published": "2024-09-29T19:53:08.688601Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -640,7 +985,12 @@
           "formationsoverworld"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.1",
@@ -648,23 +998,38 @@
           "mr_katters_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1562bf6d760955a3f192995d6f8bdab92bcad9ffb402ea5a13ca914188320f4d53f42fa8277fd96d6e51c7c38810d828a32278676bcdd89edb84879518272158",
+        "sha1": "0e0f9c1c9eb3ac25d7e0ff8f2618ff9df55b464c",
+        "provider": "Modrinth",
+        "published": "2024-11-27T19:53:51.405544Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "letsdo-bakery-neoforge-2.1.11.jar-馥郁烘焙",
+        "mod_folder": "letsdo-bakery-neoforge-2.1.12.jar-馥郁烘焙",
         "mod_ids": [
           "bakery"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "fbf6ddf6057378063fa8067c50d9dfbc4834bafa373fd1a7ff706d6932e16ed5c922f559f2fc4e3f783e2305dbd76e75d01abfa5e87bd550a4f5e20a3b879227",
+        "sha1": "6eb1920c3d5ee018a344a0fa8595768cd2314078",
+        "provider": "Modrinth",
+        "published": "2026-11-22T07:53:19.986066Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "letsdo-brewery-neoforge-2.1.13.jar-盛节精酿",
+        "mod_folder": "letsdo-brewery-neoforge-2.1.15.jar-盛节精酿",
         "mod_ids": [
           "brewery"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1a3bc29595084aa77dbca274f944cf80ffb07bf3a858278b290f5afb256375e74af7844c0fafd4a1cae191cda7de1dc1cdbdb4a4e86a88c659e5bbc2bb943858",
+        "sha1": "6803e920e04516e4059b25fe0b07e64fe339a459",
+        "provider": "Modrinth",
+        "published": "2026-12-08T07:48:41.953161Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
@@ -672,15 +1037,25 @@
           "mr_lukis_grandcapitals"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.2",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Philips-Ruins1.21.1-2.0-NeoForge",
@@ -688,7 +1063,12 @@
           "philipsruins"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e18119706fe065ccf571abc5d3f0e2badc95e26cee0ba5641aa88a67c2238ce2fd589459969a7691ae246658c601d7d35cc87562cc7b40b345965cbdd23fe2c6",
+        "sha1": "9f7d66f2cd75bef6692f5a433e7606d0d77251fc",
+        "provider": "Modrinth",
+        "published": "2025-01-06T01:34:16.125759Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.5.22+1.21.1-neoforge",
@@ -696,23 +1076,38 @@
           "repurposed_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "cb6d22bc8d426aefda37ba63dcd0346db342157500e86782ebf142d09cc81970d4745b81b760a639e5734f91d9f3275d6430d4a8c54dfd8256e732ea682e8bd2",
+        "sha1": "a64f6b2d331d5c3a5feefcd18d23f4585a42b097",
+        "provider": "Modrinth",
+        "published": "2026-08-20T01:30:28.438921Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "roadweaver-neoforge-2.3.1-1.21.1-hotfix",
+        "mod_folder": "roadweaver-neoforge-2.3.2-1.21.1",
         "mod_ids": [
           "roadweaver"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "b2cd8afcdb30c17bf43c67c5b844f162bf277447739a37ab3a5046c695627da72216d396f7cfe1aeb938cd2b5626ffbd0be3dc039d58af9ce4133457b8aaa557",
+        "sha1": "8e45f6a407fbe0926fbad41510b876293e0e06ec",
+        "provider": "Modrinth",
+        "published": "2026-10-17T11:16:26.497198Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "supplementaries-1.21.1-3.9.9-neoforge.jar-锦致装饰",
+        "mod_folder": "supplementaries-1.21.1-4.1.9-neoforge.jar-锦致装饰",
         "mod_ids": [
           "supplementaries"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "27e3c0b09c0bad36839a7c8be73cf3836caf8c2fd9ec8a937cdce091cf6d39352efe88f7f10c8096471ad69698720649f978fe29ad9d37cf5d3759e0e98717a5",
+        "sha1": "7a0eb451f03bf61cea8b35b2b206cce3969e3f8d",
+        "provider": "Modrinth",
+        "published": "2026-12-26T06:06:53.477749Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "t_and_t-fabric-neoforge-1.13.11",
@@ -720,15 +1115,25 @@
           "t_and_t"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "7464b1556250ceee25b4b531e07f65568c98a9d26f97232c1f6016be63ff243891de8283e072981deb968ea7d8b83bdc1579ee842b6b792446f4c26a43af4b62",
+        "sha1": "8f00e36a11568c0b66bbdf5c0e9ee492e511b303",
+        "provider": "Modrinth",
+        "published": "2026-08-15T20:24:47.131842Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "takesapillage-neoforge-1.0.12+mc1.21.1",
+        "mod_folder": "takesapillage-neoforge-1.0.13+mc1.21.1",
         "mod_ids": [
           "takesapillage"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e121f741a8f6e6f3b76fcb7abb08076a48c44e6b566e4b95096615139af6a56dbfeb0b4a49a55e0a1f4d8bb40f78c4ac9fa7408996f4bcedef3d94f5ebb9dbbe",
+        "sha1": "af7f49a9856baf944a297c1f88a201ff3b31756a",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:20:02.815031Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -739,12 +1144,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-neoforge-2.0.0+mc1.21.1",
+        "mod_folder": "villagesandpillages-neoforge-2.0.1+mc1.21.1",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "bed86828f08e9b53bfccbec489e3979a64951196e8dd6dd64c0376e5eceaf4733afe5ca0b9d2401a3db01fa04bbc712bd2a390a50cb9390dadaff11717ed84e2",
+        "sha1": "92db7e041fd9bde6f3132f662c4f8723f13e99e3",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:38:58.537179Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar-YUNG 的沼泽小屋优化",
@@ -752,7 +1162,12 @@
           "betterwitchhuts"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9baa8a1f36a2a36efc3df58ab9347fd9f326b551ad78e3f600ed9d68862c619752ac0770804807efb15a46fcb4d9f6e2baf6a11f622d3ebb6c865662f6c7bcfd",
+        "sha1": "bbf6c91f4a2829c58bc024eaaab821986bc93de6",
+        "provider": "Modrinth",
+        "published": "2024-10-14T20:29:19.767506Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -773,15 +1188,90 @@
           "ctov"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "80706db447d0713f112d7690c5c5ffe64065c760708f3ea4fe542101580acea26e8cc9f5295f458219bb2fc77a92177651a1d65a16b675127e550369dd51435d",
+        "sha1": "6aad41978d561c9e766ae38013b916164473a60a",
+        "provider": "Modrinth",
+        "published": "2026-03-06T10:33:58.777262Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-3.0.0+1.21.11.jar-美化！重织",
+        "mod_folder": "abridged-2.0.1-fabric-1.21.11",
+        "mod_ids": [
+          "abridged"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "0623ad08c7a77628a52a3004014900b43d364b4470763006a1425a864abd9465d41bab36b56bc87b081312f7c758482e9ec0505d6268c78e190e761588367882",
+        "sha1": "5483026a0d825b91d24d20c209a7aa03e5b3d17a",
+        "provider": "CurseForge",
+        "published": "2026-03-09T00:56:48.737Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "artifacts-fabric-14.0.3",
+        "mod_ids": [
+          "artifacts"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "d95c3ae4eb2a5039484352a74bf75126217a2f5ce5aa5905545473ef025ea914abebb57319342583439d0f2d5191470289d15ff7395d300f0efd7a72ee6ed3a0",
+        "sha1": "2ae80c87ba0d6d559e3e13b3c7a78fc6813d7c97",
+        "provider": "Modrinth",
+        "published": "2026-04-26T13:21:02.224772Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "beautify-3.7.6-fabric+1.21.11.jar-美化！重织",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e2effe4e05f28a204edc669b867516435a990fb74d3d5e5b4ec76936590cb0a2f44bcaa0a4bc0121948136824fd8798160b2f9925f50668ab93ded87fb1294c2",
+        "sha1": "67740e215541948839fb868d25407d488122ae2f",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:13.014168Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "dungeons-and-taverns-v5.1.0 [Fabric]",
+        "mod_ids": [
+          "mr_dungeons_andtaverns"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "fee86a3aca2bbb97f7c45926c1e6c1a5366f6f15242133bfe1a1f55bba8ef0f63dea092da1f61bfebd1ae448a05c2ba94ba61a349aa4ab61d990020d6a855154",
+        "sha1": "09cca41971985fb9e137186bee6f4e23ec42a8f0",
+        "provider": "CurseForge",
+        "published": "2025-12-11T14:14:06.797Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "Explorify-v1.6.6.mod",
+        "mod_ids": [
+          "explorify"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -789,7 +1279,12 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.3.1",
@@ -797,7 +1292,12 @@
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "548e7932aa2428d11c4bc00dd75367f4088a11bd025e39d73933774bbd1b17929b9bc4df91b28d1bf7cde312e9c69d820473b8bbaa54392a8f8bdfcf10396dca",
+        "sha1": "97df8a9af4186fb698bfe009d3b3f4b6ed39726c",
+        "provider": "Modrinth",
+        "published": "2025-12-09T18:18:59.012799Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
@@ -805,15 +1305,25 @@
           "mr_lukis_grandcapitals"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.6.2+1.21.11-fabric.jar-结构变体",
@@ -821,7 +1331,12 @@
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "b535e4247dfb71dec709ff021c2a40fad10c34c22a2950ee24b772d1841188f27f671050de88048684871cdfba84855ca7f65374768ba3b36ab8863c9b0697bc",
+        "sha1": "dc88e4bea42a5e007eb5c2d0107271a43f1db363",
+        "provider": "Modrinth",
+        "published": "2026-04-13T23:19:55.793468Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "roadweaver-fabric-2.2.0-1.21.11.jar-阡陌交通",
@@ -837,7 +1352,12 @@
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e0f743b746e78b271bca04c8684408eeb8e4a8570dccc4eebabc62a774c8404569963090f04056bb0f25bb39116a1b8ee47840dfd75a1c415ac5dfb41678b6c9",
+        "sha1": "8e3bfd88661311dcdde93b5bcb03ce919ad4ef1c",
+        "provider": "CurseForge",
+        "published": "2026-03-24T18:58:29.047Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-fabric-1.0.13+mc1.21.11",
@@ -845,7 +1365,12 @@
           "takesapillage"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "81a2a7efc7332b97ff866cd3bc85cd15c5047f604611afacf1e672dee15de42ecade547304eb9dae7d30e5d5346b4233f197fa0ee09b28ebf5445c5c79a13af7",
+        "sha1": "b87f24d4f0a9e900be3e87335528ea869b8d342d",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:17:20.460833Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -856,12 +1381,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-fabric-2.0.0+mc1.21.11",
+        "mod_folder": "villagesandpillages-fabric-2.0.1+mc1.21.11",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "23f6016dd3fe6fefb773657cef745816192b63453a49659cb5693aff9c6da3333079a4d6c5d997be5a1412456862b96d2af133b1089981311ee39eba216ce520",
+        "sha1": "7765dbe6f3dea2b2c02c82e980c70a11726cb5c7",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:36:15.328487Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -882,15 +1412,77 @@
           "ctov"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "f9843028b71c148441ebfa3f561069d805bd222da851d52c6605d2417d7c8072592e08b50cf8bc8bcc3e7b335c9e41817a2b7b9b786ff960ec0739836b081509",
+        "sha1": "f21535c8fb9ff74d23ed77a2f42da2690f841be8",
+        "provider": "Modrinth",
+        "published": "2026-03-06T10:37:37.639673Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify+1.21.11-1.8.0.jar-美化！（NeoForge）",
+        "mod_folder": "artifacts-neoforge-14.0.2",
+        "mod_ids": [
+          "artifacts"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "bdf825de6151c8e3492405b16952d7da0b65c0913ede218db0a7d86fc56bf81677407f79f202082f063c780eadbb7be6e6074e61babc8cdb955c78fa306cc2f2",
+        "sha1": "cdcd5e491f9bf70dc7e7315d5212fc3db607449c",
+        "provider": "CurseForge",
+        "published": "2026-04-18T12:25:03.49Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "beautify-3.7.6-neoforge+1.21.11.jar-美化！（NeoForge）",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e0caa93614667312d12a929974dc8be4c6d2134059049e22eec70e53122c4d5a590c8f232bedf06669503c89be2ab3084e370664e95d26f54b1e3f543f472c7f",
+        "sha1": "81a5ae43b4284c85b45aae6a17a2569f0aea8661",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:36:45.895121Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "dungeons-and-taverns-v5.1.0 [NeoForge]",
+        "mod_ids": [
+          "mr_dungeons_andtaverns"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "f0466eaaad376f9ceb692886e2ec34c0acc36c2a649d3fff9b3116467b4bb70548cc29c8d09d8804e3ddaf7666f755b6a6d6d05800ae89cebe9e9858b71634ab",
+        "sha1": "22c5bb582a4b1cc208049f2783e46d915a348598",
+        "provider": "CurseForge",
+        "published": "2025-12-11T14:15:48.213Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "Explorify-v1.6.6.mod",
+        "mod_ids": [
+          "explorify"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -898,7 +1490,12 @@
           "formationsoverworld"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.3.1",
@@ -906,7 +1503,12 @@
           "mr_katters_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "548e7932aa2428d11c4bc00dd75367f4088a11bd025e39d73933774bbd1b17929b9bc4df91b28d1bf7cde312e9c69d820473b8bbaa54392a8f8bdfcf10396dca",
+        "sha1": "97df8a9af4186fb698bfe009d3b3f4b6ed39726c",
+        "provider": "Modrinth",
+        "published": "2025-12-09T18:18:59.012799Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "lukis-grand-capitals-1.1.3",
@@ -914,15 +1516,25 @@
           "mr_lukis_grandcapitals"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1f0ae12b245294a664a875bfbf1bf32d0af5814ea600d31059bccdcd747d1fab8ccef53c49e688d860592483cf464de7fa701bb40761d9941559e8da2b79e0e4",
+        "sha1": "a07986ac59268f1343737b81acd24ad34e5371ca",
+        "provider": "CurseForge",
+        "published": "2026-01-13T23:09:16.493Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.6.1+1.21.11-neoforge.jar-结构变体",
@@ -930,7 +1542,12 @@
           "repurposed_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "fe7ed4d7bb4aa80ee3300cad483072bdf028ebf5b06e0f4be1bcc8d189e1883522059b158b60036983c5e546c536c4003a601717d8fee2b787081d8154f48575",
+        "sha1": "d90c1f9607f4981b2f6dabf6985da3f8a2c1311f",
+        "provider": "Modrinth",
+        "published": "2026-02-22T14:44:15.858014Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "roadweaver-neoforge-2.2.0-1.21.11.jar-阡陌交通",
@@ -946,7 +1563,12 @@
           "t_and_t"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e0f743b746e78b271bca04c8684408eeb8e4a8570dccc4eebabc62a774c8404569963090f04056bb0f25bb39116a1b8ee47840dfd75a1c415ac5dfb41678b6c9",
+        "sha1": "8e3bfd88661311dcdde93b5bcb03ce919ad4ef1c",
+        "provider": "CurseForge",
+        "published": "2026-03-24T18:58:29.047Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-neoforge-1.0.13+mc1.21.11",
@@ -954,7 +1576,12 @@
           "takesapillage"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "81620c891d4ce32ec4fd77d811fd19f5361e2ba890efe2e00204fc4b769e6a70a9c2fbafb3d373d4be01d7ac67301b5972d446304f9edb78f734b9b3e5b9a6a8",
+        "sha1": "c0ad029ef17b6f89363933b082356a8371b67417",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:26:51.687908Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -965,12 +1592,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-neoforge-2.0.0+mc1.21.11",
+        "mod_folder": "villagesandpillages-neoforge-2.0.1+mc1.21.11",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c8e67b5274763cd951a099d5cfec7bb96a87bb0e126f0b273df4b58914a12ebee4835cae68f4e46af7921a86080fa54073557039ad9e6ae45b783b8f1a7faa9b",
+        "sha1": "f9ebab7ac420db314b50267152ca2ef8c2f84cd5",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:42:31.966481Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -986,12 +1618,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[fabric]ctov-26-4.0.0",
+        "mod_folder": "[fabric]ctov-26-4.0.1",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "da96392b7a7352525cfd6842a5732adcd04fcad0d658b60b5fd68e41dc3d1b918ade94cd9f74536c79297d2b037dc26cbb704600c557a380907a8dbb8056a32d",
+        "sha1": "446d01793796f507b629dac81ea76ffaafcb0c5a",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:20:07.923119Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-fabric-26.1",
@@ -999,15 +1636,51 @@
           "abridged"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "469028f596975baf6d7a81d84751742b1876fdae13617860525c5328e18a538c571162b222dc18603d34a71b33da59ff3c19b52d769b5fde929cb037593e3916",
+        "sha1": "dbac0aab03badfbdd7d84e3fd9450dc2c11aa074",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:24.367Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-fabric-2.0.0+26.2.jar-美化！重织",
+        "mod_folder": "artifacts-fabric-15.1.3",
+        "mod_ids": [
+          "artifacts"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "6c37eb01d01ab472c079b060922310933a99b4f5d7a2e20970f7d0ecc13cef0650920c857c185356e0a942c56dc6ec2305afd5e6cc534153550ea470a57195a2",
+        "sha1": "34787731f68022c862035033c3389e88e4cd25d8",
+        "provider": "CurseForge",
+        "published": "2026-09-05T13:22:03.243Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "beautify-3.7.6-fabric+26.1.2.jar-美化！重织",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c039800df6ff461f148f60f493d341706dc8a6c7b2c671bca479034dc60476abdf3b9b01e633b38d59eea5ccbbb0a2c4e342f78f9b695285b32a5ca0a082f36e",
+        "sha1": "2c525ccf7bac30ed32efc55f736a7ef2151d52ff",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:17.182206Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "dungeons-and-taverns-5.2.0 [Fabric].jar-地下城与酒馆",
@@ -1015,15 +1688,25 @@
           "mr_dungeons_andtaverns"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "fc189a68b4953d3d333b07b8bfa53fe949958c479ac1f0e28b30861d2311d8875368e52d910e03a8701f38d4415becbdd5e58ea5ea8af818e74eee6cba1ca040",
+        "sha1": "b901b257006c93b839b3ed0893e45f6bdb6f7abd",
+        "provider": "CurseForge",
+        "published": "2026-03-26T12:54:39.567Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1031,7 +1714,12 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.4",
@@ -1039,23 +1727,38 @@
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "a58cafca6ed92a755126e25bb096bbeee0f0d67610450dbbb7d3d69de53e4538945750495c39fde7a28db930258218ebf07f93886eae33b517c1b069f97e6b86",
+        "sha1": "ae94e0cfff948362330a50a171ce447796491e91",
+        "provider": "Modrinth",
+        "published": "2026-04-01T01:44:15.351335Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "repurposed_structures-7.7.6+26.1-fabric.jar-结构变体",
+        "mod_folder": "repurposed_structures-7.7.4+26.1-fabric.jar-结构变体",
         "mod_ids": [
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "b43b89bf22ad2c4e0bedc1f86b3aba2eee59f18a91725b34a18f7ec61c0b2f23cd137295c2a97596380ca1e094bd52ae14af41a2ae76327b897e8a8b77d99109",
+        "sha1": "9c73f557eebf77502d86447fbf75f4c1192f3934",
+        "provider": "CurseForge",
+        "published": "2026-04-23T11:19:21.813Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "t_and_t-fabric-neoforge-1.13.11",
@@ -1063,7 +1766,25 @@
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e318ec6ea4c15b456c188fdaec3447b8ae875efa21961be5fc365a50aacf4bd7b6b939950a48707a20764a78c42eea37e19052e3cc55c843e147dfb788c2e959",
+        "sha1": "4cd47ac4de700ff8dc4d5c0cbfe9d2bf1535a92a",
+        "provider": "Modrinth",
+        "published": "2026-04-06T18:55:24.104421Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "takesapillage-fabric-1.0.13+mc26.1.2",
+        "mod_ids": [
+          "takesapillage"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "5cfe07309fb8cf8660cbc0c178c3bd8c9dc72d1e2bb16035c1a14d036b4eb23e43c2c712ca5f0b9e4c47d1196731ccd04619d4fed9a086158d24386be86bae12",
+        "sha1": "60d2d96aa723c85ea62a421e75f26a7d2f0e1499",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:17:06.115240Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -1072,6 +1793,32 @@
         ],
         "metadata": "fabric.mod.json",
         "status": "confirmed"
+      },
+      {
+        "mod_folder": "villagesandpillages-fabric-2.0.1+mc26.1.2",
+        "mod_ids": [
+          "villagesandpillages"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "10b0a904f2b92f39907eb5d21df64cdb2663059f2dbf7f6863d7387b49729be37f553fe8c0f2300d14a83989b7b1a1a77f98c93dd922a389dedef8ede608a42c",
+        "sha1": "33203e5c97093f0664f080d793c6034529a495cb",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:36:42.386775Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "YungsBetterWitchHuts-26.1.2-Fabric-5.1.1",
+        "mod_ids": [
+          "betterwitchhuts"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "1614f63e6c50fd718b73eea07008d04f5b473c38761aa8abbee34f4f052f2802cb582d885eb3218d796c995d8b95273cc00530053e0122c4a9964a465c958fe5",
+        "sha1": "ed29eda040c36e5f54ff4df1b31a9b78a379b8c9",
+        "provider": "Modrinth",
+        "published": "2026-09-10T13:48:56.476204Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -1087,12 +1834,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[Neoforge]ctov-26-4.0.0",
+        "mod_folder": "[Neoforge]ctov-26-1-4.0.1",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "fe1fb2d2dca927a81451c11d2c04f4205f53551ad586327cad894b97de71b78b0dbe15364e5fbdafc5a11f89dad16fcb6e7c8defac996d72db91acd882f2e278",
+        "sha1": "6b383a70808bd876040a7c6426adb82d4dd59a8e",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:18:57.681438Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-neoforge-26.1",
@@ -1100,15 +1852,51 @@
           "abridged"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c2a516f949b6854ce9620cc69516ed6157ca7b5eb2044988c3d007e4d83e72026eaa698fcf3923fea2bce27b4ecf33798832ffa9f3dd352a821c3c729419d27e",
+        "sha1": "732ed2d3cb473c5277bbce249b9c1888ee341a47",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:25.527Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-neoforge+26.1.2-2.0.0.jar-美化！（NeoForge）",
+        "mod_folder": "artifacts-neoforge-15.1.3",
+        "mod_ids": [
+          "artifacts"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "536d77fbb8b83fcd3002d886b37fb26cc873fa0fd6098163e0502ffd28f188d162bbdb75157f4d85f81b6c58ca339aaba8092a9b11be9fc25457aef22d1a204e",
+        "sha1": "efef666f3cde19c755b044873eb30d961748d7a9",
+        "provider": "CurseForge",
+        "published": "2026-09-05T13:22:51.073Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "beautify-3.7.6-neoforge-26.1.2.jar-美化！（NeoForge）",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "908dea8fd0b913ec4d75811e2829404b7c86ccefb37e5555c9f95528c572ef239674d282d697f4e929fcd50269934e7d41db36926a72c5dd42d9f4e90456b42a",
+        "sha1": "dfe4fc3631b134513db8db59a22560e00739e5c6",
+        "provider": "CurseForge",
+        "published": "2026-12-23T04:36:48.987Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "dungeons-and-taverns-5.2.0 [NeoForge].jar-地下城与酒馆",
@@ -1116,15 +1904,25 @@
           "mr_dungeons_andtaverns"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "bb4224e7be13f461da72129fdaf6186db6b0a01be4dc41386011d93703d3bc58cc1babf74eb2377a9f849317e08e9f2f5f2e194358b46c055120d0ea95ed9996",
+        "sha1": "823effb1b6a11e8fde56314d1e2ec7a07bbfd4e5",
+        "provider": "CurseForge",
+        "published": "2026-03-26T12:56:27.067Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1132,7 +1930,12 @@
           "formationsoverworld"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "katters-structures-2.4",
@@ -1140,15 +1943,25 @@
           "mr_katters_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "a58cafca6ed92a755126e25bb096bbeee0f0d67610450dbbb7d3d69de53e4538945750495c39fde7a28db930258218ebf07f93886eae33b517c1b069f97e6b86",
+        "sha1": "ae94e0cfff948362330a50a171ce447796491e91",
+        "provider": "Modrinth",
+        "published": "2026-04-01T01:44:15.351335Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.7.4+26.1-neoforge.jar-结构变体",
@@ -1156,7 +1969,12 @@
           "repurposed_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "94b2d4ac202967115aabccc72ce1004031ecd4ba0cf25af3f9c1d12e4bdb1b58d34485d4f0515ba07d4026295b0890e3f37de77734cd5194b1d64a72c156283f",
+        "sha1": "7feab9b2dc216afa6b79eab55051bcebdd7de398",
+        "provider": "CurseForge",
+        "published": "2026-04-23T11:20:02.177Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "t_and_t-fabric-neoforge-1.13.11",
@@ -1164,7 +1982,25 @@
           "t_and_t"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e318ec6ea4c15b456c188fdaec3447b8ae875efa21961be5fc365a50aacf4bd7b6b939950a48707a20764a78c42eea37e19052e3cc55c843e147dfb788c2e959",
+        "sha1": "4cd47ac4de700ff8dc4d5c0cbfe9d2bf1535a92a",
+        "provider": "Modrinth",
+        "published": "2026-04-06T18:55:24.104421Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "takesapillage-neoforge-1.0.13+mc26.1.2",
+        "mod_ids": [
+          "takesapillage"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "116f945a994846d98178015b4b7302fe0b4333c8c29c56af292dde165563e3541771671b6e2568ebe19ee50fe4c3396e9f64c893b25b643a416232e953978660",
+        "sha1": "d2e14d47de23c80eddc4769cf7cb87223ee62eb8",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:26:13.851829Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -1173,6 +2009,32 @@
         ],
         "metadata": "META-INF/neoforge.mods.toml",
         "status": "confirmed"
+      },
+      {
+        "mod_folder": "villagesandpillages-neoforge-2.0.1+mc26.1.2",
+        "mod_ids": [
+          "villagesandpillages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "4b916f71aef21d7cb6421a52f6790bcf0b96ba5b8a3caf70009865504034db3cb97e69c526c5cdc595634de33ea0da55606abd798d9afce013ba41c2b5235dd0",
+        "sha1": "4361295567b3931c4d34e23840eaab90872fd563",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:43:07.513839Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "YungsBetterWitchHuts-26.1.2-NeoForge-5.1.1",
+        "mod_ids": [
+          "betterwitchhuts"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "d018c9b2f7987d78f13b0baa72160ca06933c820b3eeb5085b3423e4b6f61a163e33af820fd2a283302db845ce10192249f82d88fb4e38bec638076d01855e03",
+        "sha1": "2adb43829770e92784981544f25655167f620a6c",
+        "provider": "Modrinth",
+        "published": "2026-09-10T13:49:01.689474Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -1188,12 +2050,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[fabric]ctov-26-2-4.1.0",
+        "mod_folder": "[Fabric]CTOV-26-2-4.1.1",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "2ea5301aacf52bd1d60902699b5e2983a82466f196402dc5b82c08bd8b3e6f56684fd62ffe5e0a57e574494d994fb33856e60935f9af2e8b79faf6fec297004a",
+        "sha1": "5fd53fb90288da991c2d687e1dd3384606b94a6c",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:23:45.274640Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-fabric-26.2",
@@ -1201,31 +2068,64 @@
           "abridged"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "4ea9819f6d6bb97897b5fd8e2e22d29ba65066533d0767b61509a9477fcdf7a35e93301305cb9177fa282369c1250b7eaa154436a2aaa3796c8bb921f96297a2",
+        "sha1": "ff6e08928e9cfda776d6454c3a5a5d0de1cb0991",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:26.853Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-fabric-2.0.0+26.2.jar-美化！重织",
+        "mod_folder": "beautify-3.7.6-fabric+26.2.jar-美化！重织",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "986db0d75eb9375a163b4b95307f0dac00b71add342710c9f5f64a7ef4a82b6c061e1c13b403519526c40dc3f170353a35c90ced3c47aee23b34fab46bb3e874",
+        "sha1": "46f996123167dec60b3f1909b699d58579ab271b",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:23.109804Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-5.3.2",
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "dungeons-and-taverns-5.3.2 [Fabric]",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "af734c31a45cb7c7cc6630d4b258b588aade4ecc6db72d443d5f4d8151ffb2c7b6edfc8fbbe4cdbc6e85d41018bb54661cf9f1dba6226cccf3e18b1de3888703",
+        "sha1": "11d740c9d0b8c5917626531608af79e295521837",
+        "provider": "CurseForge",
+        "published": "2026-08-31T13:48:49.41Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1233,7 +2133,12 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Katters Structures v2.5",
@@ -1241,15 +2146,25 @@
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "daa0da0a2febd9a269f419d9fb2092609584b2f7cb4811dfbecc28e7afd8a32bb98ab7c5252d53c273db5e2bd467484d74a972d322580a4a2c2505325419760a",
+        "sha1": "61de4fb768249c6405b4a67a20415f7d88916539",
+        "provider": "Modrinth",
+        "published": "2026-06-22T21:26:23.867159Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.7.6+26.2-fabric.jar-结构变体",
@@ -1257,7 +2172,12 @@
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0c0c6dd1ed38497f32cbd47202e7f85a06984df510673a8f7edb35a41c367c910595d14b0837fb84f229e346dc9733a98b6b8015e77f100923178fc3d349b6c0",
+        "sha1": "f56b118fd1129f5fd9def4c4b4c63ed974b8ba3c",
+        "provider": "CurseForge",
+        "published": "2026-08-20T01:41:31.247Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "roadweaver-port-fabric-3.0.0-26.2",
@@ -1273,7 +2193,12 @@
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e318ec6ea4c15b456c188fdaec3447b8ae875efa21961be5fc365a50aacf4bd7b6b939950a48707a20764a78c42eea37e19052e3cc55c843e147dfb788c2e959",
+        "sha1": "4cd47ac4de700ff8dc4d5c0cbfe9d2bf1535a92a",
+        "provider": "Modrinth",
+        "published": "2026-04-06T18:55:24.104421Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-fabric-1.0.13+mc26.2",
@@ -1281,7 +2206,12 @@
           "takesapillage"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "6b2a6e7381a2c70d5d11fc9ee08a92de5aeb940cf1cae13e4f3be131c006371f24f34e54ad5a9ad19a1e0e109b1c9061d54df86970a9215f0aabde450d425c1c",
+        "sha1": "ce7053173c9734ed409e5dff27dc0b61abe28049",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:18:51.761577Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -1292,12 +2222,17 @@
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-fabric-2.0.0+mc26.2",
+        "mod_folder": "villagesandpillages-fabric-2.0.1+mc26.2",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "075ebc1362d2efdad77c813926a5deac977971735e8e6b6b0bf34d1f2d498bf13e1ca59cd05dd5747204e064cd5472ab8b400a11df60ca1bf8ba2023c7189a61",
+        "sha1": "8f88369c28b3f43244010d90e69de1ea72fb9e28",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:36:46.868264Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -1313,12 +2248,17 @@
         "errors": []
       },
       {
-        "mod_folder": "[Neoforge]ctov-26-2-4.1.0",
+        "mod_folder": "[neoforge]ctov-26-2-4.1.1-dev-shadow",
         "mod_ids": [
           "ctov"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9cea754565990a5fcd71f2a6377bba03ec85520fa4368a482952d29d6b3679beec06dc8de727ffa16c242db83fb95fc84c549953190345f7474edcc451ae4712",
+        "sha1": "53adacfdbab8236846b35f8abf667d5d1386287e",
+        "provider": "Modrinth",
+        "published": "2026-11-04T16:24:22.589621Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "abridged-2.0.2-neoforge-26.2",
@@ -1326,15 +2266,38 @@
           "abridged"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "32e5f302b1ba0591333079e63594fe54f556b96522585aa80057ae63d3fe4f31fe307067af5443ada9f51a5f322902093388da09b2edb021d8ab9065f6b3680d",
+        "sha1": "60d74a4dd5aeaaed81f30c10fc9a2cf180249b74",
+        "provider": "CurseForge",
+        "published": "2026-06-27T06:45:27.967Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "beautify-neoforge+26.2-2.0.0.jar-美化！（NeoForge）",
+        "mod_folder": "beautify-3.7.6-neoforge+26.2.jar-美化！（NeoForge）",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0aae0e9d360e168295c007c16c8913689cb73f967fd5c38b19a7e11f5b8b91996b87c118178cdb970fedae6f167f18014939037080bb504141c0ef9461c783a3",
+        "sha1": "bb9a3efe9deb0c3fa5000cb09665fb10f957062c",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:36:52.915593Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "dungeons-and-taverns-5.3.2 [NeoForge].jar-地下城与酒馆",
@@ -1342,15 +2305,25 @@
           "mr_dungeons_andtaverns"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "9afd93bedb405941a1213727c7a4015fa19cbff99ce30e2f814b442e255852096902b2a27d4dcd1960f6b4fbe8af8dec8af93d592bc2fe963973deee1b190937",
+        "sha1": "40842829d42249bfdd6e2c8c577d1fc0ad07837a",
+        "provider": "CurseForge",
+        "published": "2026-08-31T13:52:25.27Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Explorify v1.6.5.mod",
+        "mod_folder": "Explorify-v1.6.6.mod",
         "mod_ids": [
           "explorify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1358,7 +2331,12 @@
           "formationsoverworld"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "Katters Structures v2.5",
@@ -1366,15 +2344,25 @@
           "mr_katters_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "daa0da0a2febd9a269f419d9fb2092609584b2f7cb4811dfbecc28e7afd8a32bb98ab7c5252d53c273db5e2bd467484d74a972d322580a4a2c2505325419760a",
+        "sha1": "61de4fb768249c6405b4a67a20415f7d88916539",
+        "provider": "Modrinth",
+        "published": "2026-06-22T21:26:23.867159Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "repurposed_structures-7.7.6+26.2-neoforge.jar-结构变体",
@@ -1382,7 +2370,12 @@
           "repurposed_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "3ae96ec263810091e6e6372b3bcdbb1036dcbe848e16971e97c7f794a1f35ceba08e9a4a629a101848489ee3514e14e3b998cc4ce00d9cf61481ffcc9ae46a08",
+        "sha1": "9120762ea76ea00383458368c108c7cf1ed19989",
+        "provider": "Modrinth",
+        "published": "2026-08-20T01:42:19.999579Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "roadweaver-unofficial-neoforge-3.0.0-26.2",
@@ -1398,7 +2391,25 @@
           "t_and_t"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "e318ec6ea4c15b456c188fdaec3447b8ae875efa21961be5fc365a50aacf4bd7b6b939950a48707a20764a78c42eea37e19052e3cc55c843e147dfb788c2e959",
+        "sha1": "4cd47ac4de700ff8dc4d5c0cbfe9d2bf1535a92a",
+        "provider": "Modrinth",
+        "published": "2026-04-06T18:55:24.104421Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "takesapillage-neoforge-1.0.13+mc26.2",
+        "mod_ids": [
+          "takesapillage"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "06da7a0b58792e1d7df5f4475665332c61e005d78219d036f3165683d845cd6acdf59521126553e1ac90c267d1ee0e2f8508d7f9f5fa4da9b65ff3b0f8198b7e",
+        "sha1": "9385a196393429086619594124017b22da1d5175",
+        "provider": "Modrinth",
+        "published": "2026-09-30T13:07:10.130166Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "trek-B0.6.2",
@@ -1407,6 +2418,19 @@
         ],
         "metadata": "META-INF/neoforge.mods.toml",
         "status": "confirmed"
+      },
+      {
+        "mod_folder": "villagesandpillages-neoforge-2.0.1+mc26.2",
+        "mod_ids": [
+          "villagesandpillages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "33c3de15608ef5088326f40517dd5eaa8399fa737da9aba6eccf19494dc4ce0765f6fb511f4d51ef50895c842b30e7b7bbc83571c6d2369e92e0bfe04009304b",
+        "sha1": "10ab811106d45bd912044553d652bb6e77f59168",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:43:16.972080Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -1422,20 +2446,69 @@
         "errors": []
       },
       {
-        "mod_folder": "beautify-fabric-3.0.0+26.3.jar-美化！重织",
+        "mod_folder": "[fabric]ctov-26-3-4.2.2a",
+        "mod_ids": [
+          "ctov"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "a29e2dc347a3d01beee5809a0e8273052544844c335e7d06165f374fe88e06f7eb38bd6bda1f778d9cebc55b4ac69e05d05ab76513b3c09028df508b6ea6e997",
+        "sha1": "0d91cd2977329af0257c4d7fcc1b7b65b3c51cf0",
+        "provider": "Modrinth",
+        "published": "2026-11-08T03:26:00.240317Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "beautify-3.7.6-fabric+26.3.jar-美化！重织",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "13e4b3f0800fe5fcf3aeab5c79a7584084c55935c69e8f89e12f4c71ee323b0487e83ba1170e7ab34a890dffb6231d750724ba7849519b15c0d9d07c3e8aa23d",
+        "sha1": "1d79c1402fe575de49b5b42142f4a8411cdf116f",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:37:26.550272Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-6.0.2 [Fabric].jar-地下城与酒馆",
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "dungeons-and-taverns-6.2.0-Fabric.jar-地下城与酒馆",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "50026030aad407fac8cb461d3bc334fd53fc938ead4d80d618fa71c8d020c91c66e77649dea2331e977831d0363e6a39cdb734b8d91060364528baf1ecfc9a0a",
+        "sha1": "217ef7708dfb5c32f10021ddde2dd723c1ed2cbe",
+        "provider": "CurseForge",
+        "published": "2026-11-18T18:12:52.643Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "Explorify-v1.6.6.mod",
+        "mod_ids": [
+          "explorify"
+        ],
+        "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1443,39 +2516,64 @@
           "formationsoverworld"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Katters Structures v2.6",
+        "mod_folder": "Katters Structures v2.9",
         "mod_ids": [
           "mr_katters_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c0e9fd325486a9eafafd4ef504b9307548e836bb2ca7cdc5cefb21d2bf1d017343c9bd44df3af28983921e05ad2c1a330b6e70778eb604981e09c4804d750e92",
+        "sha1": "36db7fb36d95e6b8d3c700ff65936064edef46fd",
+        "provider": "Modrinth",
+        "published": "2026-10-19T20:29:06.019525Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "repurposed_structures-7.8.2+26.3-fabric.jar-结构变体",
+        "mod_folder": "repurposed_structures-7.8.6+26.3-fabric.jar-结构变体",
         "mod_ids": [
           "repurposed_structures"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "3174decfbd1f2534619920f45409a6c454513d1d07af504aae1ddbe97f263c96df4c5172da5c22351138e844bb7b2a8b569a3af526b5a856ff11c683af3edf18",
+        "sha1": "f784635ff9c190d8880b5cb0d305579c54723e41",
+        "provider": "Modrinth",
+        "published": "2026-12-12T15:28:03.455851Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "t_and_t-fabric-neoforge-1.13.12",
+        "mod_folder": "t_and_t-fabric-neoforge-1.13.13",
         "mod_ids": [
           "t_and_t"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "bd0469d23a80d1bbbb0a3696b3c1a62f90cc5ad16e4cc58fe9e0e08e7453c3015ff7619b1d429106a034279b46fe909a0962b6dc9e970920f717fc518d9e292d",
+        "sha1": "02e5907b2a2db5337fc84f56f2221ddc77abd74e",
+        "provider": "Modrinth",
+        "published": "2026-10-27T10:07:35.927802Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-fabric-1.0.13+mc26.3",
@@ -1483,15 +2581,33 @@
           "takesapillage"
         ],
         "metadata": "fabric.mod.json",
+        "status": "confirmed",
+        "sha512": "21e27fb02ef6f223906cb0f997923461859ad7521b6fa54363a2e53695bc4b87fa833ba86c598862f071ff3c887f9f311d1e15fb6c3718c7763547dacb49fe18",
+        "sha1": "0aaee87d7fed4a0f3a656c4acc157d4d0b5f757a",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:20:30.135715Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "trek-B0.6.2.1",
+        "mod_ids": [
+          "mr_trek"
+        ],
+        "metadata": "fabric.mod.json",
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-fabric-2.0.0+mc26.3",
+        "mod_folder": "villagesandpillages-fabric-2.0.1+mc26.3",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "fabric.mod.json",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "0587a4ec124369b561edbfe766c18477a2e0b60610f3bf7ed5fdb6c5c47485131e80f28d57eeb3504dbd4d856d622b3e497c0d5823829d13daa3d87d233229dd",
+        "sha1": "4f3316fbf0cdf9d679eb594c5abb982c219f2c3c",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:37:54.604366Z",
+        "metadata_revision": 2
       }
     ]
   },
@@ -1507,20 +2623,56 @@
         "errors": []
       },
       {
-        "mod_folder": "beautify-neoforge+26.3-2.0.0.jar-美化！（NeoForge）",
+        "mod_folder": "beautify-3.7.6-neoforge+26.3.jar-美化！（NeoForge）",
         "mod_ids": [
           "beautify"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "a7680b86776351d05410df7209581270066ebf1fe50f024d9a5964b543637244c2137094a3a23868a26caa85c2b1589efe6151bb3e092fd7833488c5a0d0344a",
+        "sha1": "f9c1c604fe34f0fc59a8e9d897f7920860de6aa2",
+        "provider": "Modrinth",
+        "published": "2026-12-23T04:36:56.240047Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "dungeons-and-taverns-6.0.2 [NeoForge].jar-地下城与酒馆",
+        "mod_folder": "cherry-villages-1.1.2",
+        "mod_ids": [
+          "mr_cherry_villages"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "252f0e8ca1ec8538467d46031cfbc2593edb89ecb02d4150700e82946b03f167611e3dec96f68ca489f750d57719e137fbf1ed9daac815c0bf5f878ce2e5b00a",
+        "sha1": "d9e64f6035d0a44b66e7a6aa7c2d8d8086c485b1",
+        "provider": "Modrinth",
+        "published": "2026-11-28T18:18:38.464591Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "dungeons-and-taverns-6.2.0-NeoForge.jar-地下城与酒馆",
         "mod_ids": [
           "mr_dungeons_andtaverns"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "cb817d2cbd00b86e06bcf34adbf83652eef840295127fc53c04c567b4f9086e102de4acca57281e1ce07a9e6bc3feaffdd30521f9f2191c22136106d763432d6",
+        "sha1": "c8efcbd28b3abe9f13b7ff271d33b93465ee3272",
+        "provider": "CurseForge",
+        "published": "2026-11-18T18:14:13.3Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "Explorify-v1.6.6.mod",
+        "mod_ids": [
+          "explorify"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+        "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+        "provider": "CurseForge",
+        "published": "2026-11-08T12:36:54.07Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "formationsoverworld-1.0.5c-mc1.21+",
@@ -1528,39 +2680,77 @@
           "formationsoverworld"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+        "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+        "provider": "CurseForge",
+        "published": "2026-09-16T18:00:42.877Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "Katters Structures v2.6",
+        "mod_folder": "Katters Structures v2.9",
         "mod_ids": [
           "mr_katters_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c0e9fd325486a9eafafd4ef504b9307548e836bb2ca7cdc5cefb21d2bf1d017343c9bd44df3af28983921e05ad2c1a330b6e70778eb604981e09c4804d750e92",
+        "sha1": "36db7fb36d95e6b8d3c700ff65936064edef46fd",
+        "provider": "Modrinth",
+        "published": "2026-10-19T20:29:06.019525Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.1.3",
+        "mod_folder": "MoogsVoyagerStructures-universal-1.21-5.2.1",
         "mod_ids": [
           "mvs"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+        "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
+        "provider": "Modrinth",
+        "published": "2026-12-09T19:24:50.059961Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "repurposed_structures-7.8.3+26.3-neoforge.jar-结构变体",
+        "mod_folder": "neoforge-ctov-26-3-4.2.2b-dev-shadow",
+        "mod_ids": [
+          "ctov"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "92a16931b952b3fe30a70be8883a520076b867fbd2f98f892c813fc543e9eb46a0522af06106bfbe743ed8be506f16f55aac03c53de27f531ffc7e2ca52ae6ae",
+        "sha1": "1f11005b9b1dd0a7aba1b9c45410262df4fe9787",
+        "provider": "CurseForge",
+        "published": "2026-11-08T11:30:49.12Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "repurposed_structures-7.8.6-26.3-neoforge.jar-结构变体",
         "mod_ids": [
           "repurposed_structures"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "288ac0c169f587730fb104736d4d996d3ee6e632161a32fed5d673aaa0b5187bbf7c360624cf51ae2732bdd809d0e62ca27a7d98772bca7e9e9d00b0c5fbfe0c",
+        "sha1": "ef56f426fa3fb2fa5c14897acdca878a44d232a3",
+        "provider": "CurseForge",
+        "published": "2026-12-12T15:28:57.45Z",
+        "metadata_revision": 2
       },
       {
-        "mod_folder": "t_and_t-fabric-neoforge-1.13.12",
+        "mod_folder": "t_and_t-fabric-neoforge-1.13.13",
         "mod_ids": [
           "t_and_t"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "bd0469d23a80d1bbbb0a3696b3c1a62f90cc5ad16e4cc58fe9e0e08e7453c3015ff7619b1d429106a034279b46fe909a0962b6dc9e970920f717fc518d9e292d",
+        "sha1": "02e5907b2a2db5337fc84f56f2221ddc77abd74e",
+        "provider": "Modrinth",
+        "published": "2026-10-27T10:07:35.927802Z",
+        "metadata_revision": 2
       },
       {
         "mod_folder": "takesapillage-neoforge-1.0.13+mc26.3",
@@ -1568,15 +2758,33 @@
           "takesapillage"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
+        "status": "confirmed",
+        "sha512": "bc50d0ac4edc09fa6a8dfd9ca57c5ae8e7be8f4ab70ca3e275c328bb4312cd4b01bb6552af54caad876a1b9cf64c556b3407c3b65c41424ea538e0c7eecfbc3c",
+        "sha1": "4ad2ee3ee414d9cd2e4f1230fb6aed11c573ad47",
+        "provider": "Modrinth",
+        "published": "2026-11-23T14:28:31.706895Z",
+        "metadata_revision": 2
+      },
+      {
+        "mod_folder": "trek-B0.6.2.1",
+        "mod_ids": [
+          "mr_trek"
+        ],
+        "metadata": "META-INF/neoforge.mods.toml",
         "status": "confirmed"
       },
       {
-        "mod_folder": "villagesandpillages-neoforge-2.0.0+mc26.3",
+        "mod_folder": "villagesandpillages-neoforge-2.0.1+mc26.3",
         "mod_ids": [
           "villagesandpillages"
         ],
         "metadata": "META-INF/neoforge.mods.toml",
-        "status": "confirmed"
+        "status": "confirmed",
+        "sha512": "c10b9d1787e96b937311c0ce49cfb6c4cf909e51f82496b83df2eae88e85b65bc8839173e36a0ae0669f4f168f8e9ba80b968786480be42cb798b59c6e99283a",
+        "sha1": "731e8a1442efeb36274f60930180908e3a324e71",
+        "provider": "Modrinth",
+        "published": "2026-12-20T12:44:14.238175Z",
+        "metadata_revision": 2
       }
     ]
   }

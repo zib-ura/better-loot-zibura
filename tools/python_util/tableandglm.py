@@ -57,6 +57,11 @@ def create_datapack_clear_entries(
         "modifiersToRemove"
     )
 
+    blueprint_modifiers = extract_js_string_list(
+        constants_dir / "blueprintModifiersToRemove.js",
+        "blueprintModifiersToRemove",
+    )
+
     recipes_to_remove = extract_js_string_list(
         recipes_js_path,
         "recipesToRemove"
@@ -91,6 +96,14 @@ def create_datapack_clear_entries(
         target_path.parent.mkdir(parents=True, exist_ok=True)
         with open(target_path, "w", encoding="utf-8") as f:
             f.write(EMPTY_JSON_CONTENT)
+
+    # Blueprint uses its own directory, independent of Forge GLMs.
+    for entry in blueprint_modifiers:
+        namespace, path = entry.split(":", 1)
+        root = output_resolver(namespace) if output_resolver else output_data_dir
+        target_path = root / namespace / "modifiers" / "loot_tables" / f"{path}.json"
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        target_path.write_text(EMPTY_JSON_CONTENT, encoding="utf-8")
 
     # Recipes
     for entry in recipes_to_remove:
@@ -132,4 +145,5 @@ def create_datapack_clear_entries(
         print(f"   - Loader: {loader}")
     print(f"   - Loot Tables cleared: {len(tables_to_clear)} entries")
     print(f"   - Loot Modifiers cleared: {len(modifiers_to_remove)} entries")
+    print(f"   - Blueprint loot modifier overrides: {len(blueprint_modifiers)} entries")
     print(f"   - Recipes replaced (bedrock -> bedrock): {len(recipes_to_remove)} entries")

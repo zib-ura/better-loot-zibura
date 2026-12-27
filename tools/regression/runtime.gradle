@@ -1,0 +1,24 @@
+allprojects {
+    afterEvaluate {
+        def work = file(System.getProperty('blz.test.dir'))
+        def tests = file('../../tools/regression/runtime')
+        def output = new File(work, 'runtime-classes')
+        def cp = sourceSets.main.output.classesDirs + configurations.runtimeClasspath
+        def compile = tasks.register('compileBlzRegression', JavaCompile) {
+            dependsOn tasks.named('compileJava')
+            source fileTree(tests) { include '*.java' }
+            classpath = cp
+            destinationDirectory = output
+            options.encoding = 'UTF-8'
+            options.compilerArgs.add('-proc:none')
+        }
+        tasks.register('blzRegression', JavaExec) {
+            dependsOn compile
+            workingDir = work
+            classpath = files(output) + cp
+            mainClass = 'RuntimeCheck'
+            enableAssertions = true
+            args project.property('minecraft_version'), System.getProperty('blz.expected')
+        }
+    }
+}

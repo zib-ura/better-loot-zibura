@@ -5,6 +5,7 @@
 | 工作 | 参考 |
 | --- | --- |
 | 设计战利品、编写 JS | [战利品指南](JS_LOOT_GUIDE.md) |
+| 按模组 ID 更新结构资源、配置双下载源、恢复备份 | [结构模组更新指南](STRUCTURE_UPDATE.md) |
 | 检查配方、容器和测试包 | [合成指南](CRAFTING_GUIDE.md) |
 | 处理被替换或失效的物品 | [OEI 兼容检查](OEI_MIGRATION.md) |
 | 迁移版本、核对编译与实测 | [版本审计](VERSION_AUDIT.md) |

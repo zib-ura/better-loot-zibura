@@ -383,6 +383,10 @@ def list_structure_mod_ids():
 def main():
     # Inventory mode also works when projects/ has not been created yet.
     import sys
+    if sys.argv[1:2] == ["publish"]:
+        import publish
+        sys.argv.pop(1)
+        return publish.main()
     if "--list-mod-ids" in sys.argv:
         list_structure_mod_ids()
         return

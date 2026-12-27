@@ -8,6 +8,9 @@ def read_mod_ids(mod_root: Path, loader: str):
     candidates = []
     if loader == 'fabric':
         candidates = [('fabric.mod.json', 'fabric'), ('META-INF/mods.toml', 'toml'), ('META-INF/neoforge.mods.toml', 'toml')]
+    elif loader == 'forge':
+        # Universal packages can declare both Forge and NeoForge.
+        candidates = [('META-INF/mods.toml', 'toml'), ('META-INF/neoforge.mods.toml', 'toml'), ('fabric.mod.json', 'fabric')]
     else:
         candidates = [('META-INF/neoforge.mods.toml', 'toml'), ('META-INF/mods.toml', 'toml'), ('fabric.mod.json', 'fabric')]
     candidates.append(('mcmod.info', 'legacy'))
