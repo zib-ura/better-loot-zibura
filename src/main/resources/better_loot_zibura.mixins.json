@@ -1,10 +1,11 @@
 {
 	"required": true,
 	"package": "com.zibura.better_loot_zibura.mixin",
-	"compatibilityLevel": "JAVA_21",
+	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"ConversionBucketMixin",
-		"RecipeManagerMixin"
+		"ReloadableRegistriesMixin",
+		"VanillaResourcePackProviderMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
