@@ -5,24 +5,21 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
-import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.GroupDTO;
 import com.zibura.better_loot_zibura.loot.model.AllLevelModel.ItemDTO;
 import com.zibura.better_loot_zibura.loot.unification.ItemUnificationSolver;
+import com.zibura.better_loot_zibura.loot.condition.SynchronizedSlotCondition;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.*;
 import net.minecraft.world.level.storage.loot.functions.*;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -36,10 +33,42 @@ public final class InjectFinalPools {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final double COMMON_MULTIPLIER = 100000.0;
 
+
     private InjectFinalPools() {}
 
 
+    private record CountRange(int min, int max) {
+        static final CountRange DEFAULT = new CountRange(1, 1);
+
+        // Only explicit bounds can invalidate a declaration. Inherited bounds yield.
+        CountRange resolve(Integer lower, Integer upper) {
+            if ((lower != null && lower < 0) || (upper != null && upper < 0)
+                    || (lower != null && upper != null && lower > upper)) {
+                return null;
+            }
+            if (lower == null && upper == null) return this;
+            int resolvedMin = lower != null ? lower : min;
+            int resolvedMax = upper != null ? upper : max;
+            if (resolvedMin > resolvedMax) {
+                if (upper == null) resolvedMax = resolvedMin;
+                else resolvedMin = Math.min(1, resolvedMax);
+            }
+            return new CountRange(resolvedMin, resolvedMax);
+        }
+    }
+
     public static LootPool buildLootPool(
+            List<GroupDTO> configList,
+            int minRolls,
+            int maxRolls,
+            JsonObject conditionJson,
+            HolderLookup.Provider registries
+    ) {
+        return buildLootPool("<unknown>", configList, minRolls, maxRolls, conditionJson, registries);
+    }
+
+    static LootPool buildLootPool(
+            String tableId,
             List<GroupDTO> configList,
             int minRolls,
             int maxRolls,
@@ -52,6 +81,12 @@ public final class InjectFinalPools {
         for (GroupDTO group : configList) {
             // Explicit zero/negative weight disables the whole group.
             if (group.groupWeight <= 0.0) continue;
+            CountRange groupCount = CountRange.DEFAULT.resolve(group.min, group.max);
+            if (groupCount == null) {
+                LOGGER.error("Skipping invalid group: table={}, group={}, min={}, max={} (expected 0 <= min <= max)",
+                        tableId, group.groupName, group.min, group.max);
+                continue;
+            }
             GroupDTO cleanGroup = new GroupDTO();
             cleanGroup.groupName = group.groupName != null ? group.groupName : "default";
             cleanGroup.groupWeight = group.groupWeight;
@@ -70,26 +105,38 @@ public final class InjectFinalPools {
             for (ItemDTO rawItem : group.items) {
                 // Explicit zero/negative ratio disables the item.
                 if (rawItem.ratio <= 0.0) continue;
+                CountRange count = groupCount.resolve(rawItem.min, rawItem.max);
+                if (count == null) {
+                    LOGGER.error("Skipping invalid item: table={}, group={}, item={}, min={}, max={} (expected 0 <= min <= max)",
+                            tableId, cleanGroup.groupName, rawItem.id != null ? rawItem.id : rawItem.reference,
+                            rawItem.min, rawItem.max);
+                    continue;
+                }
                 ItemDTO item = copyItemConfig(rawItem);
+                item.min = count.min();
+                item.max = count.max();
 
-                if (item.reference != null) {
+                if (item.reference != null && !"reference".equals(item.type)) {
                     String resolvedId = ItemUnificationSolver.resolveReference(item.reference);
-                    if (resolvedId != null) {
-                        item.id = resolvedId;
-                        item.reference = null;
-                    } else {
-                        continue;
-                    }
+                    if (resolvedId == null) continue;
+                    item.id = resolvedId;
                 }
 
-                item.id = normalizeItemId(item.id);
+                if (!"reference".equals(item.type)) item.id = normalizeItemId(item.id);
+
 
                 // 修复点 2：附魔合法性过滤校验
                 List<String> enchantRandomly = item.enchantRandomly != null ? item.enchantRandomly : cleanGroup.enchantRandomly;
                 if (enchantRandomly != null && !enchantRandomly.isEmpty()) {
-                    List<String> validEnchants = enchantRandomly.stream()
-                            .filter(id -> isEnchantmentValid(id, registries))
-                            .toList();
+                    List<String> validEnchants =
+                            enchantRandomly.stream()
+                                    .filter(id ->
+                                            isEnchantmentValid(
+                                                    id,
+                                                    registries
+                                            )
+                                    )
+                                    .toList();
                     if (validEnchants.isEmpty()) continue;
                     item.enchantRandomly = validEnchants;
                 }
@@ -113,11 +160,8 @@ public final class InjectFinalPools {
             }
         }
 
-        if (cleanConfig.isEmpty()) {
-            return null;
-        }
-
-        return buildPreparedPool(
+        if (cleanConfig.isEmpty()) return null;
+        return buildPreparedPool(tableId,
                 cleanConfig,
                 minRolls,
                 maxRolls,
@@ -126,7 +170,7 @@ public final class InjectFinalPools {
         );
     }
 
-    private static LootPool buildPreparedPool(
+    private static LootPool buildPreparedPool(String tableId,
             List<GroupDTO> cleanConfig,
             int minRolls,
             int maxRolls,
@@ -134,151 +178,132 @@ public final class InjectFinalPools {
             HolderLookup.Provider registries
     ) {
         RegistryOps<JsonElement> registryOps =
-                RegistryOps.create(JsonOps.INSTANCE, registries);
+                RegistryOps.create(
+                        JsonOps.INSTANCE,
+                        registries
+                );
 
         LootPool.Builder poolBuilder = LootPool.lootPool()
                 .setRolls(UniformGenerator.between(minRolls, maxRolls));
 
         if (conditionJson != null) {
-            applyConditionsToPool(
-                    poolBuilder,
-                    conditionJson,
-                    registryOps
-            );
+            try {
+                applyConditionsToPool(registries, poolBuilder, conditionJson);
+            } catch (RuntimeException ex) {
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", tableId, conditionJson, ex);
+                return null;
+            }
         }
 
+        boolean hasEntries = false;
         for (GroupDTO group : cleanConfig) {
-            double groupTotalRatio = group.items.stream()
-                    .mapToDouble(i -> i.ratio > 0 ? i.ratio : 1.0)
-                    .sum();
-
+            // Normalize weights only after discarding entries with invalid functions.
+            var entries = new ArrayList<LootPoolSingletonContainer.Builder<?>>();
+            var ratios = new ArrayList<Double>();
+            double groupTotalRatio = 0;
             for (ItemDTO item : group.items) {
                 double ratio = item.ratio;
-                int weight = (int) Math.max(1, (group.groupWeight * ratio * COMMON_MULTIPLIER) / groupTotalRatio);
+                if (!(ratio > 0)) ratio = 1.0;
 
                 LootPoolSingletonContainer.Builder<?> entryBuilder;
                 boolean isNormalItem = false;
+                boolean isEmptyItem = false;
 
                 if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) {
                     entryBuilder = EmptyLootItem.emptyItem();
-                } else if (item.reference != null || "reference".equals(item.type)) {
+                    isEmptyItem = true;
+                } else if ("reference".equals(item.type)) {
                     String refPath = item.reference != null ? item.reference : item.id;
-                    entryBuilder = NestedLootTable.lootTableReference(
-                            ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(refPath))
-                    );
-                } else {
-                    Identifier itemLoc = Identifier.parse(item.id);
 
-                    Optional<Holder.Reference<Item>> itemHolder =
-                            BuiltInRegistries.ITEM.get(itemLoc);
+                    Identifier refId =
+                            Identifier.tryParse(refPath);
 
-                    if (itemHolder.isEmpty() || !ItemLookup.isValid(itemHolder.get().value())) {
+                    if (refId == null) {
                         continue;
                     }
 
-                    Item itemObj = itemHolder.get().value();
+                    ResourceKey<LootTable> refKey =
+                            ResourceKey.create(
+                                    Registries.LOOT_TABLE,
+                                    refId
+                            );
 
-                    entryBuilder = LootItem.lootTableItem(itemObj);
+                    // The reloadable layer is linked and validated after this event.
+                    entryBuilder =
+                            NestedLootTable.lootTableReference(refKey);
+
+                } else {
+                    entryBuilder = ResolvedItemEntry.item(item.id, item.reference);
                     isNormalItem = true;
                 }
 
-                entryBuilder.setWeight(weight);
+
                 applyItemConditions(entryBuilder, item, group);
 
-                int maxCount = item.max != null ? item.max : (group.max != null ? group.max : 1);
-                int minCount = (item.min != null && item.max != null)
-        ? item.min
-        : ((item.max != null && group.min != null && item.max < group.min)
-            ? 0
-            : (group.min != null ? group.min : 1));
+                int maxCount = item.max;
+                int minCount = item.min;
 
-                entryBuilder.apply(SetItemCountFunction.setCount(UniformGenerator.between(minCount, maxCount)));
-
-                if (isNormalItem) {
-                    applyItemFunctions(
-                            entryBuilder,
-                            item,
-                            group,
-                            registries,
-                            registryOps
+                if (!isEmptyItem) {
+                    entryBuilder.apply(
+                            SetItemCountFunction.setCount(
+                                    UniformGenerator.between(minCount, maxCount)
+                            )
                     );
                 }
-
-                poolBuilder.add(entryBuilder);
-            }
-        }
-
-        return poolBuilder.build();
-    }
-
-    private static void applyConditionsToPool(
-            LootPool.Builder poolBuilder,
-            JsonObject conditionJson,
-            RegistryOps<JsonElement> registryOps
-    ) {
-
-        if (conditionJson.has("matchTime")) {
-            JsonArray timeParams =
-                    conditionJson.getAsJsonArray("matchTime");
-
-            long period = timeParams.get(0).getAsLong();
-            int minSlot = timeParams.get(1).getAsInt();
-            int maxSlot = timeParams.get(2).getAsInt();
-
-            if (period > 1) {
-                poolBuilder.when(
-                        SynchronizedSlotCondition.builder(
-                                period,
-                                minSlot,
-                                maxSlot
-                        )
-                );
-            }
-        }
-
-
-        if (conditionJson.has("customCondition")) {
-            JsonElement customElem =
-                    conditionJson.get("customCondition");
-
-            if (customElem.isJsonArray()) {
-                for (JsonElement elem : customElem.getAsJsonArray()) {
-                    if (!elem.isJsonObject()) {
+                if (isNormalItem) {
+                    try {
+                        applyItemFunctions(entryBuilder, item, group, registries, registryOps);
+                    } catch (RuntimeException ex) {
+                        LOGGER.error("Skipping item {} in {} with invalid functions", item.id, tableId, ex);
                         continue;
                     }
-
-                    LootItemCondition.DIRECT_CODEC
-                            .parse(registryOps, elem)
-                            .resultOrPartial(err ->
-                                    LOGGER.error(
-                                            "Failed to parse custom loot condition in array: {} | Error: {}",
-                                            elem,
-                                            err
-                                    )
-                            )
-                            .ifPresent(condition ->
-                                    poolBuilder.when(() -> condition)
-                            );
                 }
 
-            } else if (customElem.isJsonObject()) {
-                LootItemCondition.DIRECT_CODEC
-                        .parse(registryOps, customElem)
-                        .resultOrPartial(err ->
-                                LOGGER.error(
-                                        "Failed to parse custom loot condition: {} | Error: {}",
-                                        customElem,
-                                        err
-                                )
-                        )
-                        .ifPresent(condition ->
-                                poolBuilder.when(() -> condition)
-                        );
+                entries.add(entryBuilder);
+                ratios.add(ratio);
+                groupTotalRatio += ratio;
+            }
+            for (int i = 0; i < entries.size(); i++) {
+                int weight = (int) Math.max(1, group.groupWeight * ratios.get(i) * COMMON_MULTIPLIER / groupTotalRatio);
+                poolBuilder.add(entries.get(i).setWeight(weight));
+                hasEntries = true;
+            }
+        }
+
+        return hasEntries ? poolBuilder.build() : null;
+    }
+
+    private static void applyConditionsToPool(HolderLookup.Provider registries, LootPool.Builder poolBuilder, JsonObject conditionJson) {
+        for (String key : conditionJson.keySet()) {
+            if (!key.equals("matchTime") && !key.equals("customCondition")) {
+                throw new IllegalArgumentException("Unknown pool condition: " + key);
+            }
+        }
+        if (conditionJson.has("matchTime")) {
+            JsonArray time = conditionJson.getAsJsonArray("matchTime");
+            if (time.size() != 3) throw new IllegalArgumentException("Expected period and two slot bounds");
+            poolBuilder.when(SynchronizedSlotCondition.builder(
+                    time.get(0).getAsBigDecimal().longValueExact(),
+                    time.get(1).getAsBigDecimal().intValueExact(),
+                    time.get(2).getAsBigDecimal().intValueExact()));
+        }
+        if (conditionJson.has("customCondition")) {
+            var ops = registries.createSerializationContext(JsonOps.INSTANCE);
+            for (JsonElement elem : conditionEntries(conditionJson.get("customCondition"))) {
+                LootItemCondition condition = LootItemCondition.DIRECT_CODEC.parse(ops, elem).getOrThrow();
+                poolBuilder.when(() -> condition);
             }
         }
     }
 
-    private static void applyItemConditions(LootPoolSingletonContainer.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
+    private static Iterable<JsonElement> conditionEntries(JsonElement value) {
+        if (!value.isJsonArray()) return List.of(value);
+        JsonArray array = value.getAsJsonArray();
+        if (array.isEmpty()) throw new IllegalArgumentException("Empty loot condition array");
+        return array;
+    }
+
+    private static void applyItemConditions(LootPoolEntryContainer.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
         if (item.randomChance != null) {
             entryBuilder.when(LootItemRandomChanceCondition.randomChance(item.randomChance.floatValue()));
         }
@@ -300,9 +325,11 @@ public final class InjectFinalPools {
                 ));
             } else if (damageElem.isJsonArray()) {
                 JsonArray dArr = damageElem.getAsJsonArray();
+
                 if (dArr.size() >= 2) {
                     float minD = dArr.get(0).getAsFloat();
                     float maxD = dArr.get(1).getAsFloat();
+
                     entryBuilder.apply(SetItemDamageFunction.setDamage(
                             UniformGenerator.between(minD, maxD)
                     ));
@@ -316,101 +343,58 @@ public final class InjectFinalPools {
 
         // 药水
         String potionId = item.potion != null ? item.potion : group.potion;
-
         if (potionId != null) {
             Identifier potionLoc = Identifier.parse(potionId);
-
             BuiltInRegistries.POTION.get(potionLoc)
                     .ifPresent(potionHolder ->
-                            entryBuilder.apply(
-                                    SetPotionFunction.setPotion(potionHolder)
-                            )
+                            entryBuilder.apply(SetPotionFunction.setPotion(potionHolder))
                     );
         }
 
         // 随机附魔等级
         List<Integer> enchantLevels = item.enchantLevels != null ? item.enchantLevels : group.enchantLevels;
         if (enchantLevels != null && enchantLevels.size() >= 2) {
-            UniformGenerator levels = UniformGenerator.between(enchantLevels.get(0), enchantLevels.get(1));
+            UniformGenerator levels = UniformGenerator.between(
+                    enchantLevels.get(0),
+                    enchantLevels.get(1)
+            );
             entryBuilder.apply(new EnchantWithLevelsFunction.Builder(levels));
         }
 
-        // 指定候选附魔：使用原版 EnchantRandomlyFunction。
-        // minecraft:book 的 enchanted_book 转换交给原版函数处理。
-        List<String> enchantRandomly =
-                item.enchantRandomly != null
-                        ? item.enchantRandomly
-                        : group.enchantRandomly;
-
+        // 指定候选附魔：直接使用原版 EnchantRandomlyFunction。
+        // 原版函数会在目标为 minecraft:book 时自行转换为 enchanted_book。
+        List<String> enchantRandomly = item.enchantRandomly != null ? item.enchantRandomly : group.enchantRandomly;
         if (enchantRandomly != null && !enchantRandomly.isEmpty()) {
+            var enchantmentGetter = registries.lookupOrThrow(Registries.ENCHANTMENT);
 
-            var enchantmentLookup =
-                    registries.lookupOrThrow(Registries.ENCHANTMENT);
-
-            List<Holder<Enchantment>> enchantments =
-                    enchantRandomly.stream()
-                            .map(Identifier::tryParse)
-                            .filter(Objects::nonNull)
-                            .map(id -> ResourceKey.create(
-                                    Registries.ENCHANTMENT,
-                                    id
-                            ))
-                            .map(enchantmentLookup::get)
-                            .flatMap(Optional::stream)
-                            .map(holder -> (Holder<Enchantment>) holder)
-                            .toList();
+            List<Holder<Enchantment>> enchantments = enchantRandomly.stream()
+                    .map(Identifier::tryParse)
+                    .filter(Objects::nonNull)
+                    .map(id -> ResourceKey.create(Registries.ENCHANTMENT, id))
+                    .map(enchantmentGetter::get)
+                    .flatMap(Optional::stream)
+                    .map(holder -> (Holder<Enchantment>) holder)
+                    .toList();
 
             if (!enchantments.isEmpty()) {
                 entryBuilder.apply(
                         EnchantRandomlyFunction.randomEnchantment()
-                                .withOneOf(
-                                        HolderSet.direct(enchantments)
-                                )
+                                .withOneOf(HolderSet.direct(enchantments))
                 );
             }
         }
+
         // 自定义 Function
-        JsonElement funcElem =
-                item.jsonFunction != null
-                        ? item.jsonFunction
-                        : group.jsonFunction;
-
-        if (funcElem != null && !funcElem.isJsonNull()) {
-
-            if (funcElem.isJsonArray()) {
-                for (JsonElement element : funcElem.getAsJsonArray()) {
-                    if (!element.isJsonObject()) {
-                        continue;
-                    }
-
-                    LootItemFunctions.ROOT_CODEC
-                            .parse(registryOps, element)
-                            .resultOrPartial(err ->
-                                    LOGGER.error(
-                                            "Failed to parse loot function in array: {} | Error: {}",
-                                            element,
-                                            err
-                                    )
-                            )
-                            .ifPresent(fn ->
-                                    entryBuilder.apply(() -> fn)
-                            );
-                }
-
-            } else if (funcElem.isJsonObject()) {
-                LootItemFunctions.ROOT_CODEC
-                        .parse(registryOps, funcElem)
-                        .resultOrPartial(err ->
-                                LOGGER.error(
-                                        "Failed to parse single loot function: {} | Error: {}",
-                                        funcElem,
-                                        err
-                                )
-                        )
-                        .ifPresent(fn ->
-                                entryBuilder.apply(() -> fn)
-                        );
-            }
+        JsonElement funcElem = item.jsonFunction != null ? item.jsonFunction : group.jsonFunction;
+        if (funcElem == null) return;
+        if (funcElem.isJsonArray() && funcElem.getAsJsonArray().isEmpty()) {
+            throw new IllegalArgumentException("Empty jsonFunction array");
+        }
+        Iterable<JsonElement> functions = funcElem.isJsonArray() ? funcElem.getAsJsonArray() : List.of(funcElem);
+        for (JsonElement element : functions) {
+            if (!element.isJsonObject()) throw new IllegalArgumentException("Expected jsonFunction object: " + element);
+            var function = LootItemFunctions.ROOT_CODEC.parse(registryOps, element).getOrThrow();
+            entryBuilder.apply(() -> function);
         }
     }
 
@@ -430,10 +414,7 @@ public final class InjectFinalPools {
                         id
                 );
 
-        return registries
-                .lookup(Registries.ENCHANTMENT)
-                .flatMap(registry -> registry.get(key))
-                .isPresent();
+        return registries.get(key).isPresent();
     }
 
     private static boolean isPotionValid(String potionId) {
@@ -441,7 +422,7 @@ public final class InjectFinalPools {
         return rl != null && BuiltInRegistries.POTION.containsKey(rl);
     }
 
-    private static String normalizeItemId(String id) {
+    static String normalizeItemId(String id) {
         if (id == null) return null;
 
         if (ModList.get().isLoaded("youkaishomecoming") && id.startsWith("youkaisfeasts:")) {
@@ -457,7 +438,7 @@ public final class InjectFinalPools {
 
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
-        if (item.reference != null || "reference".equals(item.type)) return true;
+        if ("reference".equals(item.type)) return true;
         return ItemLookup.findValidItem(item.id) != null;
     }
 
@@ -480,6 +461,4 @@ public final class InjectFinalPools {
         copy.conditions = src.conditions != null ? new HashMap<>(src.conditions) : new HashMap<>();
         return copy;
     }
-
-
 }

@@ -18,7 +18,8 @@ public final class ItemLookup {
     }
 
     public static boolean isValid(Item item) {
-        return item != null && item != Items.AIR && matchesOriginal(new ItemStack(item), item);
+        if (item == null || item == Items.AIR) return false;
+        return matchesOriginal(new ItemStack(item), item);
     }
 
     public static boolean matchesOriginal(ItemStack stack, Item expected) {
