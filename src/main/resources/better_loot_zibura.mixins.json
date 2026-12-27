@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"ConversionBucketMixin",
-		"RecipeManagerMixin"
+		"ReloadableRegistriesMixin",
+		"VanillaResourcePackProviderMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
