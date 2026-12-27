@@ -82,7 +82,7 @@ side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "polymorph"
-type = "required"
+type = "optional"
 versionRange = "[0.0.0,)"
 ordering = "NONE"
 side = "BOTH"
