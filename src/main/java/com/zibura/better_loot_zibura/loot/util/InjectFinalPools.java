@@ -116,17 +116,13 @@ public final class InjectFinalPools {
                 item.min = count.min();
                 item.max = count.max();
 
-                if (item.reference != null) {
+                if (item.reference != null && !"reference".equals(item.type)) {
                     String resolvedId = ItemUnificationSolver.resolveReference(item.reference);
-                    if (resolvedId != null) {
-                        item.id = resolvedId;
-                        item.reference = null;
-                    } else {
-                        continue;
-                    }
+                    if (resolvedId == null) continue;
+                    item.id = resolvedId;
                 }
 
-                item.id = normalizeItemId(item.id);
+                if (!"reference".equals(item.type)) item.id = normalizeItemId(item.id);
 
 
                 // 修复点 2：附魔合法性过滤校验
@@ -165,7 +161,7 @@ public final class InjectFinalPools {
         }
 
         if (cleanConfig.isEmpty()) return null;
-        return buildPreparedPool(
+        return buildPreparedPool(tableId,
                 cleanConfig,
                 minRolls,
                 maxRolls,
@@ -174,7 +170,7 @@ public final class InjectFinalPools {
         );
     }
 
-    private static LootPool buildPreparedPool(
+    private static LootPool buildPreparedPool(String tableId,
             List<GroupDTO> cleanConfig,
             int minRolls,
             int maxRolls,
@@ -191,17 +187,23 @@ public final class InjectFinalPools {
                 .setRolls(UniformGenerator.between(minRolls, maxRolls));
 
         if (conditionJson != null) {
-            applyConditionsToPool(poolBuilder, conditionJson, registryOps);
+            try {
+                applyConditionsToPool(registries, poolBuilder, conditionJson);
+            } catch (RuntimeException ex) {
+                LOGGER.error("Skipping loot pool for {} with invalid conditions: {}", tableId, conditionJson, ex);
+                return null;
+            }
         }
 
+        boolean hasEntries = false;
         for (GroupDTO group : cleanConfig) {
-            double groupTotalRatio = group.items.stream()
-                    .mapToDouble(i -> i.ratio > 0 ? i.ratio : 1.0)
-                    .sum();
-
+            // Normalize weights only after discarding entries with invalid functions.
+            var entries = new ArrayList<LootPoolSingletonContainer.Builder<?>>();
+            var ratios = new ArrayList<Double>();
+            double groupTotalRatio = 0;
             for (ItemDTO item : group.items) {
                 double ratio = item.ratio;
-                int weight = (int) Math.max(1, (group.groupWeight * ratio * COMMON_MULTIPLIER) / groupTotalRatio);
+                if (!(ratio > 0)) ratio = 1.0;
 
                 LootPoolSingletonContainer.Builder<?> entryBuilder;
                 boolean isNormalItem = false;
@@ -210,7 +212,7 @@ public final class InjectFinalPools {
                 if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) {
                     entryBuilder = EmptyLootItem.emptyItem();
                     isEmptyItem = true;
-                } else if (item.reference != null || "reference".equals(item.type)) {
+                } else if ("reference".equals(item.type)) {
                     String refPath = item.reference != null ? item.reference : item.id;
 
                     Identifier refId =
@@ -226,36 +228,16 @@ public final class InjectFinalPools {
                                     refId
                             );
 
-                    var lootTableGetter =
-                            registries.lookupOrThrow(
-                                    Registries.LOOT_TABLE
-                            );
-
-                    var lootTableHolder =
-                            lootTableGetter.get(refKey);
-
-                    if (lootTableHolder.isEmpty()) {
-                        LOGGER.warn(
-                                "Unknown nested loot table: {}",
-                                refId
-                        );
-                        continue;
-                    }
-
+                    // The reloadable layer is linked and validated after this event.
                     entryBuilder =
                             NestedLootTable.lootTableReference(refKey);
 
                 } else {
-                    Identifier itemLoc = Identifier.parse(item.id);
-                    Item itemObj = BuiltInRegistries.ITEM.getValue(itemLoc);
-                    if (!ItemLookup.isValid(itemObj)) {
-                        continue;
-                    }
-                    entryBuilder = LootItem.lootTableItem(itemObj);
+                    entryBuilder = ResolvedItemEntry.item(item.id, item.reference);
                     isNormalItem = true;
                 }
 
-                entryBuilder.setWeight(weight);
+
                 applyItemConditions(entryBuilder, item, group);
 
                 int maxCount = item.max;
@@ -269,52 +251,56 @@ public final class InjectFinalPools {
                     );
                 }
                 if (isNormalItem) {
-                    applyItemFunctions(entryBuilder, item, group, registries, registryOps);
-                }
-
-                poolBuilder.add(entryBuilder);
-            }
-        }
-
-        return poolBuilder.build();
-    }
-
-    private static void applyConditionsToPool(
-            LootPool.Builder poolBuilder,
-            JsonObject conditionJson,
-            RegistryOps<JsonElement> registryOps
-    ) {
-        if (conditionJson.has("matchTime")) {
-            JsonArray timeParams = conditionJson.getAsJsonArray("matchTime");
-            long period = timeParams.get(0).getAsLong();
-            int minSlot = timeParams.get(1).getAsInt();
-            int maxSlot = timeParams.get(2).getAsInt();
-
-            // period == 1 时唯一槽 [0,0] 恒真，无需添加任何条件。
-            // period > 1 时改为运行期读取 LootContext 所在世界的 gameTime，
-            // 避免数据加载/Worker 线程中 ServerLifecycleHooks.getCurrentServer() == null。
-            if (period > 1) {
-                poolBuilder.when(SynchronizedSlotCondition.builder(period, minSlot, maxSlot));
-            }
-        }
-
-        if (conditionJson.has("customCondition")) {
-            JsonElement customElem = conditionJson.get("customCondition");
-
-            if (customElem.isJsonArray()) {
-                for (JsonElement elem : customElem.getAsJsonArray()) {
-                    if (elem.isJsonObject()) {
-                        LootItemCondition.DIRECT_CODEC.parse(registryOps, elem)
-                                .resultOrPartial(err -> LOGGER.error("Failed to parse custom loot condition in array: {} | Error: {}", elem, err))
-                                .ifPresent(condition -> poolBuilder.when(() -> condition));
+                    try {
+                        applyItemFunctions(entryBuilder, item, group, registries, registryOps);
+                    } catch (RuntimeException ex) {
+                        LOGGER.error("Skipping item {} in {} with invalid functions", item.id, tableId, ex);
+                        continue;
                     }
                 }
-            } else if (customElem.isJsonObject()) {
-                LootItemCondition.DIRECT_CODEC.parse(registryOps, customElem)
-                        .resultOrPartial(err -> LOGGER.error("Failed to parse custom loot condition: {} | Error: {}", customElem, err))
-                        .ifPresent(condition -> poolBuilder.when(() -> condition));
+
+                entries.add(entryBuilder);
+                ratios.add(ratio);
+                groupTotalRatio += ratio;
+            }
+            for (int i = 0; i < entries.size(); i++) {
+                int weight = (int) Math.max(1, group.groupWeight * ratios.get(i) * COMMON_MULTIPLIER / groupTotalRatio);
+                poolBuilder.add(entries.get(i).setWeight(weight));
+                hasEntries = true;
             }
         }
+
+        return hasEntries ? poolBuilder.build() : null;
+    }
+
+    private static void applyConditionsToPool(HolderLookup.Provider registries, LootPool.Builder poolBuilder, JsonObject conditionJson) {
+        for (String key : conditionJson.keySet()) {
+            if (!key.equals("matchTime") && !key.equals("customCondition")) {
+                throw new IllegalArgumentException("Unknown pool condition: " + key);
+            }
+        }
+        if (conditionJson.has("matchTime")) {
+            JsonArray time = conditionJson.getAsJsonArray("matchTime");
+            if (time.size() != 3) throw new IllegalArgumentException("Expected period and two slot bounds");
+            poolBuilder.when(SynchronizedSlotCondition.builder(
+                    time.get(0).getAsBigDecimal().longValueExact(),
+                    time.get(1).getAsBigDecimal().intValueExact(),
+                    time.get(2).getAsBigDecimal().intValueExact()));
+        }
+        if (conditionJson.has("customCondition")) {
+            var ops = registries.createSerializationContext(JsonOps.INSTANCE);
+            for (JsonElement elem : conditionEntries(conditionJson.get("customCondition"))) {
+                LootItemCondition condition = LootItemCondition.DIRECT_CODEC.parse(ops, elem).getOrThrow();
+                poolBuilder.when(() -> condition);
+            }
+        }
+    }
+
+    private static Iterable<JsonElement> conditionEntries(JsonElement value) {
+        if (!value.isJsonArray()) return List.of(value);
+        JsonArray array = value.getAsJsonArray();
+        if (array.isEmpty()) throw new IllegalArgumentException("Empty loot condition array");
+        return array;
     }
 
     private static void applyItemConditions(LootPoolEntryContainer.Builder<?> entryBuilder, ItemDTO item, GroupDTO group) {
@@ -400,29 +386,17 @@ public final class InjectFinalPools {
 
         // 自定义 Function
         JsonElement funcElem = item.jsonFunction != null ? item.jsonFunction : group.jsonFunction;
-        if (funcElem != null && !funcElem.isJsonNull()) {
-            if (funcElem.isJsonArray()) {
-                for (JsonElement element : funcElem.getAsJsonArray()) {
-                    if (element.isJsonObject()) {
-                        LootItemFunctions.CODEC.parse(
-                                        registryOps,
-                                        element
-                                )
-                                .resultOrPartial(err -> LOGGER.error("Failed to parse loot function in array: {} | Error: {}", element, err))
-                                .ifPresent(fn -> entryBuilder.apply(() -> (LootItemFunction) fn));
-                    }
-                }
-            } else if (funcElem.isJsonObject()) {
-                LootItemFunctions.CODEC.parse(
-                                registryOps,
-                                funcElem
-                        )
-                        .resultOrPartial(err -> LOGGER.error("Failed to parse single loot function: {} | Error: {}", funcElem, err))
-                        .ifPresent(fn -> entryBuilder.apply(() -> (LootItemFunction) fn));
-            }
+        if (funcElem == null) return;
+        if (funcElem.isJsonArray() && funcElem.getAsJsonArray().isEmpty()) {
+            throw new IllegalArgumentException("Empty jsonFunction array");
+        }
+        Iterable<JsonElement> functions = funcElem.isJsonArray() ? funcElem.getAsJsonArray() : List.of(funcElem);
+        for (JsonElement element : functions) {
+            if (!element.isJsonObject()) throw new IllegalArgumentException("Expected jsonFunction object: " + element);
+            var function = LootItemFunctions.ROOT_CODEC.parse(registryOps, element).getOrThrow();
+            entryBuilder.apply(() -> function);
         }
     }
-
 
     private static boolean isEnchantmentValid(
             String enchantId,
@@ -448,7 +422,7 @@ public final class InjectFinalPools {
         return rl != null && BuiltInRegistries.POTION.containsKey(rl);
     }
 
-    private static String normalizeItemId(String id) {
+    static String normalizeItemId(String id) {
         if (id == null) return null;
 
         if (ModList.get().isLoaded("youkaishomecoming") && id.startsWith("youkaisfeasts:")) {
@@ -464,7 +438,7 @@ public final class InjectFinalPools {
 
     private static boolean isValidItem(ItemDTO item) {
         if (item.empty || "empty".equals(item.id) || "empty".equals(item.type)) return true;
-        if (item.reference != null || "reference".equals(item.type)) return true;
+        if ("reference".equals(item.type)) return true;
         return ItemLookup.findValidItem(item.id) != null;
     }
 
