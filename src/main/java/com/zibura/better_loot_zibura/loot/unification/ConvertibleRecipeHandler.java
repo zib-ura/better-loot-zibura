@@ -1,56 +1,31 @@
 package com.zibura.better_loot_zibura.loot.unification;
 
-import com.zibura.better_loot_zibura.config.BetterLootConfig;
 import com.zibura.better_loot_zibura.loot.util.ItemLookup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.mojang.serialization.JsonOps;
 import com.zibura.better_loot_zibura.better_loot_zibura;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.registries.Registries;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Minecraft 26.2 + Fabric + Mojang mappings.
- *
- * Generates convertible recipes during RecipeManager#prepare.
- *
- * Vanilla has already parsed normal datapack recipes at this point.
- * Dynamically generated JSON is decoded through Recipe.CODEC before
- * being inserted into the recipe map.
- */
 public final class ConvertibleRecipeHandler {
+    private ConvertibleRecipeHandler() {}
 
-    private ConvertibleRecipeHandler() {
-    }
-
-    public static void inject(
-            Map<Identifier, Recipe<?>> recipes,
-            HolderLookup.Provider registries
-    ) {
-        if (!BetterLootConfig.enableRecipes) return;
-
-        Map<String, List<String>> convertibleMap =
-                ItemUnificationSolver.CONVERTIBLE_MAP;
-
-        if (convertibleMap == null || convertibleMap.isEmpty()) {
-            return;
-        }
-
-        int generated = 0;
-
+    public static Map<Identifier, byte[]> generate(Map<String, List<String>> convertibleMap) {
+        Map<Identifier, byte[]> result = new LinkedHashMap<>();
+        String directory = Registries.elementsDirPath(Registries.RECIPE);
         for (Map.Entry<String, List<String>> entry : convertibleMap.entrySet()) {
             String groupKey = entry.getKey();
 
@@ -88,50 +63,15 @@ public final class ConvertibleRecipeHandler {
                                     targetId
                             );
 
-                    if (recipes.containsKey(recipeId)) {
-                        continue;
-                    }
-
-
-                    JsonObject json =
-                            createRecipeJson(
-                                    sourceId,
-                                    targetId,
-                                    containerId
-                            );
-
-                    Recipe<?> recipe;
-
-                    try {
-                        recipe = Recipe.CODEC
-                                .parse(
-                                        registries.createSerializationContext(
-                                                JsonOps.INSTANCE
-                                        ),
-                                        json
-                                )
-                                .getOrThrow(JsonParseException::new);
-                    } catch (Exception exception) {
-                        better_loot_zibura.LOGGER.error(
-                                "Failed to generate convertible recipe {}",
-                                recipeId,
-                                exception
-                        );
-                        continue;
-                    }
-
-                    recipes.put(recipeId, recipe);
-                    generated++;
+                    Identifier file = recipeId.withPath(directory + "/" + recipeId.getPath() + ".json");
+                    if (result.containsKey(file)) continue;
+                    JsonObject json = createRecipeJson(sourceId, targetId, containerId);
+                    result.put(file, json.toString().getBytes(StandardCharsets.UTF_8));
                 }
             }
         }
 
-        if (generated > 0) {
-            better_loot_zibura.LOGGER.info(
-                    "Injected {} convertible recipes",
-                    generated
-            );
-        }
+        return result;
     }
 
     private static List<Item> findValidItems(
@@ -196,7 +136,9 @@ public final class ConvertibleRecipeHandler {
 
         JsonArray ingredients = new JsonArray();
 
+        // Minecraft 26.2 ingredients use item ID strings, not {"item": "..."} objects.
         ingredients.add(source.toString());
+
         if (containerId != null) {
             ingredients.add(containerId.toString());
         }

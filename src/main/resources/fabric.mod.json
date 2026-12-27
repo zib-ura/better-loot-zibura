@@ -22,6 +22,9 @@
 	"mixins": [
 		"better_loot_zibura.mixins.json"
 	],
+	"suggests": {
+		"polymorph": "*"
+	},
 	"depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.2",
