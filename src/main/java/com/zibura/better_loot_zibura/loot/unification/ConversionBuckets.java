@@ -16,8 +16,7 @@ public final class ConversionBuckets {
             "minecraft:pufferfish_bucket",
             "minecraft:tropical_fish_bucket",
             "minecraft:axolotl_bucket",
-            "minecraft:tadpole_bucket",
-            "minecraft:sulfur_cube_bucket"
+            "minecraft:tadpole_bucket"
     );
 
     public static boolean contains(Item item) {

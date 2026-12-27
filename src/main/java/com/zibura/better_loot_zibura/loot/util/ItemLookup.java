@@ -18,7 +18,9 @@ public final class ItemLookup {
     }
 
     public static boolean isValid(Item item) {
-        return item != null && item != Items.AIR && matchesOriginal(new ItemStack(item), item);
+        if (item == null || item == Items.AIR) return false;
+        // Loot tables load before the first component binding. Recheck stacks once available.
+        return !item.builtInRegistryHolder().areComponentsBound() || matchesOriginal(new ItemStack(item), item);
     }
 
     public static boolean matchesOriginal(ItemStack stack, Item expected) {
